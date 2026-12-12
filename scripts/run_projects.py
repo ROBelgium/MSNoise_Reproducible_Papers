@@ -44,6 +44,10 @@ Fail-safe, project after project:
   resumes (jobs left In progress go back to To do);
 - Ctrl-C stops after writing the summary; call again to continue.
 
+The workflow runs in MSNoise's HPC mode (``run-workflow --hpc``): each step
+finishes before the jobs of the next one are created in one go, instead of
+workers creating them job by job.
+
 On the terminal: one line per project, the warnings, errors and summary
 lines of each set-up step (download, scan, job creation; their INFO lines
 stay in ``run.log``), and MSNoise's progress bars for the workflow (step logs
@@ -287,7 +291,7 @@ def run_one(kind, pid, run, a, version):
             step(["reset", a.rerun_from, "-a", "-d"])
         else:
             msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
-        rc = msnoise(["utils", "run-workflow", "--on-failure", "continue"],
+        rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
                      folder, log, a.threads, bars=sys.stdout.isatty() and not a.quiet)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
         if a.export and rc == 0:
