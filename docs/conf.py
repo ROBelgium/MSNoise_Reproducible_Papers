@@ -80,5 +80,5 @@ def setup(app):
     """Generate derived RST files before Sphinx reads sources."""
     import subprocess
     scripts = ROOT / "scripts"
-    for script in ("gen_notebook_rst.py", "gen_papers_index.py"):
+    for script in ("gen_notebook_rst.py", "gen_papers_index.py", "gen_examples_index.py"):
         subprocess.check_call([sys.executable, str(scripts / script)])
