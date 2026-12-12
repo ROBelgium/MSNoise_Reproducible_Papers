@@ -36,3 +36,9 @@ not. The seasonal 0.3–0.7 Hz signal is 0.01–0.03 %. Details and figures:
 - `remove_response: Y`, 0.08–2 Hz, 10 Hz, 30-min windows, 5-day and 30-day moving stacks.
 - The recommended run needs `maxlag` 120 s (WCT window at 0.1 Hz) and a 12.5 s MWCS window on the narrow bands (`msnoise config check`).
 - Runtime on 2 cores: paper run 84 min, recommended run 105 min.
+
+## Data bundle
+
+Results of the recommended run, dv/v level (network and per-pair dv/v, all
+methods and bands): [doi:10.5281/zenodo.25124027](https://doi.org/10.5281/zenodo.25124027).
+In Python: `MRP().get_paper("2016_Taira_Lassen").get_project("dvv")`.
