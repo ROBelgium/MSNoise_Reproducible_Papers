@@ -183,7 +183,7 @@ let users start from a level instead of recomputing. Rules:
   (which run: `project_paper.yaml` or `project_recommended.yaml`, which methods
   and stacks), `url`, `sha256`, `size_gb`. `msnoise_version_min` is a plain
   release number (`2.0.0`), not a development version.
-- **Upload to Zenodo:** `python scripts/zenodo_upload.py papers/<id> <archive>... --level <level>... --run recommended --creator "Family, Given; Affiliation"` creates a draft record (paper DOI as "is supplement to", CC-BY-4.0, keywords), uploads and checks the files, and prints the `bundle_pointer.yaml` lines. Publish the draft on Zenodo yourself. Token: `ZENODO_TOKEN` (scopes `deposit:write`, `deposit:actions`); `--sandbox` uses sandbox.zenodo.org and `ZENODO_SANDBOX_TOKEN`.
+- **Upload to Zenodo:** `python scripts/zenodo_upload.py papers/<id> <archive>... --level <level>... --run recommended --creator "Family, Given; Affiliation"` creates a draft record (paper DOI as "is supplement to", CC-BY-4.0, keywords), uploads the files as `<id>_<run>_<level>.tar.zst` and checks them, and prints the `bundle_pointer.yaml` lines. Publish the draft on Zenodo yourself. Token: `ZENODO_TOKEN` (scopes `deposit:write`, `deposit:actions`); `--sandbox` uses sandbox.zenodo.org and `ZENODO_SANDBOX_TOKEN`.
 - **License:** derived products of open data, e.g. CC-BY-4.0; check the
   license of the data centre.
 - The weekly CI checks that every bundle URL answers with the size given in
