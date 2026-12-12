@@ -1,16 +1,24 @@
 name: Docs
 
-# Builds the Sphinx site on every PR; on main, publishes it to the gh-pages
-# branch (GitHub Pages: Settings → Pages → Deploy from a branch, gh-pages, /).
+# Builds the Sphinx site, as the MSNoise docs: a push to main publishes
+# /master/ (the site root redirects there), a PR from this repository
+# publishes /pr-N/ and comments the link; every day the site is built again
+# (the pages show the defaults of MSNoise master). GitHub Pages: gh-pages, /.
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
+
+env:
+  DOCS_URL: https://robelgium.github.io/MSNoise_Reproducible_Papers
 
 concurrency:
   group: docs-${{ github.ref }}
@@ -34,11 +42,59 @@ jobs:
       - name: Build
         env: {MSNOISE_CONFIG_DIR: "${{ github.workspace }}/_msnoise/msnoise/config"}
         run: sphinx-build -b html -W --keep-going docs docs/_build/html
-      - name: Publish (main only)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Target folder
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "dir=pr-${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=master" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: |
+          github.ref == 'refs/heads/main' ||
+          (github.event_name == 'pull_request' &&
+           github.event.pull_request.head.repo.full_name == github.repository)
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: docs/_build/html
-          force_orphan: true
+          destination_dir: ${{ steps.target.outputs.dir }}
+          keep_files: false        # replaces only destination_dir
+          commit_message: "docs: ${{ steps.target.outputs.dir }}"
+      - name: Root redirect
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p root && touch root/.nojekyll
+          cat > root/index.html <<HTML
+          <!doctype html><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=master/">
+          <link rel="canonical" href="${DOCS_URL}/master/">
+          <a href="master/">MSNoise Reproducible Papers</a>
+          HTML
+      - name: Publish root redirect
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: root
+          keep_files: true         # keep master/ and the PR previews
+          commit_message: "docs: root redirect → master"
+      - name: Comment the preview link on the PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = `${process.env.DOCS_URL}/pr-${context.issue.number}/`;
+            const marker = "<!-- docs-preview -->";
+            const body = `${marker}\nDocs preview: ${url}\n(updated for ${context.sha.slice(0, 7)})`;
+            const { data: comments } = await github.rest.issues.listComments({
+              ...context.repo, issue_number: context.issue.number });
+            const old = comments.find(c => c.body && c.body.includes(marker));
+            if (old) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            }
