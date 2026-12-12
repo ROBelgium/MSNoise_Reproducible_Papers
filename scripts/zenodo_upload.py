@@ -7,7 +7,9 @@
 
 The record gets: title and description from the folder, the paper DOI as
 "is supplement to", keywords, license CC-BY-4.0, version (MSNoise version).
-Every file is uploaded, its MD5 checked against Zenodo's, and the lines for
+Every file is uploaded as ``<id>_<run>_<level>.tar.zst`` (e.g.
+``2016_Taira_Lassen_recommended_dvv.tar.zst``, whatever the local name), its MD5
+checked against Zenodo's, and the lines for
 ``bundle_pointer.yaml`` are printed (SHA-256, size, URL).
 
 Nothing is published: open the printed draft link, check, press Publish.
@@ -115,15 +117,16 @@ def main():
     print("bundle_pointer.yaml (valid once published):")
     for path, level in zip(a.files, a.level):
         p = pathlib.Path(path)
+        name = f"{folder.name}_{a.run}_{level}.tar.zst"   # self-describing once downloaded
         with open(p, "rb") as fh:
-            up = api(base, "PUT", f"{bucket}/{p.name}", raw=fh.read(), token=token,
+            up = api(base, "PUT", f"{bucket}/{name}", raw=fh.read(), token=token,
                      ctype="application/octet-stream")
         md5 = digest(p, "md5")
         if up.get("checksum", "").replace("md5:", "") != md5:
-            sys.exit(f"{p.name}: checksum mismatch after upload ({up.get('checksum')} vs md5:{md5})")
+            sys.exit(f"{name}: checksum mismatch after upload ({up.get('checksum')} vs md5:{md5})")
         print(f"  {level}:")
         print(f"    description: '{a.run} run ({run['file']}): {level} level'")
-        print(f"    url: {base}/records/{dep['id']}/files/{p.name}")
+        print(f"    url: {base}/records/{dep['id']}/files/{name}")
         print(f"    sha256: {digest(p, 'sha256')}")
         print(f"    size_gb: {round(p.stat().st_size / 1e9, 4)}")
 
