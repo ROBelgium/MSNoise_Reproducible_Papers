@@ -1,0 +1,376 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise &mdash; MSNoise Reproducible Papers</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-gallery.css?v=26227f6e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/my-styles.css?v=35ed74ea" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mrp.css?v=dcc9b150" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fc97db16"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="../../_static/a11y.js?v=6303b8b7"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Figure 3 — Interferogram and Correlation Coefficients" href="nb_02_interferogram.html" />
+    <link rel="prev" title="Contributing a Paper" href="../../contributing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            MSNoise Reproducible Papers
+              <img src="../../_static/msnoise.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reuse.html">Use a published result</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rerun.html">Run a paper again</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples_index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing a Paper</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Papers</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2014 — Lecocq et al. 🐍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#runs">Runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-bundles">Data bundles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-use">How to use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_DePlaen_PitonDeLaFournaise/index.html">2016 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_Taira_Lassen/index.html">2016 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2018_Taira_SaltonSea/index.html">2018 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_DePlaen_Etna/index.html">2019 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_Yates_WhiteIsland/index.html">2019 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2022_Wang_Hikurangi/index.html">2022 — Wang et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2023_Yates_ClusteringCCFs/index.html">2023 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2024_Yates_RuapehuSnow/index.html">2024 — Yates et al.</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MSNoise Reproducible Papers</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/auto_papers/2014_Lecocq_MSNoiseUndervolc/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="msnoise-a-python-package-for-monitoring-seismic-velocity-changes-using-ambient-seismic-noise">
+<h1>MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise<a class="headerlink" href="#msnoise-a-python-package-for-monitoring-seismic-velocity-changes-using-ambient-seismic-noise" title="Link to this heading"></a></h1>
+<p><em>Lecocq, T., Caudron, C., Brenguier, F. (2014). MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise. SRL, 85, 715–726.</em> <a class="reference external" href="https://doi.org/10.1785/0220130073">https://doi.org/10.1785/0220130073</a></p>
+<p>Foundation of MSNoise, CC-ZZ only</p>
+<section id="at-a-glance">
+<h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Network</p></td>
+<td><p>YA</p></td>
+</tr>
+<tr class="row-even"><td><p>Region</p></td>
+<td><p>Piton de la Fournaise, La Réunion</p></td>
+</tr>
+<tr class="row-odd"><td><p>Period</p></td>
+<td><p>2009-09-01 – 2011-07-01</p></td>
+</tr>
+<tr class="row-even"><td><p>Sampling rate</p></td>
+<td><p>20.0 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Components</p></td>
+<td><p>ZZ</p></td>
+</tr>
+<tr class="row-even"><td><p>Frequency bands</p></td>
+<td><p>0.2–0.85 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moving stacks</p></td>
+<td><p>1D/1D, 2D/1D, 5D/1D, 10D/1D, 30D/1D</p></td>
+</tr>
+<tr class="row-even"><td><p>Pipeline end</p></td>
+<td><p>mwcs_dtt_dvv</p></td>
+</tr>
+<tr class="row-odd"><td><p>Data open</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Validated</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bibtex">
+<h2>BibTeX<a class="headerlink" href="#bibtex" title="Link to this heading"></a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">lecocq_msnoise_2014</span><span class="p">,</span>
+<span class="w">     </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{{MSNoise}, a {Python} {Package} for {Monitoring} {Seismic} {Velocity} {Changes} {Using} {Ambient} {Seismic} {Noise}}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{85}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">issn</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{0895-0695, 1938-2057}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://pubs.geoscienceworld.org/srl/article/85/3/715-726/315393}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1785/0220130073}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">language</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{en}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{3}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">urldate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026-04-14}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Seismological Research Letters}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Lecocq, T. and Caudron, C. and Brenguier, F.}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">month</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nv">may</span><span class="p">,</span>
+<span class="w">     </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2014}</span><span class="p">,</span>
+<span class="w">     </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{715--726}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="runs">
+<h2>Runs<a class="headerlink" href="#runs" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">project_paper*.yaml</span></code> reproduces the paper’s processing; <code class="docutils literal notranslate"><span class="pre">project_recommended*.yaml</span></code> runs the same data with current MSNoise best practice. Import either with <code class="docutils literal notranslate"><span class="pre">msnoise</span> <span class="pre">db</span> <span class="pre">init</span> <span class="pre">--from-yaml</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 12.0%" />
+<col style="width: 22.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Run</p></th>
+<th class="head"><p>Validated with</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">project_paper.yaml</span></code></p></td>
+<td><p>paper</p></td>
+<td><p>2.0.0a1.dev (01d8fb47), 2026-12-10; run with keep_all N, plus stretching</p></td>
+<td><p>Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on 2 cores with FDSN streaming</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project_recommended.yaml</span></code></p></td>
+<td><p>recommended</p></td>
+<td><p>2.0.0a1.dev (uvrcode, 2026-12-12), 2 cores; MWCS, stretching and WCT</p></td>
+<td><p>Same pattern with the three methods (10 D network median): −0.09 to −0.12 % before 2009-11-05, +0.16 % Nov 2009 → Jul 2010, −0.07 % before 2010-10-14; MWCS and WCT vs stretching r = 0.97–0.98 (slopes 0.84 and 0.88)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="paper-and-recommended">
+<h3>Paper and recommended<a class="headerlink" href="#paper-and-recommended" title="Link to this heading"></a></h3>
+<p>Workflows side by side. In the recommended run, steps with other parameters are outlined in orange, steps it adds in green; dv/v methods in blue.</p>
+<style>.mrp-wf text{font-family:system-ui,sans-serif}.mrp-wf .t{font-size:13px;font-weight:600}.mrp-wf .n{font-size:12px;fill:#1f2937}.mrp-wf .m{font-size:10px;fill:#6b7280;font-family:monospace}.mrp-wf .b{font-size:10px;fill:#2563eb}.mrp-runs{display:flex;flex-wrap:wrap;gap:16px}.mrp-runs>div{flex:1 1 520px;min-width:0}</style>
+<div class="mrp-runs"><div><svg class="mrp-wf" viewBox="0 0 1396 158" style="width:100%;height:auto;max-width:1396px" role="img" aria-label="workflow paper"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs><text x="10" y="18" class="t">paper</text><path d="M160,53.0 C171.0,53.0 171.0,53.0 180,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M332,53.0 C343.0,53.0 343.0,53.0 352,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M504,53.0 C515.0,53.0 515.0,53.0 524,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,53.0 696,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,113.0 696,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,53.0 C1031.0,53.0 1031.0,53.0 1040,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,53.0 C1203.0,53.0 1203.0,53.0 1212,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><g><title>global_1</title><rect x="10" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="19" y="45" class="n">Global</text><text x="19" y="59" class="m">global_1</text></g><g><title>preprocess_1</title><rect x="182" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="191" y="45" class="n">Preprocess</text><text x="191" y="59" class="m">preprocess_1</text></g><g><title>cc_1</title><rect x="354" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="363" y="45" class="n">Cross-correlation</text><text x="363" y="59" class="m">cc_1</text></g><g><title>filter_1</title><rect x="526" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="535" y="45" class="n">Filter</text><text x="535" y="59" class="m">filter_1</text><text x="535" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stack_1</title><rect x="698" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="45" class="n">Moving stacks</text><text x="707" y="59" class="m">stack_1</text><text x="707" y="72" class="b">0.2–0.85 Hz</text></g><g><title>refstack_1</title><rect x="698" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="105" class="n">Reference</text><text x="707" y="119" class="m">refstack_1</text><text x="707" y="132" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_1</title><rect x="870" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="879" y="45" class="n">MWCS</text><text x="879" y="59" class="m">mwcs_1</text><text x="879" y="72" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_1</title><rect x="1042" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1051" y="45" class="n">MWCS dt/t</text><text x="1051" y="59" class="m">mwcs_dtt_1</text><text x="1051" y="72" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_dvv_1</title><rect x="1214" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1223" y="45" class="n">MWCS dv/v</text><text x="1223" y="59" class="m">mwcs_dtt_dvv_1</text><text x="1223" y="72" class="b">0.2–0.85 Hz</text></g></svg></div><div><svg class="mrp-wf" viewBox="0 0 1396 218" style="width:100%;height:auto;max-width:1396px" role="img" aria-label="workflow recommended"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs><text x="10" y="18" class="t">recommended</text><path d="M160,53.0 C171.0,53.0 171.0,53.0 180,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M332,53.0 C343.0,53.0 343.0,53.0 352,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M504,53.0 C515.0,53.0 515.0,53.0 524,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,53.0 696,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,113.0 696,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,53.0 C1031.0,53.0 1031.0,53.0 1040,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,53.0 C1203.0,53.0 1203.0,53.0 1212,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,113.0 868,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,113.0 868,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,113.0 C1031.0,113.0 1031.0,113.0 1040,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,173.0 868,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,173.0 868,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,173.0 C1031.0,173.0 1031.0,173.0 1040,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,173.0 C1203.0,173.0 1203.0,113.0 1212,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><g><title>global_1</title><rect x="10" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="19" y="45" class="n">Global</text><text x="19" y="59" class="m">global_1</text></g><g><title>preprocess_1 (changed)</title><rect x="182" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="191" y="45" class="n">Preprocess</text><text x="191" y="59" class="m">preprocess_1</text></g><g><title>cc_1 (changed)</title><rect x="354" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="363" y="45" class="n">Cross-correlation</text><text x="363" y="59" class="m">cc_1</text></g><g><title>filter_1</title><rect x="526" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="535" y="45" class="n">Filter</text><text x="535" y="59" class="m">filter_1</text><text x="535" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stack_1</title><rect x="698" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="45" class="n">Moving stacks</text><text x="707" y="59" class="m">stack_1</text><text x="707" y="72" class="b">0.2–0.85 Hz</text></g><g><title>refstack_1</title><rect x="698" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="105" class="n">Reference</text><text x="707" y="119" class="m">refstack_1</text><text x="707" y="132" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_1 (changed)</title><rect x="870" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="879" y="45" class="n">MWCS</text><text x="879" y="59" class="m">mwcs_1</text><text x="879" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stretching_1 (added)</title><rect x="870" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="879" y="105" class="n">Stretching</text><text x="879" y="119" class="m">stretching_1</text><text x="879" y="132" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_1 (added)</title><rect x="870" y="148" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="879" y="165" class="n">WCT</text><text x="879" y="179" class="m">wavelet_1</text><text x="879" y="192" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_1 (changed)</title><rect x="1042" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="1051" y="45" class="n">MWCS dt/t</text><text x="1051" y="59" class="m">mwcs_dtt_1</text><text x="1051" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stretching_dvv_1 (added)</title><rect x="1042" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1051" y="105" class="n">Stretching dv/v</text><text x="1051" y="119" class="m">stretching_dvv_1</text><text x="1051" y="132" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_dtt_1 (added)</title><rect x="1042" y="148" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1051" y="165" class="n">WCT dt/t</text><text x="1051" y="179" class="m">wavelet_dtt_1</text><text x="1051" y="192" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_dvv_1</title><rect x="1214" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1223" y="45" class="n">MWCS dv/v</text><text x="1223" y="59" class="m">mwcs_dtt_dvv_1</text><text x="1223" y="72" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_dtt_dvv_1 (added)</title><rect x="1214" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1223" y="105" class="n">WCT dv/v</text><text x="1223" y="119" class="m">wavelet_dtt_dvv_1</text><text x="1223" y="132" class="b">0.2–0.85 Hz</text></g></svg></div></div><p>Parameters that differ (an unset value is MSNoise’s default):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 28.0%" />
+<col style="width: 27.0%" />
+<col style="width: 27.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p>Recommended</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preprocess_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">preprocess_store</span></code></p></td>
+<td><p>Y (default)</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cc_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">keep_all</span></code></p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cc_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">time_norm_after_whiten</span></code></p></td>
+<td><p>0.0</p></td>
+<td><p>-2.0 (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mwcs_step</span></code></p></td>
+<td><p>5.0</p></td>
+<td><p>2.0 (default)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mwcs_wlen</span></code></p></td>
+<td><p>10.0</p></td>
+<td><p>12.0 (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs_dtt_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dtt_maxdtt</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p>0.02 (default)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs_dtt_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dtt_maxerr_cycles</span></code></p></td>
+<td><p>0.053</p></td>
+<td><p>0.2 (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs_dtt_1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dtt_mincoh</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p>0.65 (default)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Steps only in the recommended run: <code class="docutils literal notranslate"><span class="pre">stretching_1</span></code>, <code class="docutils literal notranslate"><span class="pre">stretching_dvv_1</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelet_1</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelet_dtt_1</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelet_dtt_dvv_1</span></code>.</p>
+</section>
+</section>
+<section id="data-bundles">
+<h2>Data bundles<a class="headerlink" href="#data-bundles" title="Link to this heading"></a></h2>
+<table class="docutils align-default" style="width: 100%">
+<colgroup>
+<col style="width: 10.0%" />
+<col style="width: 35.0%" />
+<col style="width: 10.0%" />
+<col style="width: 15.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>SHA256</p></th>
+<th class="head"><p>URL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stack</span></code></p></td>
+<td><p>Stacked CCFs for all movstacks</p></td>
+<td><p>7.8 GB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">d084daf3e6bd...</span></code></p></td>
+<td><p><a class="reference external" href="ftp://ftp-as.oma.be/dist/astro/Lecocq.T/MRP/2014_Lecocq_MSNoiseUndervolc/level_stack.tar.zst">download</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dvv</span></code></p></td>
+<td><p>Final dv/v MWCS for all movstacks</p></td>
+<td><p>0.004 GB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bcb4b08d3417...</span></code></p></td>
+<td><p><a class="reference external" href="ftp://ftp-as.oma.be/dist/astro/Lecocq.T/MRP/2014_Lecocq_MSNoiseUndervolc/level_dvv.tar.zst">download</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-to-use">
+<h2>How to use<a class="headerlink" href="#how-to-use" title="Link to this heading"></a></h2>
+<p>Run it again (<a class="reference internal" href="../../rerun.html"><span class="doc">Run a paper again</span></a>): <code class="docutils literal notranslate"><span class="pre">project_recommended.yaml</span></code> (the recommended run; <code class="docutils literal notranslate"><span class="pre">project_paper*.yaml</span></code> for the paper’s processing).</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>msnoise<span class="w"> </span>db<span class="w"> </span>init<span class="w"> </span>--from-yaml<span class="w"> </span>MSNoise_Reproducible_Papers/papers/2014_Lecocq_MSNoiseUndervolc/project_recommended.yaml
+msnoise<span class="w"> </span>config<span class="w"> </span>check
+msnoise<span class="w"> </span>utils<span class="w"> </span>run-workflow
+</pre></div>
+</div>
+<p>Use the published results (<a class="reference internal" href="../../reuse.html"><span class="doc">Use a published result</span></a>): level <code class="docutils literal notranslate"><span class="pre">dvv</span></code>, 0.004 GB, downloaded once.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">msnoise.papers</span><span class="w"> </span><span class="kn">import</span> <span class="n">MRP</span>
+
+<span class="n">paper</span> <span class="o">=</span> <span class="n">MRP</span><span class="p">()</span><span class="o">.</span><span class="n">get_paper</span><span class="p">(</span><span class="s2">"2014_Lecocq_MSNoiseUndervolc"</span><span class="p">)</span>
+<span class="n">project</span> <span class="o">=</span> <span class="n">paper</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"dvv"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"mwcs_dtt_dvv"</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">get_dvv</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Notebooks</span></p>
+<div class="nbsphinx-gallery">
+<a class="reference internal" href="nb_02_interferogram.html">
+  <div><img alt="" src="../../_static/nbsphinx-no-thumbnail.svg"></div>
+  <div>Figure 3 — Interferogram and Correlation Coefficients</div>
+</a>
+<a class="reference internal" href="nb_04_dvv.html">
+  <div><img alt="" src="../../_images/auto_papers_2014_Lecocq_MSNoiseUndervolc_nb_04_dvv_6_0.png"></div>
+  <div>Figures 7 &amp; 8 — dv/v Timeseries</div>
+</a>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../contributing.html" class="btn btn-neutral float-left" title="Contributing a Paper" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nb_02_interferogram.html" class="btn btn-neutral float-right" title="Figure 3 — Interferogram and Correlation Coefficients" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Lecocq.
+      <span class="lastupdated">Last updated on 2026-12-12 23:38.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+   
+  
+  <p class="mrp-build">Built from commit
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/2e447fb86916421210d55997980d591907ab0c40">2e447fb8</a>
+    with MSNoise 2.0.0a2.dev66+g2d27fa863.</p>
+  
+
+
+</body>
+</html>
