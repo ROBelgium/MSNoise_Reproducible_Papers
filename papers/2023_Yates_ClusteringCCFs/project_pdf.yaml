@@ -40,7 +40,8 @@ cc_1:
   maxlag: 120.0
   corr_duration: 1800.0             # 30-min windows (§2.2)
   overlap: 0.0
-  winsorizing: -1                   # 1-bit normalization (§2.2)
+  time_norm_before_whiten: -1                   # 1-bit normalization (§2.2)
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   whitening: "A"                    # spectral whitening applied to all (§2.2)
   components_to_compute: "ZZ"
   components_to_compute_single_station: "EN,EZ,NZ,EE,NN,ZZ"
@@ -87,7 +88,8 @@ cc_2:
   maxlag: 120.0
   corr_duration: 1800.0
   overlap: 0.0
-  winsorizing: -1
+  time_norm_before_whiten: -1
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   whitening: "A"
   components_to_compute: "ZZ"
   components_to_compute_single_station: "EN,EZ,NZ,EE,NN,ZZ"

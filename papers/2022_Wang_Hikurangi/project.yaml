@@ -56,7 +56,8 @@ cc_1:
   maxlag: 200.0                     # lag window extends to ±70 s + margin
   corr_duration: 14400.0
   overlap: 0.7
-  winsorizing: 3.0                  # §3: "clipping data at three times the RMS"
+  time_norm_before_whiten: 3.0                  # §3: "clipping data at three times the RMS"
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   # §3: "spectral whitening between 2.5 to 20 s" = 0.05–0.4 Hz
   # whitening applied for cross-components (all SC pairs have different components)
   whitening: "C"
@@ -104,7 +105,7 @@ mwcs_dtt_1:
   dtt_width: 50.0                   # 20 + 50 = 70 s
   dtt_sides: "both"
   dtt_mincoh: 0.89                  # §3: "threshold of coherence is set to 0.89"
-  dtt_maxerr: 0.1                   # §3: "error greater than 0.1 seconds are excluded"
+  dtt_maxerr_cycles: 0.024   # was dtt_maxerr: 0.1 s; × centre 0.2355 Hz
   dtt_maxdtt: 0.2                   # §3: "delay time measurements greater than 0.2 seconds excluded"
 
 mwcs_dtt_dvv_1:
@@ -118,7 +119,8 @@ cc_2:
   maxlag: 200.0
   corr_duration: 1800.0
   overlap: 0.7
-  winsorizing: 3.0
+  time_norm_before_whiten: 3.0
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   whitening: "C"
   components_to_compute: ""
   components_to_compute_single_station: "ZR,ZT,RT"
@@ -158,7 +160,7 @@ mwcs_dtt_2:
   dtt_width: 50.0
   dtt_sides: "both"
   dtt_mincoh: 0.89
-  dtt_maxerr: 0.1
+  dtt_maxerr_cycles: 0.024   # was dtt_maxerr: 0.1 s; × centre 0.2355 Hz
   dtt_maxdtt: 0.2
 
 mwcs_dtt_dvv_2:

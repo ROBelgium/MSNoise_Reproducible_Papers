@@ -31,12 +31,12 @@ cc_1:
   corr_duration: 1800.0
   overlap: 0.0
   # Paper: "Windsorizing of three times RMS"
-  winsorizing: 3.0
+  time_norm_before_whiten: 3.0
   # Paper: "whitening the amplitude of the signal between two configured
   #         frequencies" — classical CC with spectral whitening
   whitening: "A"
   whitening_type: B               # brutal (amplitude→1), original MSNoise method
-  clip_after_whiten: "N"
+  time_norm_after_whiten: 0.0   # was clip_after_whiten: N
   stack_method: linear
   # Paper: "Only ZZ components have been calculated for different stations
   #         (no auto correlation)"
@@ -55,7 +55,6 @@ filter_1:
   CC: "Y"
   SC: "N"
   AC: "N"
-  used: "Y"
 
 stack_1:
   after: filter_1
@@ -92,7 +91,7 @@ mwcs_dtt_1:
   dtt_lag: static
   dtt_sides: both
   dtt_mincoh: 0.5
-  dtt_maxerr: 0.1
+  dtt_maxerr_cycles: 0.053   # was dtt_maxerr: 0.1 s; × centre 0.525 Hz
   dtt_maxdtt: 0.5
 
 mwcs_dtt_dvv_1:
@@ -104,7 +103,6 @@ mwcs_dtt_dvv_1:
   #          but the error on the latter is an order of magnitude larger"
   # → use free-intercept slope for CC; m0 available as cross-check
   dvv_cc_value: m
-  dvv_cc_error: em
   dvv_weighted_mean: "Y"
   dvv_trimmed_mean: "Y"
   dvv_output_percent: "Y"

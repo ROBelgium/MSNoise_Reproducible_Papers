@@ -74,7 +74,7 @@ patternProperties:
         description: 'Start Date to process: [1970-01-01]=''since beginning of the archive'''
       enddate:
         type: string
-        description: 'End Date to process: [2100-01-01]=''No end'''
+        description: Last day to process (YYYY-MM-DD). 2100-01-01 = no end.
       crondays:
         type: string
         description: Number of days to monitor with scan_archive, typically used in cron (should be a float representing a
@@ -87,13 +87,30 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Is MSNoise going to run on an HPC?
+        description: 'Y: workers do not create the jobs of the next step; run ``msnoise new-jobs --after <category>`` between
+          steps (``run-workflow --hpc`` does it). For schedulers that run each step as a separate job.'
       output_folder:
         type: string
         description: Folder in which all the results will be output (base of the folder structure)
       fdsn_retries:
         type: integer
         description: Number of retry attempts for transient FDSN/EIDA network errors (timeout etc)
+      netcdf_compression:
+        type: string
+        enum:
+        - zstd
+        - zlib
+        - none
+        description: 'Compression of the NetCDF outputs: zstd (level 1, fast; zlib when the HDF5 zstd plugin is missing),
+          zlib (level 1, readable by every NetCDF/HDF5 tool) or none. Lossless.'
+      netcdf_bitround:
+        type: integer
+        description: 'Lossy: keep this many mantissa bits of the float32 outputs before compression (BitRound). 0: lossless.
+          16: relative error below 1e-5, files about 15 % smaller. Not applied to the stretching output (De'
+      fdsn_bulk_channels:
+        type: integer
+        description: 'At most this many channels per FDSN/EIDA bulk request (the stations of a preprocess batch are fetched
+          in several requests): servers limit the request size; large arrays (hundreds of stations). 0: one '
       fdsn_min_coverage:
         type: number
         description: Minimum fraction of the requested time window that must be returned by FDSN/EIDA for the job to succeed
@@ -117,19 +134,20 @@ patternProperties:
             type: string
       cc_sampling_rate:
         type: number
-        description: Sampling Rate for the CrossCorrelation (in Hz)
+        description: Sampling rate the data are brought to (Hz), the rate of the cross-correlation.
       resampling_method:
         type: string
         enum:
         - Lanczos
         - Decimate
-        description: Resampling method
+        description: 'How the data are brought to ``cc_sampling_rate``: Decimate (integer factor, after the anti-alias low-pass)
+          or Lanczos (any ratio).'
       preprocess_lowpass:
         type: number
-        description: Preprocessing Low-pass value (in Hz)
+        description: Anti-alias low-pass before resampling (Hz); below ``cc_sampling_rate``/2.
       preprocess_highpass:
         type: number
-        description: Preprocessing High-pass value (in Hz)
+        description: High-pass applied in preprocessing (Hz); removes long-period drift before correlating.
       preprocess_max_gap:
         type: number
         description: Preprocessing maximum gap length that will be filled by interpolation (in seconds)
@@ -142,15 +160,22 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Remove instrument response
+        description: 'Y: remove the instrument response (files in ``global.response_path``, or the stations'' StationXML).'
       response_prefilt:
         type: string
-        description: Remove instrument correction pre-filter (in Hz, see <a href='https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html'
-          target="_blank">ObsPy Doc</a> for what it means.)
+        description: 'Remove instrument correction pre-filter (in Hz, see <a href=''https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html''
+          target="_blank">ObsPy Doc</a> for what it means.) The '
       preprocess_components:
         type: string
         description: 'Components to preprocess: ``Z`` only is enough for ZZ Cross-Correlation (CC) jobs, while ``E,N,Z`` is
           needed if e.g. SC jobs are desired.'
+      preprocess_store:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: write the preprocessed days (one float32 MiniSEED per station and day, about 7 MB at 20 Hz), read
+          by the CC step. N: write nothing; each CC step preprocesses its days in memory.'
   ^cc_\d+$:
     type: object
     additionalProperties: false
@@ -163,7 +188,7 @@ patternProperties:
             type: string
       cc_sampling_rate:
         type: number
-        description: Sampling Rate for the CrossCorrelation (in Hz)
+        description: Sampling rate of the cross-correlation (Hz). Must equal preprocess.cc_sampling_rate.
       cc_normalisation:
         type: string
         enum:
@@ -171,20 +196,34 @@ patternProperties:
         - POW
         - MAX
         - ABSMAX
-        description: Normalisation method for individual `corr_duration`) CCFs, default is not normalized (NO), but can be
-          normalized based on the power of the two traces (POW), or by the maximum (MAX) or absolute maximum
+        description: 'Normalisation of each window CCF: NO (none), POW (by the power of the two traces), MAX (by its maximum)
+          or ABSMAX (by its absolute maximum).'
       maxlag:
         type: number
-        description: Maximum lag (in seconds)
+        description: 'Lags kept in the CCFs: −maxlag…+maxlag (s). Must cover the coda windows used by the dv/v steps.'
       corr_duration:
         type: number
-        description: Data windows to correlate (in seconds)
+        description: Length of the windows a day is cut into before correlating (s); 1800 gives 48 windows per day, stacked
+          into the daily CCF.
       overlap:
         type: number
-        description: Amount of overlap between data windows [0:1]
-      winsorizing:
+        description: Overlap between consecutive windows, as a fraction of ``corr_duration`` (0 = none, 0.5 = half).
+      time_norm_before_whiten:
         type: number
-        description: Winsorizing at N time RMS , 0 disables winsorizing, -1 enables 1-bit normalization
+        description: 'Time-domain normalisation of the broadband trace, once, before the whitening and the band-pass (Bensen
+          et al. 2007): k > 0 clips at k × RMS, -1 one-bit, -2 running absolute mean normalisation (RAMN), '
+      time_norm_after_whiten:
+        type: number
+        description: 'Time-domain normalisation per filter, after the whitening in that band (or after the band-pass when
+          there is no whitening), then band-limited again; same values as time_norm_before_whiten. Default -2 '
+      ramn_window:
+        type: number
+        description: 'RAMN window half-length in seconds (used when a time_norm_* parameter is -2): the window is 2·half+1
+          samples. 0 = auto: a quarter of the longest period of the band, 1/(4·freqmin), so the full window i'
+      ramn_eqfilt:
+        type: string
+        description: 'Optional earthquake-band filter ''fmin,fmax'' in Hz: RAMN weights of time_norm_before_whiten = -2 are
+          computed on a bandpassed copy of the trace (Bensen et al. 2007 eq. 2); empty = weights from the raw '
       whitening:
         type: string
         enum:
@@ -200,20 +239,15 @@ patternProperties:
         - PSD
         - HANN
         description: 'Type of spectral whitening function to use: [B]rutal (amplitude to 1.0), divide spectrum by its [PSD]
-          or by band-passing the white spectrum with a hanning-window [HANN]. WARNING: only works for comput'
-      clip_after_whiten:
-        type: string
-        enum:
-        - Y
-        - N
-        description: Do the clipping (winsorizing) after whitening?
+          or by band-passing the white spectrum with a hanning-window [HANN]. B and HANN normalise each comp'
       stack_method:
         type: string
         enum:
         - linear
         - pws
         - tfpws
-        description: 'Stack Method: Linear Mean or Phase Weighted Stack or Time-Frequency Phase Weighted Stack'
+        description: 'Stack of the windows of a day into the daily file (keep_days): linear, pws or tfpws. The stack step
+          reads the per-window files when keep_all = Y, so this only shapes the daily files then.'
       pws_timegate:
         type: number
         description: If ``stack_method`` ='pws', width of the smoothing (in seconds)
@@ -225,24 +259,49 @@ patternProperties:
         description: Number of log-spaced CWT scales for tf-PWS daily stacking (``stack_method`` = tfpws only)
       components_to_compute:
         type: string
-        description: List (comma separated) of components to compute between two different stations
+        description: Components correlated between two stations, comma separated (ZZ, ZE, …, NN). For R/T, compute all 9 Z/E/N
+          pairs and set ``rotation_components``.
       cc_type:
         type: string
         enum:
         - CC
         - PCC
-        description: 'Cross-Correlation type: CC for classical FFT-based correlation ; PCC for Phase Crosse Correlation (FastPCC''s
-          PCC2, Ventosa et al)'
+        description: 'Correlation type: CC, classical FFT correlation; PCC, phase cross-correlation (FastPCC PCC2, Ventosa
+          et al.), amplitude-independent.'
       components_to_compute_single_station:
         type: string
-        description: List (comma separated) of components within a single station. ZZ would be the autocorrelation of Z component,
-          while ZE or ZN are the cross-components. Defaults to [], no single-station computations ar
+        description: 'Components correlated within one station: ZZ, EE, NN are autocorrelations, ZE, ZN, EN… cross-components.
+          Empty: no single-station correlation.'
+      max_distance:
+        type: number
+        description: 'Only correlate station pairs closer than this (km); 0: no limit. For dense arrays (nodes, DAS) it cuts
+          the pairs, the jobs and the computation. Applied when the CC jobs are created.'
+      min_distance:
+        type: number
+        description: 'Only correlate station pairs at least this far apart (km); 0: no limit. Applied when the CC jobs are
+          created.'
+      virtual_sources:
+        type: string
+        description: 'Comma-separated stations (NET.STA or NET.STA.LOC) correlated with every other station (one-to-all: virtual
+          source gathers, focal spots). Empty: all pairs. Applied when the CC jobs are created, with ma'
+      output_layout:
+        type: string
+        enum:
+        - pair
+        - tile
+        description: 'File layout of the CCFs: pair (one file per pair and day) or tile (one file per tile of stations and
+          day: stations are hashed into tile_blocks blocks, a tile holds all the pairs between two blocks). t'
+      tile_blocks:
+        type: integer
+        description: 'Number of station blocks of the tile layout (output_layout = tile): tile_blocks*(tile_blocks+1)/2 tiles,
+          each claimed and written by one CC worker per day. About N/tile_blocks stations per block: aim '
       cc_type_single_station_AC:
         type: string
         enum:
         - CC
         - PCC
-        description: Auto-Correlation type (same as for cc_type)
+        description: 'Correlation type for auto-correlations: PCC (default) or CC. PCC ignores amplitudes, so autocorrelations
+          stay stable from day to day (on real 1-day stacks at 0.5–2 Hz, correlation with the REF 0.97 wi'
       cc_type_single_station_SC:
         type: string
         enum:
@@ -260,11 +319,25 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Keep all daily cross-corr
+        description: 'Write the daily CCFs (all windows of a day stacked). The stack and reference steps read them: keep Y.'
       cc_taper_fraction:
         type: number
         description: 'Fraction of each trace to taper (cosine) before cross-correlation. Applied symmetrically to both ends.
           Standard seismological convention is 0.04 (4%). Range: 0.0 (no taper) to 0.5 (full Hann window).'
+      rotation_components:
+        type: string
+        description: Rotated component CCFs produced by 'msnoise cc rotate' and picked up by downstream steps; empty (default)
+          = no rotated components. Set e.g. 'ZZ,ZR,ZT,RZ,RR,RT,TZ,TR,TT' to enable them. Needs Z/E/N cha
+      rotation_azimuth_single_station:
+        type: number
+        description: Reference azimuth (deg from North) used on both sides for single-station (A:A) tensor rotation
+      whitening_psd_share:
+        type: string
+        enum:
+        - ZEN
+        - EN
+        description: Components whose PSDs are averaged into a shared PSD before PSD whitening, preserving their relative
+          amplitudes (EN = legacy E/N-only sharing). With ZEN, a Z-only study is still divided by the mean Z/
   ^filter_\d+$:
     type: object
     additionalProperties: false
@@ -277,10 +350,11 @@ patternProperties:
             type: string
       freqmin:
         type: number
-        description: Lower frequency bound (Hz)
+        description: Low corner of the band (Hz). The CCFs are whitened and filtered in this band; MWCS / wavelet bands must
+          lie inside it.
       freqmax:
         type: number
-        description: Upper frequency bound (Hz)
+        description: High corner of the band (Hz); below ``cc_sampling_rate``/2.
       CC:
         type: string
         enum:
@@ -299,12 +373,6 @@ patternProperties:
         - Y
         - N
         description: Compute auto-correlation from single station components
-      used:
-        type: string
-        enum:
-        - Y
-        - N
-        description: Whether this filter is active
   ^stack_\d+$:
     type: object
     additionalProperties: false
@@ -322,6 +390,10 @@ patternProperties:
         - pws
         - tfpws
         description: 'Stack Method: Linear Mean or Phase Weighted Stack'
+      mov_min_coverage:
+        type: number
+        description: 'Fraction (0–1) of the CC windows (keep_all) or days that a moving stack must contain to be kept; 0 keeps
+          a stack made of a single window. E.g. 0.5: a 30D stack needs 15 days.'
       pws_timegate:
         type: number
         description: If ``stack_method`` ='pws', width of the smoothing (in seconds)
@@ -330,24 +402,35 @@ patternProperties:
         description: If ``stack_method`` ="pws", Power of the Weighting
       mov_stack:
         type: string
-        description: 'A list of two parameters: the time to "roll" over (default 1 day) and the granularity (step) of the
-          resulting stacked CCFs (default 1 day) to stack for the Moving-window stacks. This can be a list of '
+        description: 'Moving stacks: a list of (window, step) pairs, e.g. ((''1D'',''1D''),(''5D'',''1D'')). Any pandas time
+          span (''12h'', ''30min'', ''2D'').'
       wienerfilt:
         type: string
         enum:
         - Y
         - N
-        description: Apply wiener filter before stacking? Y[N]
+        description: 'Y: 2-D Wiener filter on the CCF image (date × lag) before stacking, to reduce incoherent noise.'
       wiener_mlen:
         type: string
-        description: Smoothing along date axis (time delta)
+        description: Wiener smoothing length along the dates (time delta, e.g. 24h).
+      wiener_maxgap:
+        type: integer
+        description: 'Missing CCFs (windows, or days without keep_all) that the Wiener filter bridges; a longer gap splits
+          the image, each block filtered on its own. 0: any missing CCF splits.'
       wiener_nlen:
         type: string
-        description: Smoothing along lag time axis (time delta)
+        description: Wiener smoothing length along the lags (time delta, e.g. 0.5s).
       tfpws_nscales:
         type: integer
         description: Number of log-spaced CWT scales spanning freqmin–freqmax for tf-PWS stacking (``stack_method`` = tfpws
           only)
+      wiener_mode:
+        type: string
+        enum:
+        - scipy
+        - adaptive
+        description: 'Wiener filter implementation: adaptive (centred odd box, reflected edges, timestamp-aware gap segmentation)
+          or scipy (MSNoise 1.x: an even box shifts the output by half a cell, +0.025 s and 15 min wit'
   ^refstack_\d+$:
     type: object
     additionalProperties: false
@@ -360,12 +443,12 @@ patternProperties:
             type: string
       ref_begin:
         type: string
-        description: Start of REF period. Absolute date (YYYY-MM-DD) OR negative integer for rolling-index mode (e.g. -5 means
-          5 windows before current)
+        description: 'Start of REF period. Absolute date (YYYY-MM-DD) OR, for a rolling reference, a negative integer (windows:
+          -5 = 5 moving-stack windows before the current one) or a negative time span (-5D, -12h: from 5'
       ref_end:
         type: string
-        description: End of REF period. Absolute date (YYYY-MM-DD) OR negative integer (e.g. -1 means exclude self). Must
-          be > ref_begin when both are negative.
+        description: 'End of REF period. Absolute date (YYYY-MM-DD) OR, rolling, same kind as ref_begin, inclusive: -1 = previous
+          window (0 is treated as -1), or a time span (-1D, 0D; the current window is always left out)'
       stack_method:
         type: string
         enum:
@@ -388,6 +471,10 @@ patternProperties:
       wiener_mlen:
         type: string
         description: Wiener smoothing along date axis (time delta, e.g. 24h)
+      wiener_maxgap:
+        type: integer
+        description: 'Missing CCFs (windows, or days without keep_all) that the Wiener filter bridges; a longer gap splits
+          the image, each block filtered on its own. 0: any missing CCF splits.'
       wiener_nlen:
         type: string
         description: Wiener smoothing along lag-time axis (time delta, e.g. 0.5s)
@@ -395,6 +482,13 @@ patternProperties:
         type: integer
         description: Number of log-spaced CWT scales spanning freqmin–freqmax for tf-PWS stacking (``stack_method`` = tfpws
           only)
+      wiener_mode:
+        type: string
+        enum:
+        - scipy
+        - adaptive
+        description: 'Wiener filter implementation: adaptive (centred odd box, reflected edges, timestamp-aware gap segmentation)
+          or scipy (MSNoise 1.x: an even box shifts the output by half a cell, +0.025 s and 15 min wit'
   ^mwcs_\d+$:
     type: object
     additionalProperties: false
@@ -407,16 +501,42 @@ patternProperties:
             type: string
       freqmin:
         type: number
-        description: The lower frequency bound to apply MWCS
+        description: Low end of the band (Hz) in which MWCS fits the cross-spectrum phase. Inside the filter band.
       freqmax:
         type: number
-        description: The upper frequency bound to apply MWCS
+        description: High end of the MWCS band (Hz). Inside the filter band.
       mwcs_wlen:
         type: number
-        description: Window length to perform MWCS
+        description: 'Length of the sliding windows in which the delay is measured (s). Longer: more stable, fewer points.
+          Hold at least one period of ``freqmin`` (12 s for the default 0.1 Hz).'
       mwcs_step:
         type: number
-        description: Step of the windowing procedure in MWCS
+        description: Step between MWCS windows (s). Smaller than ``mwcs_wlen`` for overlapping windows.
+      mwcs_whiten:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Divide each correlation function (the REF and every stack) by its own smoothed amplitude spectrum in
+          the MWCS band before measuring: zero phase, so delays are kept; removes the bias of a peaked spectr'
+      mwcs_whiten_smooth:
+        type: number
+        description: Width of the spectral smoothing and of the band edges, as a fraction of the MWCS band.
+      mwcs_whiten_mute:
+        type: number
+        description: 'Autocorrelations and single-station pairs: lags shorter than this are muted before whitening (zero-lag
+          peak). Keep it ≤ ``dtt_ac_minlag``.'
+      mwcs_coh_smoothing:
+        type: number
+        description: 'Half-width of the coherence smoothing, in independent frequencies (1 / mwcs_wlen Hz each). 7: pure noise
+          gives a coherence of about 0.4, below mwcs_dtt.dtt_mincoh. 0: the 5-bin phase smoothing (MSNois'
+      mwcs_delay:
+        type: string
+        enum:
+        - coherent
+        - unwrap
+        description: 'How the delay of a window is measured: coherent (the delay that best aligns the phases over the band,
+          no unwrapping; unbiased down to a low SNR) or unwrap (least squares on the unwrapped phase, MSNois'
   ^mwcs_dtt_\d+$:
     type: object
     additionalProperties: false
@@ -429,35 +549,55 @@ patternProperties:
             type: string
       dtt_minlag:
         type: number
-        description: Minimum lag time
+        description: 'Start of the lag window (s) for station pairs: with ``dtt_lag`` = dynamic (default), the margin after
+          the direct wave (window starts at distance / ``dtt_v`` + this); with static, the start itself. Sin'
+      dtt_ac_minlag:
+        type: number
+        description: 'Start of the lag window (s) for single-station pairs (autocorrelations and cross-components of one station),
+          in both lag modes: skips the zero-lag peak.'
       dtt_width:
         type: number
-        description: Width of the time lag window
+        description: Length of the lag window (s), from its start.
       dtt_lag:
         type: string
         enum:
         - static
         - dynamic
-        description: How is the lag window defined for MWCS
+        description: 'dynamic (default): window starts at interstation distance / ``dtt_v`` + ``dtt_minlag``; static: at ``dtt_minlag``.
+          Single-station pairs start at ``dtt_ac_minlag`` in both modes.'
       dtt_v:
         type: number
-        description: What velocity to use to avoid ballistic waves
+        description: Velocity of the direct (ballistic) waves the lag window skips in dynamic mode; lower is safer.
       dtt_sides:
         type: string
         enum:
         - both
         - left
         - right
-        description: Which sides to use
+        description: 'Lags used for the fit: both, left (negative lags) or right (positive lags). Autocorrelations use right
+          for both (their two sides are the same samples).'
       dtt_mincoh:
         type: number
-        description: Minimum coherence on dt measurement
-      dtt_maxerr:
+        description: MWCS windows with a lower coherence are left out of the dt/t fit (0–1).
+      dtt_maxerr_cycles:
         type: number
-        description: Maximum error on dt measurement
+        description: 'MWCS windows whose delay error ``EM`` exceeds this fraction of a period at the centre of the MWCS band,
+          (freqmin + freqmax) / 2, are left out of the dt/t fit: a phase error, so the same value works in'
       dtt_maxdtt:
         type: number
-        description: Maximum dt/t value
+        description: MWCS windows with abs(dt/t) above this are left out of the fit (fraction; 0.02 = 2 %, the default stretching
+          range).
+      dtt_fit:
+        type: string
+        enum:
+        - huber
+        - ls
+        description: 'Fit of the delays against lag: huber (robust weighted fit: windows far from the line, e.g. late windows
+          near the noise level, lose weight) or ls (weighted least squares, MSNoise < 2.0).'
+      dtt_pmax:
+        type: number
+        description: 'Phase test: a time step whose MWCS phases (all windows of the lag window, all frequencies) agree with
+          one dt/t within dtt_maxdtt no better than those of a current trace independent of the reference wo'
   ^mwcs_dtt_dvv_\d+$:
     type: object
     additionalProperties: false
@@ -473,8 +613,8 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station different location;
-          AC=autocorrelation.
+        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station and different components
+          (e.g. ZE); AC=autocorrelation.
       dvv_split_components:
         type: string
         enum:
@@ -487,36 +627,19 @@ patternProperties:
         - m
         - m0
         description: dv/v column to use for CC (inter-station) pairs. m=free-intercept slope; m0=forced-through-zero slope.
-      dvv_cc_error:
-        type: string
-        enum:
-        - em
-        - em0
-        description: 'Error column for CC pairs. Must match dvv_cc_value: em for m; em0 for m0.'
+          The error column follows (em or em0).
       dvv_sc_value:
         type: string
         enum:
         - m
         - m0
-        description: 'dv/v column for SC (single-station different location) pairs. m0 recommended: no clock error expected.'
-      dvv_sc_error:
-        type: string
-        enum:
-        - em
-        - em0
-        description: Error column for SC pairs.
+        description: 'dv/v column for SC (same station and different components) pairs. m0 recommended: no clock error expected.'
       dvv_ac_value:
         type: string
         enum:
         - m
         - m0
         description: 'dv/v column for AC (autocorrelation) pairs. m0 recommended: no clock error expected.'
-      dvv_ac_error:
-        type: string
-        enum:
-        - em
-        - em0
-        description: Error column for AC pairs.
       dvv_quality_min:
         type: number
         description: Minimum mean coherence (mcoh) to include a pair at a given time step. Set to 0 to disable.
@@ -531,10 +654,11 @@ patternProperties:
         enum:
         - Y
         - N
-        description: 'Compute trimmed mean: reject pairs whose dv/v deviates more than dvv_trim_limit sigma from the mean.'
+        description: 'Compute a sigma-clipped mean: reject pairs whose dv/v deviates from the median by more than dvv_trim_limit
+          robust sigmas (1.4826 x median absolute deviation, small-sample corrected). Needs at least 5 '
       dvv_trim_limit:
         type: number
-        description: Sigma cutoff for trimmed mean.
+        description: Cutoff, in robust sigmas (1.4826 x MAD), for the sigma-clipped (trimmed) mean.
       dvv_percentiles:
         type: string
         description: Comma-separated list of percentiles to save (e.g. 5,25,75,95).
@@ -544,6 +668,22 @@ patternProperties:
         - Y
         - N
         description: Output dv/v in percent (multiply slope by 100). If N output as fraction.
+      dvv_reconstruct:
+        type: string
+        enum:
+        - Y
+        - N
+        - deconvolve
+        description: 'With a rolling reference (refstack.ref_begin < 0): Y = invert the measurements (each made against the
+          mean of previous windows) into a dv/v series, as a fixed reference would give; deconvolve = also r'
+      dvv_reconstruct_smooth:
+        type: number
+        description: 'Regularisation of the reconstruction: weight of the second-difference (smoothness) penalty, relative
+          to the median data weight. Larger = smoother, less noise; 0.001-0.1 typical.'
+      dvv_reconstruct_anchor:
+        type: string
+        description: 'Period whose mean dv/v is set to zero, YYYY-MM-DD,YYYY-MM-DD (a rolling reference cannot see a constant).
+          Empty: mean of each pair''s whole series = 0. Use the same period for all pairs to compare them'
   ^stretching_\d+$:
     type: object
     additionalProperties: false
@@ -556,32 +696,49 @@ patternProperties:
             type: string
       stretching_minlag:
         type: number
-        description: Minimum lag time
+        description: 'Start of the lag window (s) for station pairs: with ``stretching_lag`` = dynamic (default), the margin
+          after the direct wave (window starts at distance / ``stretching_v`` + this); with static, the sta'
+      stretching_ac_minlag:
+        type: number
+        description: 'Start of the lag window (s) for single-station pairs (autocorrelations and cross-components of one station),
+          in both lag modes: skips the zero-lag peak.'
       stretching_width:
         type: number
-        description: Width of the time lag window
+        description: Length of the lag window (s), from its start.
       stretching_lag:
         type: string
         enum:
         - static
         - dynamic
-        description: How the lag window is defined for stretching
+        description: 'dynamic (default): window starts at interstation distance / ``stretching_v`` + ``stretching_minlag``;
+          static: at ``stretching_minlag``. Single-station pairs start at ``stretching_ac_minlag`` in both m'
       stretching_v:
         type: number
-        description: What velocity to use to avoid ballistic waves
+        description: Velocity of the direct (ballistic) waves the lag window skips in dynamic mode; lower is safer.
       stretching_sides:
         type: string
         enum:
         - both
         - left
         - right
-        description: Which sides to use
+        description: 'Lags compared: both, left (negative lags) or right (positive lags). Autocorrelations use right for both
+          (their two sides are the same samples).'
       stretching_max:
         type: number
-        description: Maximum stretching coefficient
+        description: Largest stretching tested, ± fraction (0.01 = ±1 %). A dv/v beyond it is not found.
       stretching_nsteps:
         type: integer
-        description: Number of stretching steps
+        description: Number of stretching values tested between −max and +max (resolution 2·max/(nsteps−1)).
+      stretching_whiten:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Divide each correlation function (the REF and every stack) by its own smoothed amplitude spectrum in
+          the filter band before measuring: zero phase, so delays are kept; removes the bias of a peaked spec'
+      stretching_whiten_smooth:
+        type: number
+        description: Width of the spectral smoothing and of the band edges, as a fraction of the filter band.
   ^stretching_dvv_\d+$:
     type: object
     additionalProperties: false
@@ -597,8 +754,8 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station different location;
-          AC=autocorrelation.
+        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station and different components
+          (e.g. ZE); AC=autocorrelation.
       dvv_split_components:
         type: string
         enum:
@@ -614,17 +771,18 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Compute 1/Error^2 weighted mean across pairs. Error is the half-width at full maximum of the Gaussian
-          fit.
+        description: Compute 1/Error^2 weighted mean across pairs. Error is the standard error of the stretching dv/v (Weaver
+          et al. 2011).
       dvv_trimmed_mean:
         type: string
         enum:
         - Y
         - N
-        description: 'Compute trimmed mean: reject pairs whose dv/v deviates more than dvv_trim_limit sigma from the mean.'
+        description: 'Compute a sigma-clipped mean: reject pairs whose dv/v deviates from the median by more than dvv_trim_limit
+          robust sigmas (1.4826 x median absolute deviation, small-sample corrected). Needs at least 5 '
       dvv_trim_limit:
         type: number
-        description: Sigma cutoff for trimmed mean.
+        description: Cutoff, in robust sigmas (1.4826 x MAD), for the sigma-clipped (trimmed) mean.
       dvv_percentiles:
         type: string
         description: Comma-separated list of percentiles to save (e.g. 5,25,75,95).
@@ -634,6 +792,22 @@ patternProperties:
         - Y
         - N
         description: 'Output dv/v in percent: dv/v(%) = (Delta-1)*100. If N output as raw Delta-1 fraction.'
+      dvv_reconstruct:
+        type: string
+        enum:
+        - Y
+        - N
+        - deconvolve
+        description: 'With a rolling reference (refstack.ref_begin < 0): Y = invert the measurements (each made against the
+          mean of previous windows) into a dv/v series, as a fixed reference would give; deconvolve = also r'
+      dvv_reconstruct_smooth:
+        type: number
+        description: 'Regularisation of the reconstruction: weight of the second-difference (smoothness) penalty, relative
+          to the median data weight. Larger = smoother, less noise; 0.001-0.1 typical.'
+      dvv_reconstruct_anchor:
+        type: string
+        description: 'Period whose mean dv/v is set to zero, YYYY-MM-DD,YYYY-MM-DD (a rolling reference cannot see a constant).
+          Empty: mean of each pair''s whole series = 0. Use the same period for all pairs to compare them'
   ^wavelet_\d+$:
     type: object
     additionalProperties: false
@@ -646,34 +820,49 @@ patternProperties:
             type: string
       wct_freqmin:
         type: number
-        description: The lower frequency bound to apply WCT
+        description: Low end of the wavelet band (Hz). Inside the filter band.
       wct_freqmax:
         type: number
-        description: The upper frequency bound to apply WCT
-      wct_ns:
+        description: High end of the wavelet band (Hz). Inside the filter band.
+      wct_ns_octaves:
         type: number
-        description: Smoothing parameter in frequency
+        description: 'Smoothing of the coherence across frequency: width of the moving average, in octaves (the same at every
+          frequency; 0.6 is the decorrelation length of the Morlet wavelet in scale, Torrence & Webster 19'
       wct_nt:
         type: number
-        description: Smoothing parameter in time
+        description: 'Smoothing of the coherence along time: Gaussian of standard deviation √(2·nt) × scale (0.25 as MATLAB
+          wcoherence). Larger is smoother but mixes neighbouring lags: nt = 5 underestimated dv/v by ~20 % o'
       wct_vpo:
-        type: number
-        description: 'Voices per octave: controls the scale resolution of the CWT. Values of 10-12 are standard in ambient-noise
-          WCT literature and give adequate time-frequency resolution for dv/v measurements. 20 (old def'
-      wct_nptsfreq:
         type: integer
-        description: Number of frequency points sampled linearly between wct_freqmin and wct_freqmax. Because adjacent wavelet
-          scales are correlated over ~1/vpo octaves, having more points than ~vpo*(log2(freqmax/freqmin)
+        description: 'Frequencies per octave of the (log) WCT grid. The grid only samples the transform: a band holds about
+          ln(fmax/fmin)/0.46 independent frequencies whatever vpo (fewer with the scale smoothing); 8 is eno'
       wct_norm:
-        type: boolean
+        type: string
+        enum:
+        - Y
+        - N
         description: If the REF and CCF are normalized before computing wavelet
       wavelet_type:
         type: string
-        description: Type of wavelet function used
+        description: Mother wavelet and its parameter, e.g. ('Morlet', 6.) (6 = non-dimensional central angular frequency
+          ω0; Torrence & Compo tabulate their constants for 6).
       wct_compute_dtt:
-        type: boolean
-        description: When True (default), compute dt/t inline during the wavelet step using ALL downstream wavelet_dtt config
-          sets, and write only the compact DTT/ERR/COH output — no intermediate WCT files are stored on d
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: compute dt/t during the wavelet step and write only dt/t, error and coherence (about 175 kB instead
+          of 2.5 GB per pair, component and year). N: also write the WCT arrays, to inspect them or to reru'
+      wct_whiten:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Divide each correlation function (the REF and every stack) by its own smoothed amplitude spectrum in
+          the wavelet band before measuring: zero phase, so delays are kept; removes the bias of a peaked spe'
+      wct_whiten_smooth:
+        type: number
+        description: Width of the spectral smoothing and of the band edges, as a fraction of the wavelet band.
   ^wavelet_dtt_\d+$:
     type: object
     additionalProperties: false
@@ -692,38 +881,61 @@ patternProperties:
         description: The upper frequency bound to compute the dv/v from the WCT
       wct_minlag:
         type: number
-        description: Minimum lag time
-      wct_width:
+        description: 'Start of the lag window (s) for station pairs: with ``wct_lag`` = dynamic (default), the margin after
+          the direct wave (window starts at distance / ``wct_v`` + this); with static, the start itself. Sin'
+      wct_ac_minlag:
         type: number
-        description: Width of the time lag window
+        description: 'Start of the lag window (s) for single-station pairs (autocorrelations and cross-components of one station),
+          in both lag modes: skips the zero-lag peak.'
       wct_lag:
         type: string
         enum:
         - static
         - dynamic
-        description: How is the lag window defined for WCT
+        description: 'dynamic (default): window starts at interstation distance / ``wct_v`` + ``wct_minlag``; static: at ``wct_minlag``.
+          Single-station pairs start at ``wct_ac_minlag`` in both modes.'
       wct_v:
         type: number
-        description: Velocity parameter used for dynamic lag calculation
+        description: Velocity of the direct (ballistic) waves the lag window skips in dynamic mode; lower is safer.
       wct_sides:
         type: string
         enum:
         - both
         - left
         - right
-        description: Which sides to use
+        description: 'Which lags to use: both, left (negative lags) or right (positive lags). Autocorrelations use right for
+          both (their two sides are the same samples).'
       wct_mincoh:
         type: number
-        description: Minimum coherence on dt measurement
-      wct_maxdt:
+        description: Points with a lower wavelet coherence (squared coherence R²) are left out of the dt/t fit (0–1).
+      wct_maxdtt:
         type: number
-        description: Maximum dt values
+        description: 'Largest abs(dt/t) measured (fraction; 0.02 = 2 %), as mwcs_dtt.dtt_maxdtt for MWCS. Phasor fit: the
+          search range of dt/t. Huber/ls fits: points with a larger abs(dt/t) are left out. Raise it for large'
       wct_codacycles:
         type: integer
-        description: Number of cycles of period
+        description: Shortest lag window, in periods of each frequency (it sets the window at low frequencies, where wct_width
+          holds few periods).
+      wct_width:
+        type: number
+        description: Length of the lag window, in seconds, at every frequency (as mwcs_dtt.dtt_width); at least wct_codacycles
+          periods. The window starts one period after wct_minlag.
       wct_min_nonzero:
         type: number
-        description: Percentage of data points with non-zero weighting
+        description: Minimum fraction of the coda samples with a non-zero weight for a frequency to be fitted (0.1 = 10 %).
+      wct_fit:
+        type: string
+        enum:
+        - auto
+        - phasor
+        - huber
+        - ls
+        description: 'Fit of the delays against lag at each frequency: phasor (default: on the phase circle, so a delay beyond
+          half a period and noise that wraps the phases do not bias dv/v), auto (phasor only where a dela'
+      wct_pmax:
+        type: number
+        description: 'Phase-consistency test: a time step whose phases (all frequencies) agree with one dt/t within wct_maxdtt
+          no better than those of a trace decorrelated from the reference would, at this p-value, gives N'
   ^wavelet_dtt_dvv_\d+$:
     type: object
     additionalProperties: false
@@ -736,30 +948,32 @@ patternProperties:
             type: string
       dvv_freqmin:
         type: number
-        description: Lower frequency bound (Hz) for dv/v extraction from the WCT-DTT output. Can be a subset of the parent
-          wct_dtt computation band — enables multi-band analysis from one broadband WCT run.
+        description: 'Lower frequency bound (Hz) for dv/v extraction from the WCT-DTT output. Empty (default): wct_dtt_freqmin.
+          Can be a subset of the parent wct_dtt computation band — enables multi-band analysis from one '
       dvv_freqmax:
         type: number
-        description: Upper frequency bound (Hz) for dv/v extraction. Multiple wavelet_dtt_dvv configsets with different freqmin/freqmax
-          can be linked to the same wct_dtt step.
+        description: 'Upper frequency bound (Hz) for dv/v extraction. Empty (default): wct_dtt_freqmax. Multiple wavelet_dtt_dvv
+          configsets with different freqmin/freqmax can be linked to the same wct_dtt step.'
       dvv_freq_agg:
         type: string
         enum:
-        - mean
+        - wmedian
+        - wmean
         - median
-        description: 'How to collapse the frequency dimension to a scalar dv/v time series: mean or median over the selected
-          band.'
+        - mean
+        description: 'How to collapse the frequency dimension to a scalar dv/v time series: wmedian (default) or wmean, weighted
+          by 1/ERR², or median, mean. On the log grid half of 0.1-1 Hz is below 0.3 Hz, where the error'
       dvv_quality_min:
         type: number
-        description: Minimum wavelet coherence (coh) to include a time-frequency cell before frequency averaging. Cells below
-          this threshold are masked.
+        description: 'Minimum wavelet coherence (coh = squared coherence R²) to include a time-frequency cell before frequency
+          averaging. Cells below this threshold are masked. 0 (default): no mask. At low SNR a mask keeps'
       dvv_split_pair_type:
         type: string
         enum:
         - Y
         - N
-        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station different location;
-          AC=autocorrelation.
+        description: Split dv/v by pair type (CC/SC/AC) separately. CC=inter-station; SC=same station and different components
+          (e.g. ZE); AC=autocorrelation.
       dvv_split_components:
         type: string
         enum:
@@ -777,10 +991,11 @@ patternProperties:
         enum:
         - Y
         - N
-        description: 'Compute trimmed mean: reject pairs whose dv/v deviates more than dvv_trim_limit sigma from the mean.'
+        description: 'Compute a sigma-clipped mean: reject pairs whose dv/v deviates from the median by more than dvv_trim_limit
+          robust sigmas (1.4826 x median absolute deviation, small-sample corrected). Needs at least 5 '
       dvv_trim_limit:
         type: number
-        description: Sigma cutoff for trimmed mean.
+        description: Cutoff, in robust sigmas (1.4826 x MAD), for the sigma-clipped (trimmed) mean.
       dvv_percentiles:
         type: string
         description: Comma-separated list of percentiles to save (e.g. 5,25,75,95).
@@ -789,7 +1004,23 @@ patternProperties:
         enum:
         - Y
         - N
-        description: Output dv/v in percent.
+        description: 'Y: dv/v in percent; N: as a fraction.'
+      dvv_reconstruct:
+        type: string
+        enum:
+        - Y
+        - N
+        - deconvolve
+        description: 'With a rolling reference (refstack.ref_begin < 0): Y = invert the measurements (each made against the
+          mean of previous windows) into a dv/v series, as a fixed reference would give; deconvolve = also r'
+      dvv_reconstruct_smooth:
+        type: number
+        description: 'Regularisation of the reconstruction: weight of the second-difference (smoothness) penalty, relative
+          to the median data weight. Larger = smoother, less noise; 0.001-0.1 typical.'
+      dvv_reconstruct_anchor:
+        type: string
+        description: 'Period whose mean dv/v is set to zero, YYYY-MM-DD,YYYY-MM-DD (a rolling reference cannot see a constant).
+          Empty: mean of each pair''s whole series = 0. Use the same period for all pairs to compare them'
   ^psd_\d+$:
     type: object
     additionalProperties: false
@@ -803,6 +1034,14 @@ patternProperties:
       psd_components:
         type: string
         description: Components to process for PSD, defaults to [E,N,Z], but can be any comma separated list (e.g. 'Z,E,N')
+      psd_response:
+        type: string
+        enum:
+        - remove
+        - counts
+        - auto
+        description: 'Instrument response of the PSDs: remove (acceleration, dB re 1 (m/s²)²/Hz; channels without a usable
+          response are skipped), counts (never removed: PSD of the raw counts, dB re 1 count²/Hz), auto (remo'
       psd_ppsd_length:
         type: number
         description: Length of data segments passed to psd in seconds. In the paper by McNamara et al (2004) a value of 3600
@@ -813,16 +1052,16 @@ patternProperties:
           the length of one segment, e.g. `psd_ppsd_length=3600` and `psd_ppsd_overlap=0.5` result in an ov
       psd_ppsd_period_smoothing_width_octaves:
         type: number
-        description: Determines over what period/frequency range the psd is smoothed around every central period/frequency.
-          Given in fractions of octaves (default of ``1`` means the psd is averaged over a full octave at e
+        description: Width of the smoothing around each central period, in octaves (1 = one full octave). Finer than ObsPy's
+          default (1) on purpose.
       psd_ppsd_period_step_octaves:
         type: number
-        description: Step length on frequency axis in fraction of octaves (default of ``0.125`` means one smoothed psd value
-          on the frequency axis is measured every 1/8 of an octave).
+        description: Step between central periods, in octaves (0.125 = one value every 1/8 octave). Finer than ObsPy's default
+          (0.125) on purpose.
       psd_ppsd_period_limits:
         type: string
-        description: 'Set custom lower and upper end of period range (e.g. ``(0.01, 100)`` seconds). The specified lower end
-          of period range will be set as the central period of the first bin (geometric mean of left/right '
+        description: 'Period range of the PSD bins, (shortest, longest) in seconds. The longest period is also limited by
+          the PPSD segment length and smoothing (about 70 s with the defaults at 20 Hz): the smaller of the tw'
       psd_ppsd_db_bins:
         type: string
         description: Specify the lower and upper boundary and the width of the db bins. The bin width might get adjusted to
@@ -846,6 +1085,6 @@ patternProperties:
         - DISP
         - VEL
         - ACC
-        description: What units do you want for the exported RMS
+        description: 'Ground-motion unit of the RMS: DISP (displacement), VEL (velocity) or ACC (acceleration).'
 additionalProperties: false
 unevaluatedProperties: false

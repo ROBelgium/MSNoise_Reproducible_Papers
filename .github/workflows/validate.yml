@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install jsonschema pyyaml "jsonschema[format]" bibtexparser
+        run: pip install jsonschema pyyaml "jsonschema[format]" "bibtexparser<2"
 
       - name: Validate YAML files against schemas
         run: |
