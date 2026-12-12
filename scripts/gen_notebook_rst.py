@@ -2,7 +2,7 @@
 
 Each paper page contains:
   1. Citation (Tectonophysics style) + BibTeX block
-  2. At-a-glance table (metadata + processing params from project.yaml)
+  2. At-a-glance table (metadata + processing params from project_paper*.yaml)
   3. Data bundles table (from bundle_pointer.yaml if present)
   4. How-to-use code snippet
   5. Notebook gallery (if notebooks exist)
@@ -96,7 +96,7 @@ def _format_citation(bib: dict, journal_abbrev: str = "") -> str:
 # ---------------------------------------------------------------------------
 
 def _parse_project(proj_path: pathlib.Path) -> dict:
-    """Extract key processing parameters from project.yaml."""
+    """Key processing parameters of a project file."""
     proj = yaml.safe_load(proj_path.read_text(encoding="utf-8")) or {}
 
     # Period

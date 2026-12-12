@@ -57,8 +57,10 @@ set ``validated: true`` and re-run the registry scripts (see below).
 Project files
 -------------
 
-Start from the closest existing paper as a template, or from the
-`minimal AC-only template <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/blob/main/project_yaml_howto.md>`_.
+Start from the closest existing paper as a template; the MSNoise
+documentation describes the format (`project files
+<https://docs.msnoise.org/latest/project.html>`_). ``msnoise db export-yaml``
+writes the file of a project you already have.
 
 Key rules:
 

@@ -22,7 +22,7 @@ Distant onshore stations (HAZ, MWZ, MXZ, OPRZ, PUZ) provide a reference to separ
 
 - Two frequency bands with distinct cc/mwcs parameters (thesis Table A.5–A.7)
 - `whitening="A"`: applied to all except autocorrelations (MSNoise handles AC automatically)
-- `winsorizing=3`: clip at 3× RMS
+- clip at 3× RMS before whitening (`time_norm_before_whiten: 3`; 1.x `winsorizing=3`)
 - Band 1 (0.1–1.0 Hz): `corr_duration=7200 s`, MWCS wlen=16 s, minlag=20 s, width=60 s
 - Band 2 (1.0–2.0 Hz): `corr_duration=14400 s`, MWCS wlen=12 s, minlag=10 s, width=30 s
 - Parameters from MSNoise v1.5.1 (thesis appendix); adapted to MSNoise 2.x conventions
