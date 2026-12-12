@@ -292,35 +292,39 @@ def _build_page(paper_dir: pathlib.Path, bib: dict, meta: dict,
     # 4. How to use
     # ------------------------------------------------------------------
     lines += _section("How to use")
-
+    runs = [r for r in (meta.get("projects") or []) if r.get("file")]
+    rec = next((r["file"] for r in runs if r.get("variant") == "recommended"), None)
+    yml = rec or (runs[0]["file"] if runs else "project_paper.yaml")
+    lines += [
+        f"Run it again (:doc:`/rerun`): ``{yml}``"
+        + (" (the recommended run; ``project_paper*.yaml`` for the paper's processing)" if rec else "")
+        + ".",
+        "",
+        ".. code-block:: sh",
+        "",
+        f"   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/{paper_id}/{yml}",
+        "   msnoise config check",
+        "   msnoise utils run-workflow",
+        "",
+    ]
     if bundles:
-        first_level = next(iter(bundles))
-        size_hint   = bundles[first_level].get("size_gb", "?")
+        cats = {"stack": ("stack", "get_ccf()"), "mwcs": ("mwcs_dtt", "get_mwcs_dtt()"),
+                "dvv": ("mwcs_dtt_dvv", "get_dvv()"), "cc": ("stack", "get_ccf_raw()"),
+                "preprocess": ("cc", "get_ccf_raw()")}
+        level = "dvv" if "dvv" in bundles else next(iter(bundles))
+        cat, meth = cats.get(level, ("stack", "get_ccf()"))
         lines += [
+            f"Use the published results (:doc:`/reuse`): level ``{level}``, "
+            f"{bundles[level].get('size_gb', '?')} GB, downloaded once.",
+            "",
             ".. code-block:: python",
             "",
             "   from msnoise.papers import MRP",
             "",
-            "   mrp   = MRP()",
-            f"   paper = mrp.get_paper(\"{paper_id}\")",
-            "   paper.info()   # show available levels",
-            "",
-            f"   # Download the '{first_level}' bundle (~{size_hint} GB, cached after first run)",
-            f"   project = paper.get_project(\"{first_level}\")",
-            "",
-            "   for result in project.list(\"stack\"):",
-            "       ccfs = result.get_ccf()",
-            "",
-        ]
-    else:
-        lines += [
-            ".. code-block:: python",
-            "",
-            "   from msnoise.papers import MRP",
-            "",
-            "   mrp   = MRP()",
-            f"   paper = mrp.get_paper(\"{paper_id}\")",
-            "   paper.info()   # show metadata and available levels",
+            f"   paper = MRP().get_paper(\"{paper_id}\")",
+            f"   project = paper.get_project(\"{level}\")",
+            f"   for result in project.list(\"{cat}\"):",
+            f"       data = result.{meth}",
             "",
         ]
 

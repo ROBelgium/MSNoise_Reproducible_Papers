@@ -210,4 +210,4 @@ A few non-obvious mappings that differ from MSNoise 1.x or from paper notation:
 | `mwcs` | `freqmin`, `freqmax` | `mwcs_low`, `mwcs_high` |
 | `mwcs_dtt` | `dtt_maxdtt` | `dtt_maxdt` |
 | `wavelet_dtt` | `wct_dtt_freqmin`, `wct_dtt_freqmax` | `wct_freqmin`, `wct_freqmax` |
-| `data_sources` | requires `name:` field | omitting `name` → `KeyError` |
+| `data_sources` | requires `name:` field | without `name`, `db init` stops with an error |
