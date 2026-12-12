@@ -1,0 +1,222 @@
+msnoise_project_version: 1
+# Taira, Nayak, Brenguier & Manga (2018), Sci. Adv. 4, e1701536, doi:10.1126/sciadv.1701536
+# "Monitoring reservoir response to earthquakes and fluid extraction,
+#  Salton Sea geothermal field, California"
+# EN (CalEnergy) borehole 4.5 Hz geophones, loc 06, EHZ; 28 ZZ pairs
+# Period: 2007-12-01 – 2014-01-31; 5 bands 0.5–2 … 2–8 Hz
+# RECOMMENDED RUN: same data, bands, coda window and reference; MSNoise 2.0
+# CC defaults (clip 3σ before whitening, RAMN after), MWCS dt/t defaults,
+# MWCS windows as advised by `msnoise config check` (step = window / 4),
+# plus stretching.
+
+global_1:
+  enddate: '2014-01-31'
+  startdate: '2007-12-01'
+
+preprocess_1:
+  after: global_1
+  preprocess_components: Z
+  preprocess_highpass: '0.08'
+  preprocess_store: N
+
+cc_1:
+  after: preprocess_1
+  keep_all: N
+  maxlag: '45.0'
+
+filter_1:
+  after: cc_1
+  freqmax: '2.0'
+  freqmin: '0.5'
+
+filter_2:
+  after: cc_1
+  freqmax: '3.0'
+  freqmin: '0.75'
+
+filter_3:
+  after: cc_1
+  freqmax: '4.0'
+  freqmin: '1.0'
+
+filter_4:
+  after: cc_1
+  freqmax: '6.0'
+  freqmin: '1.5'
+
+filter_5:
+  after: cc_1
+  freqmax: '8.0'
+  freqmin: '2.0'
+
+stack_1:
+  after: filter_1
+  mov_stack: (('5D','1D'),)
+
+stack_2:
+  after: filter_2
+  mov_stack: (('5D','1D'),)
+
+stack_3:
+  after: filter_3
+  mov_stack: (('5D','1D'),)
+
+stack_4:
+  after: filter_4
+  mov_stack: (('5D','1D'),)
+
+stack_5:
+  after: filter_5
+  mov_stack: (('5D','1D'),)
+
+refstack_1:
+  after:
+  - filter_1
+  - stack_1
+  ref_begin: '2007-12-01'
+  ref_end: '2014-01-31'
+
+refstack_2:
+  after:
+  - filter_2
+  - stack_2
+  ref_begin: '2007-12-01'
+  ref_end: '2014-01-31'
+
+refstack_3:
+  after:
+  - filter_3
+  - stack_3
+  ref_begin: '2007-12-01'
+  ref_end: '2014-01-31'
+
+refstack_4:
+  after:
+  - filter_4
+  - stack_4
+  ref_begin: '2007-12-01'
+  ref_end: '2014-01-31'
+
+refstack_5:
+  after:
+  - filter_5
+  - stack_5
+  ref_begin: '2007-12-01'
+  ref_end: '2014-01-31'
+
+mwcs_1:
+  after:
+  - refstack_1
+  - stack_1
+  freqmax: '2.0'
+  freqmin: '0.5'
+  mwcs_step: '0.85'
+  mwcs_wlen: '3.4'
+
+mwcs_2:
+  after:
+  - refstack_2
+  - stack_2
+  freqmax: '3.0'
+  freqmin: '0.75'
+  mwcs_step: '1.0'
+  mwcs_wlen: '4.0'
+
+mwcs_3:
+  after:
+  - refstack_3
+  - stack_3
+  freqmax: '4.0'
+  freqmin: '1.0'
+  mwcs_step: '0.425'
+  mwcs_wlen: '1.7'
+
+mwcs_4:
+  after:
+  - refstack_4
+  - stack_4
+  freqmax: '6.0'
+  freqmin: '1.5'
+  mwcs_step: '0.3'
+  mwcs_wlen: '1.2'
+
+mwcs_5:
+  after:
+  - refstack_5
+  - stack_5
+  freqmax: '8.0'
+  freqmin: '2.0'
+  mwcs_step: '0.2125'
+  mwcs_wlen: '0.85'
+
+mwcs_dtt_1:
+  after:
+  - mwcs_1
+  - mwcs_2
+  - mwcs_3
+  - mwcs_4
+  - mwcs_5
+  dtt_lag: static
+  dtt_minlag: '20.0'
+  dtt_width: '20.0'
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+
+stretching_1:
+  after:
+  - refstack_1
+  - stack_1
+  stretching_lag: static
+  stretching_minlag: '20.0'
+  stretching_width: '20.0'
+
+stretching_2:
+  after:
+  - refstack_2
+  - stack_2
+  stretching_lag: static
+  stretching_minlag: '20.0'
+  stretching_width: '20.0'
+
+stretching_3:
+  after:
+  - refstack_3
+  - stack_3
+  stretching_lag: static
+  stretching_minlag: '20.0'
+  stretching_width: '20.0'
+
+stretching_4:
+  after:
+  - refstack_4
+  - stack_4
+  stretching_lag: static
+  stretching_minlag: '20.0'
+  stretching_width: '20.0'
+
+stretching_5:
+  after:
+  - refstack_5
+  - stack_5
+  stretching_lag: static
+  stretching_minlag: '20.0'
+  stretching_width: '20.0'
+
+stretching_dvv_1:
+  after:
+  - stretching_1
+  - stretching_2
+  - stretching_3
+  - stretching_4
+  - stretching_5
+
+data_sources:
+- name: scedc-fdsn
+  uri: fdsn://https://service.scedc.caltech.edu
+  network: EN
+  channels: EHZ
+
+stations:
+  station_endpoint: https://service.earthscope.org/fdsnws/station/1/query?network=EN&channel=EHZ&level=response&starttime=2007-12-01&endtime=2014-01-31
+

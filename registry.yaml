@@ -124,7 +124,8 @@ papers:
   short_description: CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake
     and slow recovery
   msnoise_version_min: 2.0.0
-  levels_available: []
+  levels_available:
+  - dvv
   data_open: true
   uses_msnoise: true
   validated: true
@@ -143,6 +144,51 @@ papers:
     result: '0.5–0.9 Hz: MWCS −0.17 ± 0.04 %, stretching and WCT −0.13 ± 0.03 %, τ
       ≈ 490–530 d; errors 1.4–3.4× smaller than the paper run; 0.3–0.7 Hz seasonal
       0.01–0.03 %'
+- id: 2018_Taira_SaltonSea
+  title: Monitoring reservoir response to earthquakes and fluid extraction, Salton
+    Sea geothermal field, California
+  authors:
+  - Taira, T.
+  - Nayak, A.
+  - Brenguier, F.
+  - Manga, M.
+  year: 2018
+  doi: 10.1126/sciadv.1701536
+  journal: Science Advances
+  journal_abbrev: Sci. Adv.
+  volume: 4
+  pages: e1701536
+  network: EN
+  region: Salton Sea geothermal field, California
+  period:
+  - '2007-12-01'
+  - '2014-01-31'
+  components: []
+  cc_types: []
+  n_filters: 5
+  short_description: CC-ZZ on borehole geophones, 5 bands; El Mayor–Cucapah and Brawley
+    drops, long-term trend from fluid extraction
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: true
+  validated: true
+  data_source: fdsn://https://service.scedc.caltech.edu
+  projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: 2.0.0a1.dev, 2026-12-11; run with netcdf_bitround 12
+    result: Shape reproduced (EMC drop and ~1 yr recovery, Brawley step, swarms, 6-yr
+      increase); amplitudes 2–3× smaller than the paper (EMC −0.08 % vs −0.25 % at
+      0.5–2 Hz), mostly from the one-period MWCS window
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: 2.0.0a1.dev, 2026-12-11; run with netcdf_bitround 12
+    result: '0.5–2 Hz EMC: MWCS −0.17 %, stretching −0.24 % (paper −0.25 %); trend
+      +0.029 / +0.043 %/yr (paper +0.04); stretching shows no frequency dependence,
+      MWCS does'
 - id: 2019_DePlaen_Etna
   title: Temporal Changes of Seismic Velocity Caused by Volcanic Activity at Mt. Etna
     Revealed by the Autocorrelation of Ambient Seismic Noise
