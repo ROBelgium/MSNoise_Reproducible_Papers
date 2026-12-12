@@ -31,7 +31,7 @@ project = paper.get_project("dvv")
 <!-- PAPERS_START -->
 | Year | Reference | Network | Approach | Data | MSNoise | E2E ✔ | Runs | Project |
 |------|-----------|---------|----------|------|---------|-------|------|---------|
-| 2014 | [Lecocq et al., *SRL*](https://doi.org/10.1785/0220130073) | YA - Piton de la Fournaise, La Réunion | Foundation of MSNoise, CC-ZZ only | ✅ | ✅ | ✅ | paper | [🔗](papers/2014_Lecocq_MSNoiseUndervolc) |
+| 2014 | [Lecocq et al., *SRL*](https://doi.org/10.1785/0220130073) | YA - Piton de la Fournaise, La Réunion | Foundation of MSNoise, CC-ZZ only | ✅ | ✅ | ✅ | paper, recommended | [🔗](papers/2014_Lecocq_MSNoiseUndervolc) |
 | 2016 | [De Plaen et al., *GRL*](https://doi.org/10.1002/2016GL070078) | PF - Piton de la Fournaise, La Réunion | Single-station SC + AC, 4 frequency bands | ✅ | ✅ | ❌ | paper, recommended | [🔗](papers/2016_DePlaen_PitonDeLaFournaise) |
 | 2016 | [Taira & Brenguier, *EPS*](https://doi.org/10.1186/s40623-016-0538-6) | NC - Lassen Volcanic Center, California | CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake and slow recovery | ✅ | ✅ | ✅ | paper, recommended | [🔗](papers/2016_Taira_Lassen) |
 | 2018 | [Taira et al., *Sci. Adv.*](https://doi.org/10.1126/sciadv.1701536) | EN - Salton Sea geothermal field, California | CC-ZZ on borehole geophones, 5 bands; El Mayor–Cucapah and Brawley drops, long-term trend from fluid extraction | ✅ | ✅ | ✅ | paper, recommended | [🔗](papers/2018_Taira_SaltonSea) |
