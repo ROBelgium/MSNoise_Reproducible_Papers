@@ -26,8 +26,9 @@ Examples::
 What is kept between runs (by default the project folders are kept):
 
 - ``--raw-cache DIR``: raw waveforms downloaded once (``msnoise utils
-  download``) into ``DIR/<id>/SDS``; projects then read them as a local
-  archive. Without it, days are streamed from FDSN and not stored.
+  download``) into ``DIR/<id>/SDS``, shared by the runs of a paper; projects
+  then read them as a local archive. ``DIR/<id>/downloads.json`` records each
+  download (dates, stations, components): a run it covers downloads nothing. Without it, days are streamed from FDSN and not stored.
 - ``--keep-preprocessed``: preprocessed days stored in the project
   (``preprocess.preprocess_store = Y``) so that ``--rerun-from cc`` skips the
   download and the preprocessing.
@@ -172,14 +173,26 @@ def msnoise(args, cwd, log, threads=None, bars=False):
 
 
 def used_stations(cwd):
-    """Number of stations used by the project (0 if unknown)."""
-    code = ("from msnoise.core.db import connect; from msnoise.msnoise_table_def import Station; "
-            "print(connect().query(Station).filter(Station.used == 1).count())")
+    """``NET.STA`` of the stations used by the project (sorted; [] if unknown)."""
+    code = ("import json; from msnoise.core.db import connect; "
+            "from msnoise.msnoise_table_def import Station; "
+            "print(json.dumps(sorted(f'{s.net}.{s.sta}' for s in "
+            "connect().query(Station).filter(Station.used == 1))))")
     r = subprocess.run([sys.executable, "-c", code], cwd=cwd, capture_output=True, text=True)
     try:
-        return int(r.stdout.strip().splitlines()[-1])
+        return json.loads(r.stdout.strip().splitlines()[-1])
     except (IndexError, ValueError):
-        return 0
+        return []
+
+
+def _covers(done, want):
+    """A download recorded in the raw cache covers this request (dates,
+    stations and components)."""
+    comps = lambda c: set(str(c).replace(" ", "").upper().split(",")) - {""}
+    return (done["start"] <= want["start"] and done["end"] >= want["end"]
+            and set(want["stations"]) <= set(done["stations"])
+            and (not comps(done["components"])
+                 or comps(want["components"]) and comps(want["components"]) <= comps(done["components"])))
 
 
 def download_with_bar(args, cwd, log, sds, estimate=None):
@@ -272,14 +285,30 @@ def run_one(kind, pid, run, a, version):
             if a.raw_cache and remote:
                 sds = pathlib.Path(a.raw_cache, pid, "SDS").resolve()
                 sds.mkdir(parents=True, exist_ok=True)
-                if ECHO:   # a progress bar in a terminal
+                # downloads done for this paper (any run): skip one that covers this run
+                record = sds.parent / "downloads.json"
+                done = json.loads(record.read_text()) if record.exists() else []
+                stations = used_stations(folder)
+                want = {"run": name, "start": start, "end": end, "stations": stations,
+                        "components": (doc.get("preprocess_1") or {}).get("preprocess_components", "")}
+                hit = next((d for d in done if _covers(d, want)), None)
+                if hit:
+                    msg = (f"raw data already in {sds} (downloaded for the "
+                           f"{hit['run']} run): no download")
+                    with open(log, "a", encoding="utf-8") as fh:
+                        fh.write(msg + "\n")
+                    if ECHO:
+                        print("    " + msg, flush=True)
+                elif ECHO:   # a progress bar in a terminal
                     days = (dt.date.fromisoformat(end[:10]) - dt.date.fromisoformat(start[:10])).days + 1
                     if download_with_bar(["utils", "download", "--sds-path", str(sds)],
                                          folder, log, sds,
-                                         estimate=days * max(used_stations(folder), 1)) != 0:
+                                         estimate=days * max(len(stations), 1)) != 0:
                         raise RuntimeError(f"msnoise utils download failed (see {log})")
                 else:
                     step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
+                if not hit:
+                    record.write_text(json.dumps(done + [want], indent=1), encoding="utf-8")
                 step(["scan-archive", "--init"])
                 step(["new-jobs", "--init"])
             elif remote:
