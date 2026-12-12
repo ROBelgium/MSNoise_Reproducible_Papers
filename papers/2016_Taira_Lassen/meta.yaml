@@ -3,7 +3,7 @@ region: Lassen Volcanic Center, California
 network: NC
 short_description: CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake and slow recovery
 msnoise_version_min: 2.0.0
-levels_available: []
+levels_available: [dvv]
 data_open: true
 uses_msnoise: true
 validated: true
