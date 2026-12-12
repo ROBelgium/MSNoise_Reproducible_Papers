@@ -148,6 +148,42 @@ def msnoise(args, cwd, log, threads=None, bars=False):
         return p.wait()
 
 
+def download_with_bar(args, cwd, log, sds):
+    """``msnoise utils download`` with a progress bar: day files in *sds*
+    against the intervals the downloader announces (output in *log*)."""
+    import re
+    try:
+        from rich.progress import (BarColumn, MofNCompleteColumn, Progress,
+                                   TextColumn, TimeElapsedColumn, TimeRemainingColumn)
+    except ImportError:
+        return msnoise(args, cwd, log)
+    with open(log, "a", encoding="utf-8") as fh:
+        fh.write(f"\n$ msnoise {' '.join(args)}\n")
+        fh.flush()
+        pos = fh.tell()
+        proc = subprocess.Popen(MSNOISE + (["-v"] if VERBOSE else []) + args, cwd=cwd,
+                                stdout=fh, stderr=subprocess.STDOUT,
+                                env=dict(os.environ, MSNOISE_PROGRESS="0"))
+        cols = (TextColumn("    download"), BarColumn(), MofNCompleteColumn(),
+                TextColumn("day files"), TimeElapsedColumn(), TimeRemainingColumn())
+        pat = re.compile(r"Status for (\d+) time intervals/channels before downloading")
+        totals = {}
+        with Progress(*cols, transient=False) as bar:
+            task = bar.add_task("download", total=None)
+            while proc.poll() is None:
+                with open(log, encoding="utf-8", errors="replace") as rd:
+                    rd.seek(pos)
+                    for i, m in enumerate(pat.finditer(rd.read())):
+                        totals[i] = int(m.group(1))
+                n = sum(1 for f in pathlib.Path(sds).rglob("*") if f.is_file())
+                bar.update(task, total=sum(totals.values()) or None,
+                           completed=min(n, sum(totals.values()) or n))
+                time.sleep(2)
+            if totals:
+                bar.update(task, completed=sum(totals.values()))
+        return proc.returncode
+
+
 def job_counts(cwd):
     """{step: {flag: n}} read with the project's own connection."""
     code = ("import json; from msnoise.core.db import connect; "
@@ -201,7 +237,12 @@ def run_one(kind, pid, run, a, version):
             if a.raw_cache and remote:
                 sds = pathlib.Path(a.raw_cache, pid, "SDS").resolve()
                 sds.mkdir(parents=True, exist_ok=True)
-                step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
+                if ECHO:   # a progress bar in a terminal
+                    if download_with_bar(["utils", "download", "--sds-path", str(sds)],
+                                         folder, log, sds) != 0:
+                        raise RuntimeError(f"msnoise utils download failed (see {log})")
+                else:
+                    step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
                 step(["scan-archive", "--init"])
                 step(["new-jobs", "--init"])
             elif remote:
