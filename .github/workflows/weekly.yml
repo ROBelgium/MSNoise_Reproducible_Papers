@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with: {python-version: "3.14"}
       - run: pip install "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
       - run: python scripts/check_projects.py
 
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with: {python-version: "3.14"}
       - run: pip install pyyaml
       - run: python scripts/check_links.py
 
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with: {python-version: "3.14"}
       - run: pip install pyyaml "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
       - name: Run the test examples
         run: |
