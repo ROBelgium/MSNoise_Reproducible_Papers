@@ -18,7 +18,7 @@ Papers
 
        MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise
      - Piton de la Fournaise, La Réunion (YA)
-     - paper
+     - paper, recommended
      - stack, dvv
      - ✅
      - ✅
