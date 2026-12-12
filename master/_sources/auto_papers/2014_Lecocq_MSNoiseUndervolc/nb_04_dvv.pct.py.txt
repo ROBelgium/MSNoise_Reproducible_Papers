@@ -48,7 +48,11 @@ result_dvv = dvv_results[0]
 print(result_dvv)
 
 params     = result_dvv.params
-mov_stacks = eval(params.stack.mov_stack)   # list of ("1D","1D") tuples
+ms_param   = params.stack.mov_stack          # (("1D","1D"), …), a string in old projects
+if isinstance(ms_param, str):
+    import ast
+    ms_param = ast.literal_eval(ms_param)
+mov_stacks = [tuple(m) for m in ms_param]
 print("Moving-window stacks:", mov_stacks)
 
 # %%
@@ -65,7 +69,8 @@ for ms in mov_stacks:
                              mov_stack=ms)
     if ds is not None:
         print(f"{ms}: vars={list(ds.data_vars)}")
-        dvv_data[ms] = ds * 100
+        # in percent (dvv_unit attribute); older files: fraction
+        dvv_data[ms] = ds if ds.attrs.get("dvv_unit") == "percent" else ds * 100
 
 # %%
 # ------------------------------------------------------------
