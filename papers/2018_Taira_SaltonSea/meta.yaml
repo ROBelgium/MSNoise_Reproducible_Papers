@@ -1,0 +1,21 @@
+journal_abbrev: Sci. Adv.
+region: Salton Sea geothermal field, California
+network: EN
+short_description: CC-ZZ on borehole geophones, 5 bands; El Mayor–Cucapah and Brawley drops, long-term trend from fluid extraction
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: true
+validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev, 2026-12-11; run with netcdf_bitround 12"
+    result: "Shape reproduced (EMC drop and ~1 yr recovery, Brawley step, swarms, 6-yr increase); amplitudes 2–3× smaller than the paper (EMC −0.08 % vs −0.25 % at 0.5–2 Hz), mostly from the one-period MWCS window"
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev, 2026-12-11; run with netcdf_bitround 12"
+    result: "0.5–2 Hz EMC: MWCS −0.17 %, stretching −0.24 % (paper −0.25 %); trend +0.029 / +0.043 %/yr (paper +0.04); stretching shows no frequency dependence, MWCS does"
