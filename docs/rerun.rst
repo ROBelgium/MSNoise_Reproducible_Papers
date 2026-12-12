@@ -120,5 +120,8 @@ after an MSNoise change, or to make the bundles.
   ``--raw-cache DIR`` downloads the raw data once into ``DIR/<id>/SDS``
   (later runs read it from there); ``--keep-preprocessed`` stores the
   preprocessed days in the project, so ``--rerun-from cc`` skips both
-  download and preprocessing. Check the disk first: ``msnoise config check``
+  download and preprocessing. Runs of the same paper share both: a run whose
+  dates and stations were already downloaded downloads nothing, and one with
+  the same preprocessing (section, dates, data sources, stations) reads the
+  first run's preprocessed days. Check the disk first: ``msnoise config check``
   estimates each project's outputs.

@@ -31,7 +31,9 @@ What is kept between runs (by default the project folders are kept):
   download (dates, stations, components): a run it covers downloads nothing. Without it, days are streamed from FDSN and not stored.
 - ``--keep-preprocessed``: preprocessed days stored in the project
   (``preprocess.preprocess_store = Y``) so that ``--rerun-from cc`` skips the
-  download and the preprocessing.
+  download and the preprocessing. Another run of the same paper with the same
+  preprocessing (section, dates, data sources, stations) then uses these days
+  (a link to the first run's folder) instead of preprocessing them again.
 - ``--fresh``: delete the project folders first, and their databases on a
   server (not the raw cache). Without it, a server database left from an
   earlier run whose folder is gone stops that project with a message.
@@ -247,6 +249,77 @@ def job_counts(cwd):
         return {}
 
 
+_POINT = """
+import sys
+from pathlib import Path
+from msnoise.core.db import connect
+from msnoise.core.fdsn import is_remote_source
+from msnoise.core.stations import add_data_source
+from msnoise.msnoise_table_def import DataSource, Station
+sds, db = Path(sys.argv[1]).resolve(), connect()
+local = [d for d in db.query(DataSource) if d.uri and not is_remote_source(d.uri)
+         and Path(d.uri).expanduser().resolve() == sds]
+ds = local[0] if local else add_data_source(db, "local", uri=str(sds))
+remote = {d.ref for d in db.query(DataSource) if is_remote_source(d.uri)}
+for s in db.query(Station):
+    if s.used and (s.data_source_id or 1) in remote:
+        s.data_source_id = ds.ref
+db.commit()
+"""   # what msnoise utils download does after downloading: stations read the archive
+
+_SHARE = """
+import os, sys
+from msnoise.core.db import connect
+from msnoise.msnoise_table_def import Job, WorkflowStep
+root, db, n = sys.argv[1], connect(), 0
+for j in (db.query(Job).join(WorkflowStep, Job.step_id == WorkflowStep.step_id)
+          .filter(WorkflowStep.category == "preprocess", Job.flag == "T")):
+    if os.path.isfile(os.path.join(root, j.day, j.pair + ".mseed")):
+        j.flag, n = "D", n + 1
+db.commit()
+print(n)
+"""
+
+
+def preprocess_signature(doc, stations):
+    """What decides the preprocessed days: equal for two runs, they can share them."""
+    pre = {k: v for k, v in (doc.get("preprocess_1") or {}).items()
+           if k not in ("after", "preprocess_store")}
+    g = doc.get("global_1") or {}
+    return {"preprocess": pre, "start": str(g.get("startdate")), "end": str(g.get("enddate")),
+            "data_sources": doc.get("data_sources"), "stations": stations}
+
+
+def share_preprocessed(folder, doc, sig, log):
+    """Link the preprocessed days of another finished run of the same paper
+    with the same preprocessing (``preprocess.json`` in its folder) and mark
+    the preprocess jobs whose day file is there Done. Returns the run used."""
+    out_dir = folder / str((doc.get("global_1") or {}).get("output_folder", "OUTPUT"))
+    target = out_dir / "preprocess_1" / "_output"
+    if target.exists() or target.is_symlink():
+        return None
+    for other in sorted(folder.parent.iterdir()):
+        info = other / "preprocess.json"
+        if other == folder or not info.exists():
+            continue
+        done = json.loads(info.read_text(encoding="utf-8"))
+        src = pathlib.Path(done["path"])
+        if done["signature"] != sig or not src.is_dir():
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.symlink_to(src.resolve(), target_is_directory=True)
+        r = subprocess.run([sys.executable, "-c", _SHARE, str(target)], cwd=folder,
+                           capture_output=True, text=True)
+        msg = (f"preprocessed days of the {other.name} run (same preprocessing): "
+               f"{r.stdout.strip() or 0} preprocess job(s) marked Done, {target} -> {src}")
+        with open(log, "a", encoding="utf-8") as fh:
+            fh.write(msg + "\n" + r.stderr)
+        if ECHO:
+            print("    " + msg, flush=True)
+        return other.name
+    return None
+
+
 def run_one(kind, pid, run, a, version):
     name = run["variant"] + (f"_{run['site']}" if run.get("site") else "")
     folder = pathlib.Path(a.workdir, pid, name)
@@ -299,6 +372,10 @@ def run_one(kind, pid, run, a, version):
                         fh.write(msg + "\n")
                     if ECHO:
                         print("    " + msg, flush=True)
+                    with open(log, "a", encoding="utf-8") as fh:
+                        if subprocess.run([sys.executable, "-c", _POINT, str(sds)], cwd=folder,
+                                          stdout=fh, stderr=subprocess.STDOUT).returncode:
+                            raise RuntimeError(f"pointing the stations to {sds} failed (see {log})")
                 elif ECHO:   # a progress bar in a terminal
                     days = (dt.date.fromisoformat(end[:10]) - dt.date.fromisoformat(start[:10])).days + 1
                     if download_with_bar(["utils", "download", "--sds-path", str(sds)],
@@ -316,6 +393,11 @@ def run_one(kind, pid, run, a, version):
             else:
                 step(["scan-archive", "--init"])
                 step(["new-jobs", "--init"])
+            if a.keep_preprocessed:
+                shared = share_preprocessed(folder, doc, preprocess_signature(
+                    doc, used_stations(folder)), log)
+                if shared:
+                    out["preprocessed_from"] = shared
         elif a.rerun_from:
             step(["reset", a.rerun_from, "-a", "-d"])
         else:
@@ -323,6 +405,12 @@ def run_one(kind, pid, run, a, version):
         rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
                      folder, log, a.threads, bars=sys.stdout.isatty() and not a.quiet)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
+        pre_dir = folder / str(g.get("output_folder", "OUTPUT")) / "preprocess_1" / "_output"
+        if rc == 0 and a.keep_preprocessed and pre_dir.is_dir() and not pre_dir.is_symlink():
+            (folder / "preprocess.json").write_text(json.dumps({   # for share_preprocessed
+                "path": str(pre_dir.resolve()),
+                "signature": preprocess_signature(doc, used_stations(folder))}, indent=1),
+                encoding="utf-8")
         if a.export and rc == 0:
             dest = pathlib.Path(a.export, f"{pid}_{name}")
             args = ["project", "export", "--output-dir", str(dest)]
