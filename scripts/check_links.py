@@ -90,6 +90,8 @@ for kind in ("papers", "examples"):
         if bp.exists():
             for level, b in (yaml.safe_load(bp.read_text()).get("levels") or {}).items():
                 check(f"bundle {level}", bundle(b["url"], b.get("size_gb")))
+                if b.get("doi"):
+                    check(f"bundle {level} doi {b['doi']}", doi(b["doi"]))
 
 print(f"\n{len(problems)} problem(s)")
 for p in problems:

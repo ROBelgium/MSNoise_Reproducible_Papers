@@ -31,3 +31,7 @@ properties:
           size_gb:
             type: number
             minimum: 0
+          doi:
+            type: string
+            pattern: "^10\\."
+            description: "DOI of the record holding the file (e.g. Zenodo)"

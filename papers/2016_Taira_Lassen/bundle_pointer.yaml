@@ -1,0 +1,9 @@
+msnoise_version_min: 2.0.0
+created_at: '2026-12-12'
+levels:
+  dvv:
+    description: 'Recommended run (project_recommended.yaml): network and per-pair dv/v of MWCS, stretching and WCT, 3 bands, 5-day and 30-day stacks'
+    url: https://zenodo.org/records/25124027/files/2016_Taira_Lassen_recommended_dvv.tar.zst
+    sha256: b98b53d75d7d1c14ba15653c009c78cf7c5a127986ffae95fd0b221a5fa58025
+    size_gb: 0.0025
+    doi: 10.5281/zenodo.25124027
