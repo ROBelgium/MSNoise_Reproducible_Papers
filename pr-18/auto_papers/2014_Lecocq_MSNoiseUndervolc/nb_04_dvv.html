@@ -147,18 +147,6 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Downloading level=&#39;dvv&#39;: ftp://ftp-as.oma.be/dist/astro/Lecocq.T/MRP/2014_Lecocq_MSNoiseUndervolc/level_dvv.tar.zst …
-    0%  0.0 / 3.6 MB
-   10%  0.4 / 3.6 MB
-   20%  0.7 / 3.6 MB
-   30%  1.1 / 3.6 MB
-   40%  1.4 / 3.6 MB
-   50%  1.8 / 3.6 MB
-   60%  2.1 / 3.6 MB
-   70%  2.5 / 3.6 MB
-   80%  2.8 / 3.6 MB
-   90%  3.2 / 3.6 MB
-  100%  3.6 / 3.6 MB
 Project dir: /home/runner/.cache/msnoise-mrp/2014_Lecocq_MSNoiseUndervolc/default/level_dvv
 </pre></div></div>
 </div>
@@ -181,35 +169,22 @@ Project dir: /home/runner/.cache/msnoise-mrp/2014_Lecocq_MSNoiseUndervolc/defaul
 <span class="nb">print</span><span class="p">(</span><span class="n">result_dvv</span><span class="p">)</span>
 
 <span class="n">params</span>     <span class="o">=</span> <span class="n">result_dvv</span><span class="o">.</span><span class="n">params</span>
-<span class="n">mov_stacks</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">mov_stack</span><span class="p">)</span>   <span class="c1"># list of ("1D","1D") tuples</span>
+<span class="n">ms_param</span>   <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">mov_stack</span>          <span class="c1"># (("1D","1D"), …), a string in old projects</span>
+<span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ms_param</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+    <span class="n">ms_param</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="n">ms_param</span><span class="p">)</span>
+<span class="n">mov_stacks</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">ms_param</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Moving-window stacks:"</span><span class="p">,</span> <span class="n">mov_stacks</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/filter_1/stack_1/refstack_1/mwcs_1/mwcs_dtt_1/mwcs_dtt_dvv_1&#39;, available_methods=[&#39;export_dvv&#39;, &#39;get_ccf&#39;, &#39;get_ccf_raw&#39;, &#39;get_dvv&#39;, &#39;get_dvv_pair&#39;, &#39;get_dvv_pairs&#39;, &#39;get_mwcs&#39;, &#39;get_mwcs_dtt&#39;, &#39;get_ref&#39;])
-</pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[2]</span><span class="ansi-green-fg">, line 16</span>
-<span class="ansi-green-fg">     12</span> result_dvv = dvv_results[<span class="ansi-green-fg">0</span>]
-<span class="ansi-green-fg">     13</span> print(result_dvv)
-<span class="ansi-green-fg">     14</span>
-<span class="ansi-green-fg">     15</span> params     = result_dvv.params
-<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">16</span> mov_stacks = eval(params.stack.mov_stack)   <span style="color: rgb(95,135,135)"># list of (&#34;1D&#34;,&#34;1D&#34;) tuples</span>
-<span class="ansi-green-fg">     17</span> print(<span class="ansi-yellow-fg">&#34;Moving-window stacks:&#34;</span>, mov_stacks)
-
-<span class="ansi-red-fg">TypeError</span>: eval() arg 1 must be a string, bytes or code object
+MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/filter_1/stack_1/refstack_1/mwcs_1/mwcs_dtt_1/mwcs_dtt_dvv_1&#39;, available_methods=[&#39;export_dvv&#39;, &#39;get_ccf&#39;, &#39;get_ccf_raw&#39;, &#39;get_dvv&#39;, &#39;get_dvv_pair&#39;, &#39;get_dvv_pairs&#39;, &#39;get_mwcs&#39;, &#39;get_mwcs_dtt&#39;, &#39;get_ref&#39;])
+Moving-window stacks: [(&#39;1D&#39;, &#39;1D&#39;), (&#39;2D&#39;, &#39;1D&#39;), (&#39;5D&#39;, &#39;1D&#39;), (&#39;10D&#39;, &#39;1D&#39;), (&#39;30D&#39;, &#39;1D&#39;)]
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -229,7 +204,8 @@ MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/fi
                              <span class="n">mov_stack</span><span class="o">=</span><span class="n">ms</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">ds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ms</span><span class="si">}</span><span class="s2">: vars=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">dvv_data</span><span class="p">[</span><span class="n">ms</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span> <span class="o">*</span> <span class="mi">100</span>
+        <span class="c1"># in percent (dvv_unit attribute); older files: fraction</span>
+        <span class="n">dvv_data</span><span class="p">[</span><span class="n">ms</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span> <span class="k">if</span> <span class="n">ds</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dvv_unit"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"percent"</span> <span class="k">else</span> <span class="n">ds</span> <span class="o">*</span> <span class="mi">100</span>
 </pre></div>
 </div>
 </div>
@@ -238,19 +214,11 @@ MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/fi
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 8</span>
-<span class="ansi-green-fg">      4</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> pandas <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> pd
-<span class="ansi-green-fg">      5</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> numpy <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> np
-<span class="ansi-green-fg">      6</span>
-<span class="ansi-green-fg">      7</span> dvv_data = {}
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">8</span> <span class="ansi-bold" style="color: rgb(0,135,0)">for</span> ms <span class="ansi-bold" style="color: rgb(0,135,0)">in</span> mov_stacks:
-<span class="ansi-green-fg">      9</span>     ds = result_dvv.get_dvv(pair_type=PAIR_TYPE,
-<span class="ansi-green-fg">     10</span>                              components=COMPONENT,
-<span class="ansi-green-fg">     11</span>                              mov_stack=ms)
-
-<span class="ansi-red-fg">NameError</span>: name &#39;mov_stacks&#39; is not defined
+(&#39;1D&#39;, &#39;1D&#39;): vars=[&#39;mean&#39;, &#39;std&#39;, &#39;median&#39;, &#39;n_pairs&#39;, &#39;q05&#39;, &#39;q25&#39;, &#39;q75&#39;, &#39;q95&#39;]
+(&#39;2D&#39;, &#39;1D&#39;): vars=[&#39;mean&#39;, &#39;std&#39;, &#39;median&#39;, &#39;n_pairs&#39;, &#39;q05&#39;, &#39;q25&#39;, &#39;q75&#39;, &#39;q95&#39;]
+(&#39;5D&#39;, &#39;1D&#39;): vars=[&#39;mean&#39;, &#39;std&#39;, &#39;median&#39;, &#39;n_pairs&#39;, &#39;q05&#39;, &#39;q25&#39;, &#39;q75&#39;, &#39;q95&#39;]
+(&#39;10D&#39;, &#39;1D&#39;): vars=[&#39;mean&#39;, &#39;std&#39;, &#39;median&#39;, &#39;n_pairs&#39;, &#39;q05&#39;, &#39;q25&#39;, &#39;q75&#39;, &#39;q95&#39;]
+(&#39;30D&#39;, &#39;1D&#39;): vars=[&#39;mean&#39;, &#39;std&#39;, &#39;median&#39;, &#39;n_pairs&#39;, &#39;q05&#39;, &#39;q25&#39;, &#39;q75&#39;, &#39;q95&#39;]
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -311,7 +279,7 @@ MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/fi
 </pre></div>
 </div>
 </div>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
@@ -355,15 +323,7 @@ MSNoiseResult(category=&#39;mwcs_dtt_dvv&#39;, lineage=&#39;preprocess_1/cc_1/fi
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-WARNING: (&#39;10D&#39;, &#39;1D&#39;) not available — skipping Fig 7
-</pre></div></div>
-</div>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
@@ -428,14 +388,6 @@ WARNING: (&#39;10D&#39;, &#39;1D&#39;) not available — skipping Fig 7
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-No DVV data available — skipping Fig 8
-</pre></div></div>
-</div>
 </section>
 
 
@@ -450,7 +402,7 @@ No DVV data available — skipping Fig 8
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Thomas Lecocq.
-      <span class="lastupdated">Last updated on 2026-12-12 16:26.
+      <span class="lastupdated">Last updated on 2026-12-12 16:29.
       </span></p>
   </div>
 
@@ -472,7 +424,7 @@ No DVV data available — skipping Fig 8
    
   
   <p class="mrp-build">Built from commit
-    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/67d1e5283e0eaf02dbeafbf23006543158f7746c">67d1e528</a>
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/10f99331aa965396183c78e60a127258e32a0eae">10f99331</a>
     with MSNoise 2.0.0a2.dev58+g47c36cdd3.</p>
   
 
