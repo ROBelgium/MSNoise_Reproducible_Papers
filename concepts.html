@@ -1,0 +1,234 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concepts &mdash; MSNoise Reproducible Papers</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/my-styles.css?v=35ed74ea" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fc97db16"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="_static/a11y.js?v=6303b8b7"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Questions" href="faq.html" />
+    <link rel="prev" title="Run a paper again" href="rerun.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MSNoise Reproducible Papers
+              <img src="_static/msnoise.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="reuse.html">Use a published result</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rerun.html">Run a paper again</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-paper-run-and-the-recommended-run">The paper run and the recommended run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validated">Validated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-levels-and-bundles">Data levels and bundles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#registry">Registry</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">Questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples_index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing a Paper</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Papers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2014_Lecocq_MSNoiseUndervolc/index.html">2014 — Lecocq et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2016_DePlaen_PitonDeLaFournaise/index.html">2016 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2016_Taira_Lassen/index.html">2016 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2018_Taira_SaltonSea/index.html">2018 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2019_DePlaen_Etna/index.html">2019 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2019_Yates_WhiteIsland/index.html">2019 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2022_Wang_Hikurangi/index.html">2022 — Wang et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2023_Yates_ClusteringCCFs/index.html">2023 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="auto_papers/2024_Yates_RuapehuSnow/index.html">2024 — Yates et al.</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MSNoise Reproducible Papers</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Concepts</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/concepts.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="concepts">
+<h1>Concepts<a class="headerlink" href="#concepts" title="Link to this heading"></a></h1>
+<section id="the-paper-run-and-the-recommended-run">
+<h2>The paper run and the recommended run<a class="headerlink" href="#the-paper-run-and-the-recommended-run" title="Link to this heading"></a></h2>
+<p>A paper folder can hold two project files for the same data:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">project_paper.yaml</span></code></dt><dd><p>The paper’s processing, parameter by parameter. Its values do not
+change; when MSNoise renames a parameter, only the name changes (with a
+comment). Use it to reproduce the published figures.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">project_recommended.yaml</span></code></dt><dd><p>The same stations, period, frequency bands, lag window and reference,
+processed with what MSNoise recommends today (its defaults, plus
+stretching and the wavelet method next to MWCS). It follows MSNoise and
+is run again when the recommendation changes. Use it as a starting
+point for new work on the same data.</p>
+</dd>
+</dl>
+<p>Papers with several datasets have one file per site,
+<code class="docutils literal notranslate"><span class="pre">project_paper_&lt;site&gt;.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">project_recommended_&lt;site&gt;.yaml</span></code>.
+Each paper page shows the two workflows side by side and lists the
+parameters that differ.</p>
+</section>
+<section id="validated">
+<h2>Validated<a class="headerlink" href="#validated" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">meta.yaml</span></code> lists each project file with:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">validated_with</span></code></dt><dd><p>the MSNoise version (and commit) and the date of the last complete run
+of that file, from the data download to dv/v;</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">result</span></code></dt><dd><p>one line on what that run gives, against the paper.</p>
+</dd>
+</dl>
+<p>A paper is <em>validated</em> (✅ in the tables) when at least one of its runs went
+through end to end. Project files that are not validated are imported by the
+checks (<code class="docutils literal notranslate"><span class="pre">msnoise</span> <span class="pre">db</span> <span class="pre">init</span> <span class="pre">--from-yaml</span></code>) but were not run on their data.</p>
+</section>
+<section id="data-levels-and-bundles">
+<h2>Data levels and bundles<a class="headerlink" href="#data-levels-and-bundles" title="Link to this heading"></a></h2>
+<p>A <em>level</em> is the content of the MSNoise output folder up to one step of the
+workflow, with the project file that made it:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preprocess</span></code></p></td>
+<td><p>preprocessed waveforms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cc</span></code></p></td>
+<td><p>daily cross-correlations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stack</span></code></p></td>
+<td><p>moving stacks and references</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mwcs</span></code></p></td>
+<td><p>MWCS (or stretching, wavelet) results per pair</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dvv</span></code></p></td>
+<td><p>dv/v per pair and per network</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each published level is one <code class="docutils literal notranslate"><span class="pre">.tar.zst</span></code> archive (a <em>bundle</em>), listed in the
+paper’s <code class="docutils literal notranslate"><span class="pre">bundle_pointer.yaml</span></code> with its size, its SHA-256, the run that
+made it and, for Zenodo, its DOI. <code class="docutils literal notranslate"><span class="pre">MRP().get_paper(...).get_project(level)</span></code>
+downloads it, checks the SHA-256 and extracts it; a later level can be added
+into the same folder.</p>
+<ul class="simple">
+<li><p>Bundles live outside the repository: on Zenodo (with a DOI) or the ROB
+FTP server. The repository holds no data files.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">dvv</span></code> level is small (a few MB) and enough for most comparisons.
+<code class="docutils literal notranslate"><span class="pre">stack</span></code> lets you rerun the dv/v steps with other parameters
+(<code class="docutils literal notranslate"><span class="pre">msnoise</span> <span class="pre">new-jobs</span> <span class="pre">--after</span> <span class="pre">stack</span></code>).</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/</span></code> holds case studies, small tests and tutorial data that are not
+paper reproductions, with the same files minus <code class="docutils literal notranslate"><span class="pre">citation.bib</span></code>. Examples of
+kind <em>test</em> run every week against MSNoise master and must give the dv/v of
+their <code class="docutils literal notranslate"><span class="pre">expected_dvv.csv</span></code>.</p>
+</section>
+<section id="registry">
+<h2>Registry<a class="headerlink" href="#registry" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">registry.yaml</span></code> at the root of the repository lists every paper and
+example with its files. The MSNoise client downloads it once and caches it
+with the files of the papers it opens.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rerun.html" class="btn btn-neutral float-left" title="Run a paper again" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="faq.html" class="btn btn-neutral float-right" title="Questions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Lecocq.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
