@@ -40,6 +40,11 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: 2.0.0a1.dev (01d8fb47), 2026-12-10; run with keep_all N, plus
+      stretching
+    result: 'Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase
+      through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on
+      2 cores with FDSN streaming'
 - id: 2016_DePlaen_PitonDeLaFournaise
   title: Single-station monitoring of volcanoes using seismic ambient noise
   authors:
@@ -85,6 +90,59 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: '2.0.0a1.dev (master + #656), 2026-12-10; run with keep_all N
+      and dtt_maxerr_cycles 0.15'
+    result: SC 1–2 Hz pre-eruptive drop FOR −0.32 % (paper ~0.3 %, onset 10–12 June
+      vs 11 June); FJS −0.20, CSS −0.11 % (paper < 0.1 %)
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: '2.0.0a1.dev (master + #658), 2026-12-11'
+    result: 'SC 1–2 Hz FOR −0.31/−0.33/−0.31 % (MWCS/stretching/WCT); PCC autocorrelations
+      usable at 1–4 Hz (FOR −0.30 %, CC: mostly rejected); WCT weak below 1 Hz'
+- id: 2016_Taira_Lassen
+  title: Response of hydrothermal system to stress transients at Lassen Volcanic Center,
+    California, inferred from seismic interferometry with ambient noise
+  authors:
+  - Taira, T.
+  - Brenguier, F.
+  year: 2016
+  doi: 10.1186/s40623-016-0538-6
+  journal: Earth, Planets and Space
+  journal_abbrev: EPS
+  volume: 68
+  pages: '162'
+  network: NC
+  region: Lassen Volcanic Center, California
+  period:
+  - '2012-01-01'
+  - '2016-06-30'
+  components:
+  - ZZ
+  cc_types: []
+  n_filters: 3
+  short_description: CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake
+    and slow recovery
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: true
+  validated: true
+  data_source: fdsn://https://service.ncedc.org
+  projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: 2.0.0a1.dev (06dc0896), 2026-12-12
+    result: '0.5–0.9 Hz: step −0.17 ± 0.06 %, exponential recovery τ ≈ 510 d (paper
+      ≈ −0.1 %, log recovery τ = 250 d); 0.1–0.9 Hz not resolved'
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: 2.0.0a1.dev (06dc0896), 2026-12-12
+    result: '0.5–0.9 Hz: MWCS −0.17 ± 0.04 %, stretching and WCT −0.13 ± 0.03 %, τ
+      ≈ 490–530 d; errors 1.4–3.4× smaller than the paper run; 0.3–0.7 Hz seasonal
+      0.01–0.03 %'
 - id: 2019_DePlaen_Etna
   title: Temporal Changes of Seismic Velocity Caused by Volcanic Activity at Mt. Etna
     Revealed by the Autocorrelation of Ambient Seismic Noise
