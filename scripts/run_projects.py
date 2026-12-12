@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Run the project files of the registry with the installed MSNoise.
+
+One MSNoise project per project file, in ``WORKDIR/<id>/<variant>[_<site>]/``:
+create it (SQLite, or one database per project on a MySQL / PostgreSQL server
+such as MSNoiseDB), get the data, run the whole workflow, write a summary, and
+optionally export the data levels as bundles. A second call resumes what is
+not finished, or reruns from a step after an MSNoise change.
+
+Examples::
+
+    # everything, SQLite, data streamed from FDSN
+    python scripts/run_projects.py /data/mrp
+
+    # one paper, PostgreSQL (MSNoiseDB), 8 workers, raw data kept for next time
+    export MRP_DB_PASSWORD=...
+    python scripts/run_projects.py /data/mrp --only 2016_Taira_Lassen \\
+        --db postgresql://msnoise@localhost:5099 -t 8 --raw-cache /data/raw
+
+    # after an MSNoise change: keep the preprocessed days, redo CC and after
+    python scripts/run_projects.py /data/mrp --rerun-from cc
+
+    # bundles for the FTP / Zenodo
+    python scripts/run_projects.py /data/mrp --export /data/bundles --levels dvv stack
+
+What is kept between runs (by default the project folders are kept):
+
+- ``--raw-cache DIR``: raw waveforms downloaded once (``msnoise utils
+  download``) into ``DIR/<id>/SDS``; projects then read them as a local
+  archive. Without it, days are streamed from FDSN and not stored.
+- ``--keep-preprocessed``: preprocessed days stored in the project
+  (``preprocess.preprocess_store = Y``) so that ``--rerun-from cc`` skips the
+  download and the preprocessing.
+- ``--fresh``: delete the project folders first (not the raw cache).
+
+Fail-safe, project after project:
+
+- an error in one project (bad file, data source down, crash) is recorded in
+  the summary and the next project starts;
+- the summary is written after every project; a project already ``ok`` is
+  skipped on the next call (``--force`` runs it again), an unfinished one
+  resumes (jobs left In progress go back to To do);
+- Ctrl-C stops after writing the summary; call again to continue.
+
+In a terminal, each step shows MSNoise's progress bars (the step logs go to
+``<project>/logs/``); otherwise everything goes to ``<project>/run.log``.
+
+The summary (``WORKDIR/summary.md`` and ``summary.json``) lists, per project,
+the MSNoise version, wall time, job counts per step and flag, and the log.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MSNOISE = [sys.executable, "-c",
+           "import sys; sys.argv[0] = 'msnoise'; "
+           "from msnoise.scripts.msnoise import run; run()"]
+
+_INIT = r"""
+import json, sys
+from msnoise.s00_installer import main
+from msnoise.core.config import check_project_yaml, create_project_from_yaml
+from msnoise.core.db import connect
+import yaml
+a = json.loads(sys.argv[1])
+doc = yaml.safe_load(open(a["yaml"]))
+problems = check_project_yaml(doc)
+if problems:
+    sys.exit("project file: " + "; ".join(problems))
+if main(a["tech"], hostname=a["host"], username=a["user"], password=a["password"],
+        database=a["database"], prefix="") != 0:
+    sys.exit("database initialisation failed")
+db = connect()
+created, warnings = create_project_from_yaml(db, a["yaml"])
+for w in warnings:
+    print("warning:", w)
+print("created:", ", ".join(created))
+"""
+
+
+def projects(kinds, only, variants):
+    """(kind, id, run) of every project file of the registry, filtered."""
+    reg = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
+    for kind in kinds:
+        for entry in reg.get(kind) or []:
+            if only and entry["id"] not in only:
+                continue
+            for run in entry.get("projects") or []:
+                if "all" in variants or run.get("variant") in variants:
+                    yield kind, entry["id"], run
+
+
+def db_args(url, database):
+    """Arguments of the MSNoise installer for *url* (None: SQLite)."""
+    if not url or url == "sqlite":
+        return {"tech": 1, "host": None, "user": None, "password": None,
+                "database": None}
+    u = urllib.parse.urlparse(url)
+    tech = {"mysql": 2, "postgresql": 3, "postgres": 3}[u.scheme.split("+")[0]]
+    host = u.hostname + (f":{u.port}" if u.port else "")
+    return {"tech": tech, "host": host, "user": u.username,
+            "password": u.password or os.environ.get("MRP_DB_PASSWORD", ""),
+            "database": database}
+
+
+def msnoise(args, cwd, log, threads=None, bars=False):
+    """Run one msnoise command in *cwd*; its output goes to *log*, or, with
+    *bars*, to the terminal (MSNoise progress bars, step logs in cwd/logs)."""
+    cmd = MSNOISE + (["-t", str(threads)] if threads and threads > 1 else []) + args
+    if bars:
+        with open(log, "a", encoding="utf-8") as fh:
+            fh.write(f"\n$ msnoise {' '.join(args)}   (progress on the terminal, "
+                     f"step logs in logs/)\n")
+        return subprocess.run(cmd, cwd=cwd).returncode
+    with open(log, "a", encoding="utf-8") as fh:
+        fh.write(f"\n$ msnoise {' '.join(args)}\n")
+        fh.flush()
+        r = subprocess.run(cmd, cwd=cwd, stdout=fh, stderr=subprocess.STDOUT,
+                           env=dict(os.environ, MSNOISE_PROGRESS="0"))
+    return r.returncode
+
+
+def job_counts(cwd):
+    """{step: {flag: n}} read with the project's own connection."""
+    code = ("import json; from msnoise.core.db import connect; "
+            "from msnoise.msnoise_table_def import Job; from sqlalchemy import func; "
+            "db = connect(); out = {}\n"
+            "for s, f, n in db.query(Job.jobtype, Job.flag, func.count(Job.ref))"
+            ".group_by(Job.jobtype, Job.flag): out.setdefault(s, {})[f] = n\n"
+            "print(json.dumps(out))")
+    r = subprocess.run([sys.executable, "-c", code], cwd=cwd, capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except (IndexError, ValueError):
+        return {}
+
+
+def run_one(kind, pid, run, a, version):
+    name = run["variant"] + (f"_{run['site']}" if run.get("site") else "")
+    folder = pathlib.Path(a.workdir, pid, name)
+    yml = ROOT / kind / pid / run["file"]
+    log = folder / "run.log"
+    out = {"id": pid, "run": name, "file": f"{kind}/{pid}/{run['file']}",
+           "folder": str(folder), "msnoise": version}
+    if a.dry_run:
+        out["status"] = "dry-run"
+        return out
+    if a.fresh and folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    doc = yaml.safe_load(yml.read_text(encoding="utf-8"))
+    g = doc.get("global_1") or {}
+    start, end = str(g.get("startdate")), str(g.get("enddate"))
+
+    def step(args, threads=None):
+        if msnoise(args, folder, log, threads) != 0:
+            raise RuntimeError(f"msnoise {' '.join(args)} failed (see {log})")
+
+    try:
+        if not (folder / "db.ini").exists():
+            dbname = f"{a.db_prefix}{pid}_{name}".lower()
+            init = dict(db_args(a.db, dbname), yaml=str(yml))
+            with open(log, "a", encoding="utf-8") as fh:
+                r = subprocess.run([sys.executable, "-c", _INIT, json.dumps(init)],
+                                   cwd=folder, stdout=fh, stderr=subprocess.STDOUT)
+            if r.returncode:
+                raise RuntimeError(f"project creation failed (see {log})")
+            if a.keep_preprocessed:
+                step(["config", "set", "preprocess.preprocess_store", "Y"])
+            remote = any(str(s.get("uri", "")).startswith("fdsn") or "://" in str(s.get("uri", ""))
+                         for s in doc.get("data_sources") or [])
+            if a.raw_cache and remote:
+                sds = pathlib.Path(a.raw_cache, pid, "SDS").resolve()
+                sds.mkdir(parents=True, exist_ok=True)
+                step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
+                step(["scan-archive", "--init"])
+                step(["new-jobs", "--init"])
+            elif remote:
+                step(["utils", "create-jobs", "preprocess", "--date-range", start, end])
+            else:
+                step(["scan-archive", "--init"])
+                step(["new-jobs", "--init"])
+        elif a.rerun_from:
+            step(["reset", a.rerun_from, "-a", "-d"])
+        else:
+            msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
+        rc = msnoise(["utils", "run-workflow", "--on-failure", "continue"],
+                     folder, log, a.threads, bars=sys.stdout.isatty() and not a.quiet)
+        out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
+        if a.export and rc == 0:
+            dest = pathlib.Path(a.export, f"{pid}_{name}")
+            args = ["project", "export", "--output-dir", str(dest)]
+            for lv in a.levels:
+                args += ["--level", lv]
+            step(args)
+            pointer = dest / "bundle_pointer.yaml"
+            text = pointer.read_text(encoding="utf-8") if pointer.exists() else ""
+            for f in dest.glob("level_*.tar.zst"):   # <id>_<run>_<level>.tar.zst, as on Zenodo
+                new = f"{pid}_{name}_{f.name[len('level_'):]}"
+                f.rename(dest / new)
+                text = text.replace(f.name, new)
+            if text:
+                pointer.write_text(text, encoding="utf-8")
+            out["export"] = str(dest)
+    except RuntimeError as e:
+        out["status"] = str(e)
+    out["wall_s"] = round(time.time() - t0)
+    out["jobs"] = job_counts(folder) if (folder / "db.ini").exists() else {}
+    return out
+
+
+def summary_md(rows, started):
+    lines = [f"# MRP run {started}", "",
+             "| Project | Run | Status | Wall | Jobs (D / F / T / I) |",
+             "|---|---|---|---|---|"]
+    for r in rows:
+        tot = {f: sum(v.get(f, 0) for v in r.get("jobs", {}).values()) for f in "DFTI"}
+        wall = str(dt.timedelta(seconds=r.get("wall_s", 0)))
+        lines.append(f"| {r['id']} | {r['run']} | {r['status']} | {wall} | "
+                     f"{tot['D']} / {tot['F']} / {tot['T']} / {tot['I']} |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0],
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("workdir", help="folder of the projects (one sub-folder each)")
+    p.add_argument("--only", nargs="+", metavar="ID", help="paper / example ids")
+    p.add_argument("--variant", nargs="+", default=["all"],
+                   choices=["all", "paper", "recommended"])
+    p.add_argument("--kind", nargs="+", default=["papers", "examples"],
+                   choices=["papers", "examples"])
+    p.add_argument("--db", default="sqlite", metavar="URL",
+                   help="sqlite (default), or mysql://user@host[:port] / "
+                        "postgresql://user@host[:port] (MSNoiseDB): one database "
+                        "per project; password in the URL or MRP_DB_PASSWORD")
+    p.add_argument("--db-prefix", default="mrp_", help="database name prefix")
+    p.add_argument("-t", "--threads", type=int, default=1,
+                   help="workers per step (above 2: use a server database)")
+    p.add_argument("--raw-cache", metavar="DIR",
+                   help="download the raw data once into DIR/<id>/SDS")
+    p.add_argument("--keep-preprocessed", action="store_true",
+                   help="store the preprocessed days (for --rerun-from cc)")
+    p.add_argument("--rerun-from", metavar="STEP",
+                   help="existing projects: reset STEP and everything after it")
+    p.add_argument("--fresh", action="store_true",
+                   help="delete the project folders first (not the raw cache)")
+    p.add_argument("--export", metavar="DIR", help="export bundles into DIR")
+    p.add_argument("--levels", nargs="+", default=["dvv"],
+                   help="levels to export (default: dvv)")
+    p.add_argument("--force", action="store_true",
+                   help="run again the projects already ok in the summary")
+    p.add_argument("--quiet", action="store_true",
+                   help="no progress bars: everything into run.log")
+    p.add_argument("--dry-run", action="store_true", help="list the projects only")
+    a = p.parse_args(argv)
+
+    import msnoise
+    version = getattr(msnoise, "__version__", "?")
+    started = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    todo = list(projects(a.kind, a.only, a.variant))
+    if not todo:
+        sys.exit("No project file matches.")
+    work = pathlib.Path(a.workdir)
+    work.mkdir(parents=True, exist_ok=True)
+    state_file = work / "summary.json"
+    try:
+        state = {(r["id"], r["run"]): r for r in json.loads(state_file.read_text())}
+    except (OSError, ValueError):
+        state = {}
+
+    def save():
+        if a.dry_run:
+            return
+        rows = list(state.values())
+        state_file.write_text(json.dumps(rows, indent=1))
+        (work / "summary.md").write_text(summary_md(rows, started))
+
+    t_all = time.time()
+    for i, (kind, pid, run) in enumerate(todo, 1):
+        name = run["variant"] + (f"_{run['site']}" if run.get("site") else "")
+        key = (pid, name)
+        done = i - 1
+        eta = (f", about {dt.timedelta(seconds=round((time.time() - t_all) / done * (len(todo) - done)))} left"
+               if done else "")
+        prev = state.get(key, {}).get("status")
+        if prev == "ok" and not (a.force or a.fresh or a.rerun_from or a.export or a.dry_run):
+            print(f"[{i}/{len(todo)}] {pid} {name}: ok in an earlier run, skipped", flush=True)
+            continue
+        print(f"\n[{i}/{len(todo)}] {pid} {name} ({run['file']}){eta}", flush=True)
+        try:
+            state[key] = run_one(kind, pid, run, a, version)
+        except KeyboardInterrupt:
+            state[key] = {"id": pid, "run": name, "status": "interrupted", "msnoise": version}
+            save()
+            print("\nInterrupted: summary written; run the same command to continue.")
+            return 130
+        except Exception as e:   # noqa: BLE001 - one project must not stop the others
+            state[key] = {"id": pid, "run": name, "status": f"error: {e!r}", "msnoise": version}
+        print(f"    → {state[key]['status']}", flush=True)
+        save()
+    rows = [state[k] for k in state]
+    print("\n" + summary_md(rows, started))
+    return 0 if all(r["status"] in ("ok", "dry-run") for r in rows) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
