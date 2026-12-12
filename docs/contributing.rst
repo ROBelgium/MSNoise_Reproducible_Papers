@@ -68,7 +68,8 @@ Key rules:
 
 .. warning::
 
-    A few non-obvious key names differ from MSNoise 1.x notation:
+    MSNoise 2.x rejects the 1.x names (``db init --from-yaml`` stops and
+    lists them). The ones most often met:
 
     .. list-table::
        :header-rows: 1
@@ -76,7 +77,7 @@ Key rules:
 
        * - Category
          - Correct key
-         - Wrong (silently ignored)
+         - 1.x name (rejected)
        * - ``mwcs``
          - ``freqmin``
          - ``mwcs_low``
@@ -99,7 +100,7 @@ Every ``data_sources`` entry must include a ``name`` field that is not
         network: "NZ"
         channels: "HH?"
 
-Omitting ``name`` causes a ``KeyError`` during ``db init``.
+Without ``name``, ``db init`` stops with an error.
 
 
 ``README.md`` (optional)

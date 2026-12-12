@@ -77,6 +77,14 @@ def _ref_label(bib: dict) -> str:
     return f"{last}{bib['year']}"
 
 
+def _short_ref(bib: dict) -> str:
+    """``De Plaen et al. (2016)``, ``Taira & Brenguier (2016)``."""
+    names = [a.split(",")[0].strip() for a in bib["authors"]] or ["Unknown"]
+    who = (names[0] if len(names) == 1 else f"{names[0]} & {names[1]}"
+           if len(names) == 2 else f"{names[0]} et al.")
+    return f"{who} ({bib['year']})"
+
+
 def _format_citation(bib: dict) -> str:
     """Full formatted citation as a single RST-safe string."""
     parts = [f"{_author_list(bib['authors'])} ({bib['year']})."]
@@ -131,77 +139,41 @@ def generate(registry_path: pathlib.Path = REGISTRY, out_path: pathlib.Path = OU
         "Papers",
         "======",
         "",
-        f"The registry currently contains **{len(papers)} paper(s)**.",
-        "",
-        "Columns: **Open** = data freely available via FDSN or public archive: immediately accessible;",
-        "**Valid** = pipeline was validated & ran end-to-end by a maintainer;",
-        "**NB** = analysis notebooks available in this registry.",
+        f"{len(papers)} papers. **Runs**: the project files (paper, recommended; "
+        ":doc:`concepts`). **Levels**: published data bundles. **Open**: data "
+        "freely available (FDSN). **Validated**: a run went through end to end.",
         "",
         ".. list-table::",
         "   :header-rows: 1",
-        "   :width: 100%",
-        "   :class: longtable"
+        "   :widths: 44 22 12 10 6 6",
         "",
-        "",
-        "   * - Title / Authors",
-        "     - Network",
-        "     - Region",
-        "     - Levels available",
+        "   * - Paper",
+        "     - Network, region",
+        "     - Runs",
+        "     - Levels",
         "     - Open",
-        "     - Valid",
-        "     - NB",
+        "     - Validated",
     ]
 
     for p in sorted_papers:
-        pid       = p.get("id", "")
-        bib       = bib_data.get(pid)
-        network   = p.get("network", "")
-        region    = p.get("region", "")
-        levels    = _levels_str(p.get("levels_available", []))
-        open_flag = _bool_flag(p.get("data_open", False))
-        val_flag  = _bool_flag(p.get("validated", False))
-        journal   = p.get("journal", "")
-
-        if bib:
-            label   = _ref_label(bib)
-            title   = bib["title"]
-            authors = ", ".join(bib["authors"])
-            doi     = bib["doi"]
-        else:
-            label   = pid
-            title   = p.get("title", pid)
-            authors = ""
-            doi     = p.get("doi", "")
-
-        nb_dir  = ROOT / "papers" / pid / "notebooks"
-        has_nbs = nb_dir.is_dir() and any(nb_dir.glob("nb_*.pct.py"))
-        nb_flag = "✅" if has_nbs else "❌"
-
-        # Citation cell: link title to paper page or DOI
-        if has_nbs:
-            title_link = f":doc:`{title} <auto_papers/{pid}/index>`"
-        elif doi:
-            title_link = f"`{title} <https://doi.org/{doi}>`_"
-        else:
-            title_link = title
-
-        vol   = bib.get("volume", p.get("volume", "")) if bib else p.get("volume", "")
-        pages = (bib.get("pages", p.get("pages", "")) if bib else p.get("pages", "")).replace("--", "\u2013")
-        vol_pages = (f", {vol}" if vol else "") + (f", {pages}" if pages else "")
-        doi_link  = f"`https://doi.org/{doi} <https://doi.org/{doi}>`_" if doi else ""
-        journal_str = p.get("journal_abbrev", "") or p.get("journal", "")
-        year = bib.get("year", p.get("year", ""))
-        citation = f"{authors} ({year}). {title_link}. *{journal_str}{vol_pages}.* {doi_link}"
-
+        pid = p.get("id", "")
+        bib = bib_data.get(pid)
+        title = bib["title"] if bib else p.get("title", pid)
+        label = _short_ref(bib) if bib else pid
+        journal = p.get("journal_abbrev", "") or p.get("journal", "")
+        runs = sorted({r.get("variant", "paper") for r in p.get("projects") or []},
+                      key=lambda v: v != "paper") or ["paper"]
+        nb_dir = ROOT / "papers" / pid / "notebooks"
+        nb = " 🐍" if nb_dir.is_dir() and any(nb_dir.glob("nb_*.pct.py")) else ""
         lines += [
-            f"   * - {citation}",
-            f"     - {network}",
-            f"     - {region}",
-            f"     - {levels}",
-            f"     - {open_flag}",
-            f"     - {val_flag}",
-            f"     - {nb_flag}",
+            f"   * - :doc:`{label} <auto_papers/{pid}/index>`{nb}, *{journal}*: {title}",
+            f"     - {p.get('network', '')}, {p.get('region', '')}",
+            f"     - {', '.join(runs)}",
+            f"     - {_levels_str(p.get('levels_available', []))}",
+            f"     - {_bool_flag(p.get('data_open', False))}",
+            f"     - {_bool_flag(p.get('validated', False))}",
         ]
+    lines += ["", "🐍: the paper folder has analysis notebooks.", ""]
 
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Written {out_path} ({len(papers)} papers)")

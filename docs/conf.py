@@ -26,6 +26,7 @@ extensions = [
     "sphinx.ext.graphviz",
     "numpydoc",
     "sphinxcontrib.jquery",
+    "sphinx_copybutton",
     "nbsphinx",
     "sphinx_gallery.load_style",   # gallery CSS only — no gen_gallery
 ]
@@ -37,7 +38,6 @@ graphviz_output_format = "svg"
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
-    "msnoise": ("https://msnoise.org/doc", None),
 }
 
 # -- nbsphinx config ----------------------------------------------------------
@@ -64,11 +64,16 @@ autodoc_default_options = {
 
 html_theme = "sphinx_rtd_theme"
 html_theme_options = {
-    "navigation_depth": 3,
-    "titles_only": False,
+    "navigation_depth": 2,
 }
+html_title = "MSNoise Reproducible Papers"
+html_logo = "_static/msnoise.png"
+html_favicon = "_static/favicon.png"
 html_static_path = ["_static"]
-html_css_files = ["my-styles.css"]
+html_css_files = ["my-styles.css"]   # the stylesheet of the MSNoise documentation
+html_js_files = ["a11y.js"]
+copybutton_prompt_text = r"\$ |>>> |\.\.\. "
+copybutton_prompt_is_regexp = True
 
 # -- numpydoc -----------------------------------------------------------------
 
