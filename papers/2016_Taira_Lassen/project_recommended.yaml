@@ -1,0 +1,184 @@
+msnoise_project_version: 1
+# Taira & Brenguier (2016), Earth Planets Space 68:162, doi:10.1186/s40623-016-0538-6
+# "Response of hydrothermal system to stress transients at Lassen Volcanic
+#  Center, California, inferred from seismic interferometry with ambient noise"
+# RECOMMENDED RUN: same data, bands, lag window and reference with MSNoise
+# 2.0 defaults (clip 3σ before whitening, RAMN after; MWCS fit and coherence
+# defaults), plus stretching and WCT.
+# NC LDH (HHZ), LEL, LME, LRR (EHZ); ZZ only here (paper: 12 channel pairs incl. ZR/ZT/RZ/TZ)
+# Period: 2012-01-01 – 2016-06-30
+
+global_1:
+  startdate: "2012-01-01"
+  enddate: "2016-06-30"
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 10.0
+  preprocess_highpass: 0.08
+  preprocess_lowpass: 2.0
+  preprocess_components: "Z"
+  remove_response: "Y"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  maxlag: 120.0   # 2.0 default: room for the WCT window at 0.1 Hz
+  corr_duration: 1800.0
+  cc_sampling_rate: 10.0
+  whitening: "A"
+  components_to_compute: "ZZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.1
+  freqmax: 0.9
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: filter_1
+  mov_stack: "(('5D','1D'),('30D','1D'))"
+
+refstack_1:
+  after: filter_1
+  ref_begin: "2012-01-01"
+  ref_end: "2016-06-30"
+
+mwcs_1:
+  after: [stack_1, refstack_1]
+  freqmin: 0.1
+  freqmax: 0.9
+
+stretching_1:
+  after: [stack_1, refstack_1]
+  stretching_lag: static
+  stretching_minlag: 20.0
+  stretching_width: 30.0
+
+wavelet_1:
+  after: [stack_1, refstack_1]
+  wct_freqmin: 0.1
+  wct_freqmax: 0.9
+
+wavelet_dtt_1:
+  after: wavelet_1
+  wct_dtt_freqmin: 0.1
+  wct_dtt_freqmax: 0.9
+  wct_lag: static
+  wct_minlag: 20.0
+  wct_width: 30.0
+
+filter_2:
+  after: cc_1
+  freqmin: 0.5
+  freqmax: 0.9
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_2:
+  after: filter_2
+  mov_stack: "(('5D','1D'),('30D','1D'))"
+
+refstack_2:
+  after: filter_2
+  ref_begin: "2012-01-01"
+  ref_end: "2016-06-30"
+
+mwcs_2:
+  after: [stack_2, refstack_2]
+  freqmin: 0.5
+  freqmax: 0.9
+  mwcs_wlen: 12.5   # >= 5 independent frequencies (config check)
+
+stretching_2:
+  after: [stack_2, refstack_2]
+  stretching_lag: static
+  stretching_minlag: 20.0
+  stretching_width: 30.0
+
+wavelet_2:
+  after: [stack_2, refstack_2]
+  wct_freqmin: 0.5
+  wct_freqmax: 0.9
+
+wavelet_dtt_2:
+  after: wavelet_2
+  wct_dtt_freqmin: 0.5
+  wct_dtt_freqmax: 0.9
+  wct_lag: static
+  wct_minlag: 20.0
+  wct_width: 30.0
+
+filter_3:
+  after: cc_1
+  freqmin: 0.3
+  freqmax: 0.7
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_3:
+  after: filter_3
+  mov_stack: "(('5D','1D'),('30D','1D'))"
+
+refstack_3:
+  after: filter_3
+  ref_begin: "2012-01-01"
+  ref_end: "2016-06-30"
+
+mwcs_3:
+  after: [stack_3, refstack_3]
+  freqmin: 0.3
+  freqmax: 0.7
+  mwcs_wlen: 12.5
+
+stretching_3:
+  after: [stack_3, refstack_3]
+  stretching_lag: static
+  stretching_minlag: 20.0
+  stretching_width: 30.0
+
+wavelet_3:
+  after: [stack_3, refstack_3]
+  wct_freqmin: 0.3
+  wct_freqmax: 0.7
+
+wavelet_dtt_3:
+  after: wavelet_3
+  wct_dtt_freqmin: 0.3
+  wct_dtt_freqmax: 0.7
+  wct_lag: static
+  wct_minlag: 20.0
+  wct_width: 30.0
+
+mwcs_dtt_1:
+  after: [mwcs_1, mwcs_2, mwcs_3]
+  dtt_lag: static
+  dtt_minlag: 20.0   # paper: coda 20-50 s, both sides
+  dtt_width: 30.0
+  dtt_sides: both
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+  dvv_output_percent: "Y"
+
+stretching_dvv_1:
+  after: [stretching_1, stretching_2, stretching_3]
+  dvv_output_percent: "Y"
+
+wavelet_dtt_dvv_1:
+  after: [wavelet_dtt_1, wavelet_dtt_2, wavelet_dtt_3]
+
+data_sources:
+  - name: ncedc-fdsn
+    uri: "fdsn://https://service.ncedc.org"
+    network: "NC"
+    channels: "HHZ,EHZ"
+
+stations:
+  station_endpoint: "https://service.ncedc.org/fdsnws/station/1/query?network=NC&station=LDH,LEL,LME,LRR&channel=HHZ,EHZ&level=response&starttime=2012-01-01T00:00:00&endtime=2016-07-01T00:00:00"

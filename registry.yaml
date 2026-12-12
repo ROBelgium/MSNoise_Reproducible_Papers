@@ -85,6 +85,49 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+- id: 2016_Taira_Lassen
+  title: Response of hydrothermal system to stress transients at Lassen Volcanic Center,
+    California, inferred from seismic interferometry with ambient noise
+  authors:
+  - Taira, T.
+  - Brenguier, F.
+  year: 2016
+  doi: 10.1186/s40623-016-0538-6
+  journal: Earth, Planets and Space
+  journal_abbrev: EPS
+  volume: 68
+  pages: '162'
+  network: NC
+  region: Lassen Volcanic Center, California
+  period:
+  - '2012-01-01'
+  - '2016-06-30'
+  components:
+  - ZZ
+  cc_types: []
+  n_filters: 3
+  short_description: CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake
+    and slow recovery
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: true
+  validated: true
+  data_source: fdsn://https://service.ncedc.org
+  projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: 2.0.0a1.dev (06dc0896), 2026-12-12
+    result: '0.5–0.9 Hz: step −0.17 ± 0.06 %, exponential recovery τ ≈ 510 d (paper
+      ≈ −0.1 %, log recovery τ = 250 d); 0.1–0.9 Hz not resolved'
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: 2.0.0a1.dev (06dc0896), 2026-12-12
+    result: '0.5–0.9 Hz: MWCS −0.17 ± 0.04 %, stretching and WCT −0.13 ± 0.03 %, τ
+      ≈ 490–530 d; errors 1.4–3.4× smaller than the paper run; 0.3–0.7 Hz seasonal
+      0.01–0.03 %'
 - id: 2019_DePlaen_Etna
   title: Temporal Changes of Seismic Velocity Caused by Volcanic Activity at Mt. Etna
     Revealed by the Autocorrelation of Ambient Seismic Noise
