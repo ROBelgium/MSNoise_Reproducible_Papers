@@ -112,8 +112,8 @@ after an MSNoise change, or to make the bundles.
   the next one starts; the summary (``summary.md``, ``summary.json``) is
   written after each project. A project already ``ok`` is skipped on the next
   call (``--force`` to run it again); an unfinished one resumes; Ctrl-C stops
-  cleanly. ``--fresh`` starts the projects again from scratch (the raw cache
-  stays).
+  cleanly. ``--fresh`` starts the projects again from scratch: folders and, on a
+  server, their databases (the raw cache stays).
 - In a terminal each step shows MSNoise's progress bars; otherwise
   (``--quiet``, cron) everything goes to ``<project>/run.log``.
 - Data: by default each day is streamed from FDSN and not stored;

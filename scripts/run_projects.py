@@ -31,7 +31,9 @@ What is kept between runs (by default the project folders are kept):
 - ``--keep-preprocessed``: preprocessed days stored in the project
   (``preprocess.preprocess_store = Y``) so that ``--rerun-from cc`` skips the
   download and the preprocessing.
-- ``--fresh``: delete the project folders first (not the raw cache).
+- ``--fresh``: delete the project folders first, and their databases on a
+  server (not the raw cache). Without it, a server database left from an
+  earlier run whose folder is gone stops that project with a message.
 
 Fail-safe, project after project:
 
@@ -80,6 +82,19 @@ doc = yaml.safe_load(open(a["yaml"]))
 problems = check_project_yaml(doc)
 if problems:
     sys.exit("project file: " + "; ".join(problems))
+if a["tech"] != 1:
+    from sqlalchemy.engine import URL
+    from sqlalchemy_utils import database_exists, drop_database
+    host, _, port = a["host"].partition(":")
+    url = URL.create("postgresql+psycopg2" if a["tech"] == 3 else "mysql+pymysql",
+                     username=a["user"], password=a["password"], host=host,
+                     port=int(port) if port else None, database=a["database"])
+    if database_exists(url):
+        if not a["fresh"]:
+            sys.exit(f"database {a['database']!r} exists already but this folder has no "
+                     "db.ini: run with --fresh to start it again (drops it)")
+        drop_database(url)
+        print(f"dropped database {a['database']!r} (--fresh)")
 if main(a["tech"], hostname=a["host"], username=a["user"], password=a["password"],
         database=a["database"], prefix="") != 0:
     sys.exit("database initialisation failed")
@@ -236,7 +251,7 @@ def run_one(kind, pid, run, a, version):
     try:
         if not (folder / "db.ini").exists():
             dbname = f"{a.db_prefix}{pid}_{name}".lower()
-            init = dict(db_args(a.db, dbname), yaml=str(yml))
+            init = dict(db_args(a.db, dbname), yaml=str(yml), fresh=a.fresh)
             with open(log, "a", encoding="utf-8") as fh:
                 r = subprocess.run([sys.executable, "-c", _INIT, json.dumps(init)],
                                    cwd=folder, stdout=fh, stderr=subprocess.STDOUT)
@@ -328,7 +343,8 @@ def main(argv=None):
     p.add_argument("--rerun-from", metavar="STEP",
                    help="existing projects: reset STEP and everything after it")
     p.add_argument("--fresh", action="store_true",
-                   help="delete the project folders first (not the raw cache)")
+                   help="delete the project folders first, and their databases on "
+                        "a server (not the raw cache)")
     p.add_argument("--export", metavar="DIR", help="export bundles into DIR")
     p.add_argument("--levels", nargs="+", default=["dvv"],
                    help="levels to export (default: dvv)")
