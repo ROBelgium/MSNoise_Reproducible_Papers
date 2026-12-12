@@ -397,7 +397,7 @@ def _write_papers_toctree(entries: list):
     if not entries:
         out.write_text("", encoding="utf-8")
         return
-    toc_lines = [".. toctree::", "   :maxdepth: 1", "   :caption: Papers", ""]
+    toc_lines = [".. toctree::", "   :hidden:", "   :maxdepth: 1", "   :caption: Papers", ""]
     for short, paper_id in sorted(entries):
         toc_lines.append(f"   {short} <auto_papers/{paper_id}/index>")
     toc_lines.append("")

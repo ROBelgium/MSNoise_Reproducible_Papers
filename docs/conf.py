@@ -70,7 +70,7 @@ html_title = "MSNoise Reproducible Papers"
 html_logo = "_static/msnoise.png"
 html_favicon = "_static/favicon.png"
 html_static_path = ["_static"]
-html_css_files = ["my-styles.css"]   # the stylesheet of the MSNoise documentation
+html_css_files = ["my-styles.css", "mrp.css"]   # the MSNoise stylesheet, then MRP additions
 html_js_files = ["a11y.js"]
 html_last_updated_fmt = "%Y-%m-%d %H:%M"   # "Last updated on …" in the footer, as in the MSNoise docs
 
