@@ -7,3 +7,8 @@ levels_available: [stack, dvv]
 data_open: true
 uses_msnoise: true
 validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null

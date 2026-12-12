@@ -1,0 +1,71 @@
+name: Weekly checks
+
+# Every Monday, and by hand (Actions → Weekly checks → Run workflow):
+#  - every project file imports with MSNoise master (catches parameter renames);
+#  - external links: DOIs, FDSN station endpoints, data bundles;
+#  - examples of kind "test" run end to end and match expected_dvv.csv.
+# A failure opens (or comments on) the issue labelled "weekly-check".
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  imports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
+      - run: python scripts/check_projects.py
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - run: python scripts/check_links.py
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
+      - name: Run the test examples
+        run: |
+          set -e
+          for d in examples/*/; do
+            if grep -q "^kind: test" "$d/meta.yaml"; then
+              python scripts/run_example.py "$d"
+            fi
+          done
+
+  report:
+    needs: [imports, links, examples]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the weekly-check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="Weekly checks failed: $RUN (imports: ${{ needs.imports.result }}, links: ${{ needs.links.result }}, examples: ${{ needs.examples.result }})"
+          gh label create weekly-check --repo "$REPO" --color d93f0b 2>/dev/null || true
+          n=$(gh issue list --repo "$REPO" --label weekly-check --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$REPO" --body "$body"
+          else
+            gh issue create --repo "$REPO" --label weekly-check --title "Weekly checks failed" --body "$body"
+          fi

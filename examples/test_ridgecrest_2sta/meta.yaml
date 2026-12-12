@@ -1,0 +1,13 @@
+title: "Test: 2 stations, 8 days (Ridgecrest, before the earthquakes)"
+kind: test
+region: Ridgecrest, California
+network: CI
+short_description: "Whole workflow in ~2 min (59 MB); dv/v compared weekly with expected_dvv.csv"
+msnoise_version_min: 2.0.0
+data_open: true
+projects:
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev (master after #723), 2026-12-12"
+    result: "dv/v within ±0.05 % every day (MWCS, stretching, WCT): quiet period"

@@ -1,7 +1,7 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: MSNoise Reproducible Papers Registry
 type: object
-required: [papers]
+required: [papers, examples]
 additionalProperties: false
 properties:
   papers:
@@ -93,4 +93,45 @@ properties:
           type: boolean
         data_source:
           type: string
+        projects:
+          $ref: "projects.schema.yaml"
           description: "URI scheme: fdsn://<url> or sds://<path>"
+  examples:
+    type: array
+    items:
+      type: object
+      required: [id, title, kind, network, region, period, components, cc_types, n_filters, short_description, msnoise_version_min, data_open, data_source, projects]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9_]+$"
+        title: {type: string}
+        kind:
+          type: string
+          enum: [case_study, test, tutorial]
+        network: {type: string}
+        region: {type: string}
+        period:
+          type: array
+          items: {type: string, format: date}
+          minItems: 2
+          maxItems: 2
+        components:
+          type: array
+          items: {type: string}
+        cc_types:
+          type: array
+          items: {type: string, enum: [CC, PCC]}
+        n_filters: {type: integer, minimum: 1}
+        short_description: {type: string}
+        msnoise_version_min:
+          type: string
+          pattern: "^\\d+\\.\\d+\\.\\d+$"
+        data_open: {type: boolean}
+        references:
+          type: array
+          items: {type: string}
+        data_source: {type: string}
+        projects:
+          $ref: "projects.schema.yaml"

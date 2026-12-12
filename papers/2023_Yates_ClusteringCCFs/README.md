@@ -14,8 +14,8 @@ Two sites, two frequency bands each.
 
 | File | Site | Network | Period |
 |------|------|---------|--------|
-| `project_pdf.yaml` | Piton de la Fournaise | YA (UnderVolc/RESIF) | 2009-09-01 – 2011-05-01 |
-| `project_ruapehu.yaml` | Mt. Ruapehu | NZ (GeoNet) | 2005-01-01 – 2008-12-31 |
+| `project_paper_pdf.yaml` | Piton de la Fournaise | YA (UnderVolc/RESIF) | 2009-09-01 – 2011-05-01 |
+| `project_paper_ruapehu.yaml` | Mt. Ruapehu | NZ (GeoNet) | 2005-01-01 – 2008-12-31 |
 
 ## Processing notes
 

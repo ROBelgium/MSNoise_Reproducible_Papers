@@ -12,6 +12,7 @@ so results can be reproduced from any entry level.
 
    usage
    contributing
+   examples_index
 
 .. include:: papers_index.rst
 

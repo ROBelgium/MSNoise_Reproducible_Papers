@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - 'papers/**/project*.yaml'
+      - 'examples/**/project*.yaml'
       - 'scripts/check_projects.py'
       - '.github/workflows/validate_projects.yml'
   pull_request:
     paths:
       - 'papers/**/project*.yaml'
+      - 'examples/**/project*.yaml'
       - 'scripts/check_projects.py'
       - '.github/workflows/validate_projects.yml'
 

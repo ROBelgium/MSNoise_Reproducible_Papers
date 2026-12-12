@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Run `msnoise db init --tech 1 --from-yaml` for every project*.yaml found
-under papers/. Used by CI and can be run locally too:
+under papers/ and examples/. Used by CI and can be run locally too:
 
     python scripts/check_projects.py
-    python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project.yaml
+    python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project_paper.yaml
 """
 import pathlib
 import subprocess
@@ -16,7 +16,7 @@ root = pathlib.Path(__file__).parent.parent
 if len(sys.argv) > 1:
     yamls = [pathlib.Path(a) for a in sys.argv[1:]]
 else:
-    yamls = sorted(root.glob("papers/**/project*.yaml"))
+    yamls = sorted(root.glob("papers/**/project*.yaml")) + sorted(root.glob("examples/**/project*.yaml"))
 
 if not yamls:
     print("No project*.yaml files found.")

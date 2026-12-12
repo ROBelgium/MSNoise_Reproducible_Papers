@@ -6,7 +6,7 @@
 
 ## Summary
 
-Single-station SC on 9 HOBITSS ocean-bottom seismometers (OBS) deployed May 2014 – June 2015. Detects a ~0.05% velocity decrease during the 2014 SSE2 slow slip event (Mw 6.8) followed by a post-SSE recovery. Interpreted as fluid migration and/or crustal strain changes during the slow slip cycle. Original study used MSNoise 1.5; project.yaml targets MSNoise 2.x.
+Single-station SC on 9 HOBITSS ocean-bottom seismometers (OBS) deployed May 2014 – June 2015. Detects a ~0.05% velocity decrease during the 2014 SSE2 slow slip event (Mw 6.8) followed by a post-SSE recovery. Interpreted as fluid migration and/or crustal strain changes during the slow slip cycle. Original study used MSNoise 1.5; project_paper.yaml targets MSNoise 2.x.
 
 ## Network & stations
 
