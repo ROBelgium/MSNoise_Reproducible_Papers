@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sync registry.yaml from papers/ and examples/ folder contents.
 
-Auto-derived from citation.bib + project.yaml:
+Auto-derived from citation.bib + meta.yaml (projects:) + the project files:
     title, authors, year, doi, journal, volume, pages,
     network, period, components, cc_types, n_filters, data_source
 
