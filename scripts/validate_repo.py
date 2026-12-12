@@ -93,6 +93,20 @@ for kind, (meta_schema, required) in KINDS.items():
                 except jsonschema.ValidationError as e:
                     errors.append(f"{f.relative_to(ROOT)}: {list(e.path)} {e.message[:120]}")
 
+# No data in the repository (bundles go to Zenodo or a server: CONTRIBUTING.md)
+DATA_EXT = {".zst", ".tar", ".zip", ".gz", ".nc", ".h5", ".hdf5", ".mseed",
+            ".miniseed", ".sac", ".npz", ".npy"}
+for kind in KINDS:
+    for f in sorted((ROOT / kind).rglob("*")) if (ROOT / kind).exists() else []:
+        if not f.is_file():
+            continue
+        rel = f.relative_to(ROOT)
+        limit = 5e6 if f.name == "report.pdf" else 1e6
+        if f.suffix.lower() in DATA_EXT or ".D." in f.name:
+            errors.append(f"{rel}: data file in the repository (host it, see CONTRIBUTING.md)")
+        elif f.stat().st_size > limit:
+            errors.append(f"{rel}: {f.stat().st_size / 1e6:.1f} MB, above {limit / 1e6:.0f} MB")
+
 if errors:
     print("\nERRORS:")
     for e in errors:
