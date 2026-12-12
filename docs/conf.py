@@ -42,15 +42,16 @@ intersphinx_mapping = {
 
 # -- nbsphinx config ----------------------------------------------------------
 # .pct.py files are Jupytext percent-format notebooks converted via jupytext.
-# Execution is disabled by default — data bundles are too large for CI.
-# Set nbsphinx_execute = 'always' locally once project_bundle/ dirs are ready.
+# The docs CI runs them (MRP_EXECUTE_NOTEBOOKS=always), downloading the
+# levels they need into a cached folder; locally they are not run by default.
 
 nbsphinx_custom_formats = {
     ".pct.py": ["jupytext.reads", {"fmt": "py:percent"}],
 }
 import os
-nbsphinx_execute      = os.environ.get("MRP_EXECUTE_NOTEBOOKS", "never")
+nbsphinx_execute      = os.environ.get("MRP_EXECUTE_NOTEBOOKS", "never")   # docs CI: always
 nbsphinx_allow_errors = True
+nbsphinx_timeout      = 900   # a notebook needing a level above 1 GB is not run (gen_notebook_rst)
 
 # -- autodoc ------------------------------------------------------------------
 
