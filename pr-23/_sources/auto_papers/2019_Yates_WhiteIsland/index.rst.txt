@@ -1,0 +1,87 @@
+Volcanic, Coseismic, and Seasonal Changes Detected at White Island (Whakaari) Volcano, New Zealand, Using Seismic Ambient Noise
+===============================================================================================================================
+
+*Yates, A. S., Savage, M. K., Jolly, A. D., Caudron, C., Hamling, I. J. (2019). Volcanic, Coseismic, and Seasonal Changes Detected at White Island (Whakaari) Volcano, New Zealand, Using Seismic Ambient Noise. GRL, 46, 99–108.* `https://doi.org/10.1029/2018GL080580 <https://doi.org/10.1029/2018GL080580>`_
+
+Single-station SC + AC, 2 frequency bands, volcanic/coseismic/seasonal separation
+
+
+At a glance
+-----------
+
++-----------------+--------------------------------------+
+| Network         | NZ                                   |
++-----------------+--------------------------------------+
+| Region          | White Island (Whakaari), New Zealand |
++-----------------+--------------------------------------+
+| Period          | 2007-01-01 – 2017-01-01              |
++-----------------+--------------------------------------+
+| Sampling rate   | 10.0 Hz                              |
++-----------------+--------------------------------------+
+| Components      | EE,NN,ZZ,EN,EZ,NZ                    |
++-----------------+--------------------------------------+
+| Frequency bands | 0.12–0.98 Hz, 1.02–1.98 Hz           |
++-----------------+--------------------------------------+
+| Moving stacks   | (('10D','1D'))                       |
++-----------------+--------------------------------------+
+| Pipeline end    | mwcs_dtt_dvv                         |
++-----------------+--------------------------------------+
+| Data open       | yes                                  |
++-----------------+--------------------------------------+
+| Validated       | no                                   |
++-----------------+--------------------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{Yates2019,
+     author    = {Yates, A. S. and Savage, M. K. and Jolly, A. D. and Caudron, C. and Hamling, I. J.},
+     title     = {Volcanic, Coseismic, and Seasonal Changes Detected at {White Island} ({Whakaari}) Volcano, {New Zealand}, Using Seismic Ambient Noise},
+     journal   = {Geophysical Research Letters},
+     year      = {2019},
+     volume    = {46},
+     pages     = {99--108},
+     doi       = {10.1029/2018GL080580},
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper.yaml``
+     - paper
+     - —
+     - —
+
+
+
+Data bundles
+------------
+
+.. note::
+
+   No data bundles have been published for this paper yet.
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_paper.yaml``.
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2019_Yates_WhiteIsland/project_paper.yaml
+   msnoise config check
+   msnoise utils run-workflow
