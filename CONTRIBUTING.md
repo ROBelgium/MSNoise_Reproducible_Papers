@@ -164,6 +164,32 @@ data_sources:
 
 ---
 
+## Data bundles
+
+Pre-computed results (MSNoise project archives, `.tar.zst`, one per entry level)
+let users start from a level instead of recomputing. Rules:
+
+- **Never commit a bundle (or any data file) to this repository.** Git keeps
+  every committed file in its history for good, and every clone downloads it.
+  CI rejects `.tar.zst`, `.tar`, `.zip`, `.nc`, `.h5`, MiniSEED/SAC files and any
+  file above 1 MB (`report.pdf` up to 5 MB).
+- **Host bundles outside the repository.** Preferred: Zenodo (a DOI per bundle
+  and version, citable, long-term); an institutional HTTPS or FTP server is
+  accepted. Link the paper DOI in the Zenodo record ("is supplement to").
+- **Create them with MSNoise:** `msnoise project export --level dvv
+  --level stack --output-dir bundles/` (outside this repository) writes the
+  archives and their SHA-256.
+- **Describe them in `bundle_pointer.yaml`:** for each level, `description`
+  (which run: `project_paper.yaml` or `project_recommended.yaml`, which methods
+  and stacks), `url`, `sha256`, `size_gb`. `msnoise_version_min` is a plain
+  release number (`2.0.0`), not a development version.
+- **License:** derived products of open data, e.g. CC-BY-4.0; check the
+  license of the data centre.
+- The weekly CI checks that every bundle URL answers with the size given in
+  `bundle_pointer.yaml`.
+
+---
+
 ## `validated` flag
 
 The `validated: false` flag in `meta.yaml` tracks whether a project has been run end-to-end (data download → full pipeline → final dv/v plots). The CI only tests `db init` (structural validity). Once a paper is fully validated:
