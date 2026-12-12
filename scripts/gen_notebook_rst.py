@@ -16,8 +16,6 @@ Called automatically by docs/conf.py setup() and manually via:
 import ast
 import pathlib
 import re
-import shutil
-import textwrap
 
 import bibtexparser
 import yaml
@@ -351,6 +349,21 @@ def _build_page(paper_dir: pathlib.Path, bib: dict, meta: dict,
 # Per-paper generation
 # ---------------------------------------------------------------------------
 
+MAX_EXECUTE_GB = 1.0   # notebooks needing a larger level are shown, not run
+
+
+def _copy_notebook(src: pathlib.Path, dest: pathlib.Path, bundles: dict):
+    """Copy a notebook; one whose ``LEVEL`` bundle is larger than
+    :data:`MAX_EXECUTE_GB` (or not published) is marked not to be executed."""
+    text = src.read_text(encoding="utf-8")
+    m = re.search(r'^LEVEL\s*=\s*["\']([a-z_]+)["\']', text, re.M)
+    size = (bundles.get(m.group(1)) or {}).get("size_gb") if m else None
+    if size is None or float(size) > MAX_EXECUTE_GB:
+        text = ("# ---\n# jupyter:\n#   nbsphinx:\n#     execute: never\n# ---\n\n"
+                + text)
+    dest.write_text(text, encoding="utf-8")
+
+
 def generate_paper(paper_dir: pathlib.Path):
     """Generate a docs page for one paper. Returns (True, short_title) or False."""
     bib_path  = paper_dir / "citation.bib"
@@ -378,7 +391,7 @@ def generate_paper(paper_dir: pathlib.Path):
     nb_src    = paper_dir / "notebooks"
     notebooks = sorted(nb_src.glob("nb_*.pct.py")) if nb_src.is_dir() else []
     for nb in notebooks:
-        shutil.copy2(nb, dest / nb.name)
+        _copy_notebook(nb, dest / nb.name, bundles)
 
     page = _build_page(paper_dir, bib, meta, proj, bundles, notebooks)
     (dest / "index.rst").write_text(page, encoding="utf-8")
@@ -397,7 +410,7 @@ def _write_papers_toctree(entries: list):
     if not entries:
         out.write_text("", encoding="utf-8")
         return
-    toc_lines = [".. toctree::", "   :maxdepth: 1", "   :caption: Papers", ""]
+    toc_lines = [".. toctree::", "   :hidden:", "   :maxdepth: 1", "   :caption: Papers", ""]
     for short, paper_id in sorted(entries):
         toc_lines.append(f"   {short} <auto_papers/{paper_id}/index>")
     toc_lines.append("")

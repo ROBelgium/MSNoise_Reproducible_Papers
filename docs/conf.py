@@ -42,15 +42,16 @@ intersphinx_mapping = {
 
 # -- nbsphinx config ----------------------------------------------------------
 # .pct.py files are Jupytext percent-format notebooks converted via jupytext.
-# Execution is disabled by default — data bundles are too large for CI.
-# Set nbsphinx_execute = 'always' locally once project_bundle/ dirs are ready.
+# The docs CI runs them (MRP_EXECUTE_NOTEBOOKS=always), downloading the
+# levels they need into a cached folder; locally they are not run by default.
 
 nbsphinx_custom_formats = {
     ".pct.py": ["jupytext.reads", {"fmt": "py:percent"}],
 }
 import os
-nbsphinx_execute      = os.environ.get("MRP_EXECUTE_NOTEBOOKS", "never")
+nbsphinx_execute      = os.environ.get("MRP_EXECUTE_NOTEBOOKS", "never")   # docs CI: always
 nbsphinx_allow_errors = True
+nbsphinx_timeout      = 900   # a notebook needing a level above 1 GB is not run (gen_notebook_rst)
 
 # -- autodoc ------------------------------------------------------------------
 
@@ -70,7 +71,7 @@ html_title = "MSNoise Reproducible Papers"
 html_logo = "_static/msnoise.png"
 html_favicon = "_static/favicon.png"
 html_static_path = ["_static"]
-html_css_files = ["my-styles.css"]   # the stylesheet of the MSNoise documentation
+html_css_files = ["my-styles.css", "mrp.css"]   # the MSNoise stylesheet, then MRP additions
 html_js_files = ["a11y.js"]
 html_last_updated_fmt = "%Y-%m-%d %H:%M"   # "Last updated on …" in the footer, as in the MSNoise docs
 

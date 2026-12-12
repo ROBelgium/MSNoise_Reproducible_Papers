@@ -78,3 +78,47 @@ date) and a *Result* column: the numbers to compare with. Then:
 Differences of a few 0.01 % between MSNoise versions are expected: the
 recommended run follows the current defaults, and fixes in MSNoise change
 some values (the MSNoise release notes list them).
+
+Run the whole registry
+----------------------
+
+``scripts/run_projects.py`` runs every project file of the registry (or a
+selection) with the installed MSNoise, one project folder each, and keeps
+them for the next time: for a maintainer's server, to check the registry
+after an MSNoise change, or to make the bundles.
+
+.. code-block:: sh
+
+    git clone https://github.com/ROBelgium/MSNoise_Reproducible_Papers
+    cd MSNoise_Reproducible_Papers
+    python scripts/run_projects.py /data/mrp --dry-run          # what would run
+
+    # PostgreSQL (MSNoiseDB): one database per project, 8 workers,
+    # raw data downloaded once, preprocessed days kept
+    export MRP_DB_PASSWORD=...
+    python scripts/run_projects.py /data/mrp \
+        --db postgresql://msnoise@localhost:5099 -t 8 \
+        --raw-cache /data/mrp_raw --keep-preprocessed
+
+    # after an MSNoise change: redo cross-correlation and after
+    python scripts/run_projects.py /data/mrp --rerun-from cc
+
+    # bundles <id>_<run>_<level>.tar.zst and their bundle_pointer.yaml
+    python scripts/run_projects.py /data/mrp --export /data/bundles --levels dvv stack
+
+- Selection: ``--only <id> …``, ``--variant paper|recommended``,
+  ``--kind papers|examples``.
+- Project after project, fail-safe: an error in one project is recorded and
+  the next one starts; the summary (``summary.md``, ``summary.json``) is
+  written after each project. A project already ``ok`` is skipped on the next
+  call (``--force`` to run it again); an unfinished one resumes; Ctrl-C stops
+  cleanly. ``--fresh`` starts the projects again from scratch: folders and, on a
+  server, their databases (the raw cache stays).
+- In a terminal each step shows MSNoise's progress bars; otherwise
+  (``--quiet``, cron) everything goes to ``<project>/run.log``.
+- Data: by default each day is streamed from FDSN and not stored;
+  ``--raw-cache DIR`` downloads the raw data once into ``DIR/<id>/SDS``
+  (later runs read it from there); ``--keep-preprocessed`` stores the
+  preprocessed days in the project, so ``--rerun-from cc`` skips both
+  download and preprocessing. Check the disk first: ``msnoise config check``
+  estimates each project's outputs.

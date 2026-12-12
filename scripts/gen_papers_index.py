@@ -141,18 +141,19 @@ def generate(registry_path: pathlib.Path = REGISTRY, out_path: pathlib.Path = OU
         "",
         f"{len(papers)} papers. **Runs**: the project files (paper, recommended; "
         ":doc:`concepts`). **Levels**: published data bundles. **Open**: data "
-        "freely available (FDSN). **Validated**: a run went through end to end.",
+        "freely available (FDSN). **Ran**: a run went through end to end (validated).",
         "",
         ".. list-table::",
         "   :header-rows: 1",
-        "   :widths: 44 22 12 10 6 6",
+        "   :class: mrp-papers",
+        "   :widths: 34 21 16 14 7 8",
         "",
         "   * - Paper",
-        "     - Network, region",
+        "     - Region (network)",
         "     - Runs",
         "     - Levels",
         "     - Open",
-        "     - Validated",
+        "     - Ran",
     ]
 
     for p in sorted_papers:
@@ -166,10 +167,12 @@ def generate(registry_path: pathlib.Path = REGISTRY, out_path: pathlib.Path = OU
         nb_dir = ROOT / "papers" / pid / "notebooks"
         nb = " 🐍" if nb_dir.is_dir() and any(nb_dir.glob("nb_*.pct.py")) else ""
         lines += [
-            f"   * - :doc:`{label} <auto_papers/{pid}/index>`{nb}, *{journal}*: {title}",
-            f"     - {p.get('network', '')}, {p.get('region', '')}",
+            f"   * - :doc:`{label} <auto_papers/{pid}/index>`{nb}, *{journal}*",
+            "",
+            f"       {title}",
+            f"     - {p.get('region', '')} ({p.get('network', '')})",
             f"     - {', '.join(runs)}",
-            f"     - {_levels_str(p.get('levels_available', []))}",
+            f"     - {', '.join(p.get('levels_available') or []) or '—'}",
             f"     - {_bool_flag(p.get('data_open', False))}",
             f"     - {_bool_flag(p.get('validated', False))}",
         ]
