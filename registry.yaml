@@ -45,6 +45,14 @@ papers:
     result: 'Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase
       through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on
       2 cores with FDSN streaming'
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: 2.0.0a1.dev (uvrcode, 2026-12-12), 2 cores; MWCS, stretching and
+      WCT
+    result: 'Same pattern with the three methods (10 D network median): −0.09 to −0.12
+      % before 2009-11-05, +0.16 % Nov 2009 → Jul 2010, −0.07 % before 2010-10-14;
+      MWCS and WCT vs stretching r = 0.97–0.98 (slopes 0.84 and 0.88)'
 - id: 2016_DePlaen_PitonDeLaFournaise
   title: Single-station monitoring of volcanoes using seismic ambient noise
   authors:
