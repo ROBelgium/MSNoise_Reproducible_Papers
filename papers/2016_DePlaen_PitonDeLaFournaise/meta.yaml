@@ -12,3 +12,10 @@ projects:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: "2.0.0a1.dev (master + #656), 2026-12-10; run with keep_all N and dtt_maxerr_cycles 0.15"
+    result: "SC 1–2 Hz pre-eruptive drop FOR −0.32 % (paper ~0.3 %, onset 10–12 June vs 11 June); FJS −0.20, CSS −0.11 % (paper < 0.1 %)"
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev (master + #658), 2026-12-11"
+    result: "SC 1–2 Hz FOR −0.31/−0.33/−0.31 % (MWCS/stretching/WCT); PCC autocorrelations usable at 1–4 Hz (FOR −0.30 %, CC: mostly rejected); WCT weak below 1 Hz"

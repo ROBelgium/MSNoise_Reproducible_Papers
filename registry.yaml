@@ -40,6 +40,11 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: 2.0.0a1.dev (01d8fb47), 2026-12-10; run with keep_all N, plus
+      stretching
+    result: 'Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase
+      through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on
+      2 cores with FDSN streaming'
 - id: 2016_DePlaen_PitonDeLaFournaise
   title: Single-station monitoring of volcanoes using seismic ambient noise
   authors:
@@ -85,6 +90,16 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: '2.0.0a1.dev (master + #656), 2026-12-10; run with keep_all N
+      and dtt_maxerr_cycles 0.15'
+    result: SC 1–2 Hz pre-eruptive drop FOR −0.32 % (paper ~0.3 %, onset 10–12 June
+      vs 11 June); FJS −0.20, CSS −0.11 % (paper < 0.1 %)
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: '2.0.0a1.dev (master + #658), 2026-12-11'
+    result: 'SC 1–2 Hz FOR −0.31/−0.33/−0.31 % (MWCS/stretching/WCT); PCC autocorrelations
+      usable at 1–4 Hz (FOR −0.30 %, CC: mostly rejected); WCT weak below 1 Hz'
 - id: 2016_Taira_Lassen
   title: Response of hydrothermal system to stress transients at Lassen Volcanic Center,
     California, inferred from seismic interferometry with ambient noise

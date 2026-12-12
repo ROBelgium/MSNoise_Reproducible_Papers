@@ -37,7 +37,7 @@ msnoise run preprocess
 | Year | Reference | Network | Approach | Data | MSNoise | E2E ✔ | Runs | Project |
 |------|-----------|---------|----------|------|---------|-------|------|---------|
 | 2014 | [Lecocq et al., *SRL*](https://doi.org/10.1785/0220130073) | YA - Piton de la Fournaise, La Réunion | Foundation of MSNoise, CC-ZZ only | ✅ | ✅ | ✅ | paper | [🔗](papers/2014_Lecocq_MSNoiseUndervolc) |
-| 2016 | [De Plaen et al., *GRL*](https://doi.org/10.1002/2016GL070078) | PF - Piton de la Fournaise, La Réunion | Single-station SC + AC, 4 frequency bands | ✅ | ✅ | ❌ | paper | [🔗](papers/2016_DePlaen_PitonDeLaFournaise) |
+| 2016 | [De Plaen et al., *GRL*](https://doi.org/10.1002/2016GL070078) | PF - Piton de la Fournaise, La Réunion | Single-station SC + AC, 4 frequency bands | ✅ | ✅ | ❌ | paper, recommended | [🔗](papers/2016_DePlaen_PitonDeLaFournaise) |
 | 2016 | [Taira & Brenguier, *EPS*](https://doi.org/10.1186/s40623-016-0538-6) | NC - Lassen Volcanic Center, California | CC-ZZ, 3 bands; dv/v drop after the 2014 South Napa earthquake and slow recovery | ✅ | ✅ | ✅ | paper, recommended | [🔗](papers/2016_Taira_Lassen) |
 | 2019 | [De Plaen et al., *Front. Earth Sci.*](https://doi.org/10.3389/feart.2018.00251) | IV - Mt. Etna, Sicily, Italy | AC with PCC, velocity changes from volcanic activity | ❌ | ✅ | ❌ | paper | [🔗](papers/2019_DePlaen_Etna) |
 | 2019 | [Yates et al., *GRL*](https://doi.org/10.1029/2018GL080580) | NZ - White Island (Whakaari), New Zealand | Single-station SC + AC, 2 frequency bands, volcanic/coseismic/seasonal separation | ✅ | ✅ | ❌ | paper | [🔗](papers/2019_Yates_WhiteIsland) |

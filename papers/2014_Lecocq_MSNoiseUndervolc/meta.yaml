@@ -12,3 +12,5 @@ projects:
   - file: project_paper.yaml
     variant: paper
     site: null
+    validated_with: "2.0.0a1.dev (01d8fb47), 2026-12-10; run with keep_all N, plus stretching"
+    result: "Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on 2 cores with FDSN streaming"
