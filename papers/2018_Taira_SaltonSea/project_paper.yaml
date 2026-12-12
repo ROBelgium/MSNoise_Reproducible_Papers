@@ -16,40 +16,40 @@ global_1:
 preprocess_1:
   after: global_1
   preprocess_components: Z
-  preprocess_highpass: '0.08'
+  preprocess_highpass: 0.08
   preprocess_store: N
 
 cc_1:
   after: preprocess_1
   keep_all: N
-  maxlag: '45.0'
-  time_norm_after_whiten: '-1.0'
-  time_norm_before_whiten: '0.0'
+  maxlag: 45.0
+  time_norm_after_whiten: -1.0
+  time_norm_before_whiten: 0.0
 
 filter_1:
   after: cc_1
-  freqmax: '2.0'
-  freqmin: '0.5'
+  freqmax: 2.0
+  freqmin: 0.5
 
 filter_2:
   after: cc_1
-  freqmax: '3.0'
-  freqmin: '0.75'
+  freqmax: 3.0
+  freqmin: 0.75
 
 filter_3:
   after: cc_1
-  freqmax: '4.0'
-  freqmin: '1.0'
+  freqmax: 4.0
+  freqmin: 1.0
 
 filter_4:
   after: cc_1
-  freqmax: '6.0'
-  freqmin: '1.5'
+  freqmax: 6.0
+  freqmin: 1.5
 
 filter_5:
   after: cc_1
-  freqmax: '8.0'
-  freqmin: '2.0'
+  freqmax: 8.0
+  freqmin: 2.0
 
 stack_1:
   after: filter_1
@@ -110,46 +110,46 @@ mwcs_1:
   after:
   - refstack_1
   - stack_1
-  freqmax: '2.0'
-  freqmin: '0.5'
-  mwcs_step: '1.0'
-  mwcs_wlen: '2.0'
+  freqmax: 2.0
+  freqmin: 0.5
+  mwcs_step: 1.0
+  mwcs_wlen: 2.0
 
 mwcs_2:
   after:
   - refstack_2
   - stack_2
-  freqmax: '3.0'
-  freqmin: '0.75'
-  mwcs_step: '0.666'
-  mwcs_wlen: '1.333'
+  freqmax: 3.0
+  freqmin: 0.75
+  mwcs_step: 0.666
+  mwcs_wlen: 1.333
 
 mwcs_3:
   after:
   - refstack_3
   - stack_3
-  freqmax: '4.0'
-  freqmin: '1.0'
-  mwcs_step: '0.5'
-  mwcs_wlen: '1.0'
+  freqmax: 4.0
+  freqmin: 1.0
+  mwcs_step: 0.5
+  mwcs_wlen: 1.0
 
 mwcs_4:
   after:
   - refstack_4
   - stack_4
-  freqmax: '6.0'
-  freqmin: '1.5'
-  mwcs_step: '0.334'
-  mwcs_wlen: '0.667'
+  freqmax: 6.0
+  freqmin: 1.5
+  mwcs_step: 0.334
+  mwcs_wlen: 0.667
 
 mwcs_5:
   after:
   - refstack_5
   - stack_5
-  freqmax: '8.0'
-  freqmin: '2.0'
-  mwcs_step: '0.25'
-  mwcs_wlen: '0.5'
+  freqmax: 8.0
+  freqmin: 2.0
+  mwcs_step: 0.25
+  mwcs_wlen: 0.5
 
 mwcs_dtt_1:
   after:
@@ -159,9 +159,9 @@ mwcs_dtt_1:
   - mwcs_4
   - mwcs_5
   dtt_lag: static
-  dtt_mincoh: '0.85'
-  dtt_minlag: '20.0'
-  dtt_width: '20.0'
+  dtt_mincoh: 0.85
+  dtt_minlag: 20.0
+  dtt_width: 20.0
 
 mwcs_dtt_dvv_1:
   after: mwcs_dtt_1

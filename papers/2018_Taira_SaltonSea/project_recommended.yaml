@@ -16,38 +16,38 @@ global_1:
 preprocess_1:
   after: global_1
   preprocess_components: Z
-  preprocess_highpass: '0.08'
+  preprocess_highpass: 0.08
   preprocess_store: N
 
 cc_1:
   after: preprocess_1
   keep_all: N
-  maxlag: '45.0'
+  maxlag: 45.0
 
 filter_1:
   after: cc_1
-  freqmax: '2.0'
-  freqmin: '0.5'
+  freqmax: 2.0
+  freqmin: 0.5
 
 filter_2:
   after: cc_1
-  freqmax: '3.0'
-  freqmin: '0.75'
+  freqmax: 3.0
+  freqmin: 0.75
 
 filter_3:
   after: cc_1
-  freqmax: '4.0'
-  freqmin: '1.0'
+  freqmax: 4.0
+  freqmin: 1.0
 
 filter_4:
   after: cc_1
-  freqmax: '6.0'
-  freqmin: '1.5'
+  freqmax: 6.0
+  freqmin: 1.5
 
 filter_5:
   after: cc_1
-  freqmax: '8.0'
-  freqmin: '2.0'
+  freqmax: 8.0
+  freqmin: 2.0
 
 stack_1:
   after: filter_1
@@ -108,46 +108,46 @@ mwcs_1:
   after:
   - refstack_1
   - stack_1
-  freqmax: '2.0'
-  freqmin: '0.5'
-  mwcs_step: '0.85'
-  mwcs_wlen: '3.4'
+  freqmax: 2.0
+  freqmin: 0.5
+  mwcs_step: 0.85
+  mwcs_wlen: 3.4
 
 mwcs_2:
   after:
   - refstack_2
   - stack_2
-  freqmax: '3.0'
-  freqmin: '0.75'
-  mwcs_step: '1.0'
-  mwcs_wlen: '4.0'
+  freqmax: 3.0
+  freqmin: 0.75
+  mwcs_step: 1.0
+  mwcs_wlen: 4.0
 
 mwcs_3:
   after:
   - refstack_3
   - stack_3
-  freqmax: '4.0'
-  freqmin: '1.0'
-  mwcs_step: '0.425'
-  mwcs_wlen: '1.7'
+  freqmax: 4.0
+  freqmin: 1.0
+  mwcs_step: 0.425
+  mwcs_wlen: 1.7
 
 mwcs_4:
   after:
   - refstack_4
   - stack_4
-  freqmax: '6.0'
-  freqmin: '1.5'
-  mwcs_step: '0.3'
-  mwcs_wlen: '1.2'
+  freqmax: 6.0
+  freqmin: 1.5
+  mwcs_step: 0.3
+  mwcs_wlen: 1.2
 
 mwcs_5:
   after:
   - refstack_5
   - stack_5
-  freqmax: '8.0'
-  freqmin: '2.0'
-  mwcs_step: '0.2125'
-  mwcs_wlen: '0.85'
+  freqmax: 8.0
+  freqmin: 2.0
+  mwcs_step: 0.2125
+  mwcs_wlen: 0.85
 
 mwcs_dtt_1:
   after:
@@ -157,8 +157,8 @@ mwcs_dtt_1:
   - mwcs_4
   - mwcs_5
   dtt_lag: static
-  dtt_minlag: '20.0'
-  dtt_width: '20.0'
+  dtt_minlag: 20.0
+  dtt_width: 20.0
 
 mwcs_dtt_dvv_1:
   after: mwcs_dtt_1
@@ -168,40 +168,40 @@ stretching_1:
   - refstack_1
   - stack_1
   stretching_lag: static
-  stretching_minlag: '20.0'
-  stretching_width: '20.0'
+  stretching_minlag: 20.0
+  stretching_width: 20.0
 
 stretching_2:
   after:
   - refstack_2
   - stack_2
   stretching_lag: static
-  stretching_minlag: '20.0'
-  stretching_width: '20.0'
+  stretching_minlag: 20.0
+  stretching_width: 20.0
 
 stretching_3:
   after:
   - refstack_3
   - stack_3
   stretching_lag: static
-  stretching_minlag: '20.0'
-  stretching_width: '20.0'
+  stretching_minlag: 20.0
+  stretching_width: 20.0
 
 stretching_4:
   after:
   - refstack_4
   - stack_4
   stretching_lag: static
-  stretching_minlag: '20.0'
-  stretching_width: '20.0'
+  stretching_minlag: 20.0
+  stretching_width: 20.0
 
 stretching_5:
   after:
   - refstack_5
   - stack_5
   stretching_lag: static
-  stretching_minlag: '20.0'
-  stretching_width: '20.0'
+  stretching_minlag: 20.0
+  stretching_width: 20.0
 
 stretching_dvv_1:
   after:
