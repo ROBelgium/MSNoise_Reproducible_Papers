@@ -1,0 +1,81 @@
+msnoise_project_version: 1
+# Ridgecrest 2019 (M6.4 July 4, M7.1 July 6): dv/v across a large earthquake
+# 5 CI broadband stations 10–50 km from the rupture, BHZ, 0.5–2 Hz
+# Period: 2019-06-20 – 2019-10-31
+# MSNoise 2.0 defaults, except: two references (pre-event, October) and
+# the three dv/v methods on both.
+
+global_1:
+  startdate: "2019-06-20"
+  enddate: "2019-10-31"
+
+preprocess_1:
+  after: global_1
+  preprocess_components: "Z"
+
+cc_1:
+  after: preprocess_1
+  # 2.0 defaults: clip at 3σ before whitening, RAMN after
+  time_norm_before_whiten: 3
+  time_norm_after_whiten: -2
+
+filter_1:
+  after: cc_1
+  freqmin: 0.5
+  freqmax: 2.0
+
+stack_1:
+  after: filter_1
+  mov_stack: "(('1D','1D'),('5D','1D'))"
+
+# Pre-event reference
+refstack_1:
+  after: [filter_1, stack_1]
+  ref_begin: "2019-06-20"
+  ref_end: "2019-07-03"
+
+# Late reference: after the M7.1 the CCFs no longer match the pre-event one
+refstack_2:
+  after: [filter_1, stack_1]
+  ref_begin: "2019-10-15"
+  ref_end: "2019-10-31"
+
+mwcs_1:
+  after: [refstack_1, refstack_2]
+  freqmin: 0.5
+  freqmax: 2.0
+
+mwcs_dtt_1:
+  after: mwcs_1
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+
+stretching_1:
+  after: [refstack_1, refstack_2]
+
+stretching_dvv_1:
+  after: stretching_1
+
+wavelet_1:
+  after: [refstack_1, refstack_2]
+  wct_freqmin: 0.5
+  wct_freqmax: 2.0
+
+wavelet_dtt_1:
+  after: wavelet_1
+  wct_dtt_freqmin: 0.5
+  wct_dtt_freqmax: 2.0
+
+wavelet_dtt_dvv_1:
+  after: wavelet_dtt_1
+  dvv_freq_agg: median
+
+data_sources:
+  - name: scedc-fdsn
+    uri: "fdsn://https://service.scedc.caltech.edu"
+    network: "CI"
+    channels: "BHZ"
+
+stations:
+  station_endpoint: "https://service.scedc.caltech.edu/fdsnws/station/1/query?network=CI&station=CLC,JRC2,SLA,TOW2,WRC2&channel=BHZ&level=response&starttime=2019-06-20T00:00:00&endtime=2019-10-31T00:00:00"

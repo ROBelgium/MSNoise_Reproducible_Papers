@@ -8,3 +8,11 @@ levels_available: []
 data_open: true
 uses_msnoise: true
 validated: false
+
+projects:
+  - file: project_paper_pdf.yaml
+    variant: paper
+    site: pdf
+  - file: project_paper_ruapehu.yaml
+    variant: paper
+    site: ruapehu

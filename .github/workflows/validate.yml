@@ -18,64 +18,6 @@ jobs:
       - name: Install dependencies
         run: pip install jsonschema pyyaml "jsonschema[format]" "bibtexparser<2"
 
-      - name: Validate YAML files against schemas
-        run: |
-          python - <<'EOF'
-          import yaml, jsonschema, pathlib, sys
-
-          def load(path):
-              return yaml.safe_load(pathlib.Path(path).read_text())
-
-          def validate(data, schema_path, label):
-              schema = load(schema_path)
-              schema.pop("$schema", None)
-              try:
-                  jsonschema.validate(data, schema)
-                  print(f"  OK  {label}")
-              except jsonschema.ValidationError as e:
-                  print(f"  FAIL {label}: {e.message}")
-                  sys.exit(1)
-
-          validate(load("registry.yaml"), "_schema/registry.schema.yaml", "registry.yaml")
-
-          for f in sorted(pathlib.Path("papers").rglob("meta.yaml")):
-              validate(load(f), "_schema/meta.schema.yaml", str(f))
-
-          for f in sorted(pathlib.Path("papers").rglob("bundle_pointer.yaml")):
-              validate(load(f), "_schema/bundle_pointer.schema.yaml", str(f))
-
-          EOF
-
-      - name: Check paper folder consistency
-        run: |
-          python - <<'EOF'
-          import yaml, pathlib, sys
-          registry = yaml.safe_load(open("registry.yaml"))
-          ids = {p["id"] for p in registry["papers"]}
-          folders = {d.name for d in pathlib.Path("papers").iterdir() if d.is_dir()}
-          missing_in_registry = folders - ids
-          missing_on_disk = ids - folders
-          ok = True
-          if missing_in_registry:
-              print(f"ERROR: folders not in registry.yaml: {missing_in_registry}")
-              ok = False
-          if missing_on_disk:
-              print(f"ERROR: registry entries with no folder: {missing_on_disk}")
-              ok = False
-          for pid in ids & folders:
-              paper_dir = pathlib.Path("papers") / pid
-              for required in ("README.md", "citation.bib", "meta.yaml"):
-                  if not (paper_dir / required).exists():
-                      print(f"ERROR: {pid} missing {required}")
-                      ok = False
-              if not list(paper_dir.glob("project*.yaml")):
-                  print(f"ERROR: {pid} missing project.yaml or project_*.yaml")
-                  ok = False
-          if ok:
-              print("All checks passed.")
-          sys.exit(0 if ok else 1)
-          EOF
-
       - name: Check registry.yaml is up to date
         run: |
           python scripts/update_registry.py
@@ -85,35 +27,22 @@ jobs:
             exit 1
           )
 
-      - name: Check README.md papers table is up to date
+      - name: Check README.md tables are up to date
         run: |
           python scripts/update_readme.py
           git diff --exit-code README.md || (
-            echo "ERROR: README.md papers table is out of date."
+            echo "ERROR: README.md tables are out of date."
             echo "Run: python scripts/update_readme.py"
             exit 1
           )
 
-      - name: Install dependencies for project schema validation
-        run: pip install jsonschema pyyaml "jsonschema[format]" "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
+      - name: Validate schemas and folders (papers/, examples/)
+        run: python scripts/validate_repo.py
 
-      - name: Generate and validate project.yaml files against schema
+      - name: Install MSNoise master for the project schema
+        run: pip install "git+https://github.com/ROBelgium/MSNoise.git@master#egg=msnoise"
+
+      - name: Validate project files against the schema of MSNoise master
         run: |
           python scripts/generate_project_schema.py
-          python - <<'EOF2'
-          import yaml, jsonschema, pathlib, sys
-          def load(p): return yaml.safe_load(pathlib.Path(p).read_text(encoding="utf-8"))
-          schema = load("_schema/project.schema.yaml")
-          schema.pop("$schema", None)
-          schema.pop("unevaluatedProperties", None)
-          ok = True
-          for f in sorted(pathlib.Path("papers").rglob("project*.yaml")):
-              data = load(f)
-              try:
-                  jsonschema.validate(data, schema)
-                  print(f"  OK  {f}")
-              except jsonschema.ValidationError as e:
-                  print(f"  FAIL {f}: {list(e.path)} — {e.message[:120]}")
-                  ok = False
-          sys.exit(0 if ok else 1)
-          EOF2
+          python scripts/validate_repo.py --projects

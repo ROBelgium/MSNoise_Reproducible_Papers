@@ -7,3 +7,8 @@ levels_available: []
 data_open: false
 uses_msnoise: true
 validated: false
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null

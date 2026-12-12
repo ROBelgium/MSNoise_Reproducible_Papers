@@ -1,0 +1,13 @@
+title: "Ridgecrest 2019: dv/v across a large earthquake, two references"
+kind: case_study
+region: Ridgecrest, California
+network: CI
+short_description: "5 stations near the M7.1 rupture; pre-event and late references; MWCS, stretching and WCT"
+msnoise_version_min: 2.0.0
+data_open: true
+projects:
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev (b739bb82), 2026-12-09"
+    result: "WCT vs October ref: −0.7 % mid-July, ~0 by early August; vs pre-event ref −1.3 % then −0.4/−0.5 %; the two curves differ by ~0.45 % throughout"

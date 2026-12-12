@@ -1,0 +1,30 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: MSNoise Example Meta
+description: "Fields of an example (case study, test or tutorial dataset) under examples/."
+type: object
+required: [title, kind, region, network, short_description, msnoise_version_min, data_open, projects]
+additionalProperties: false
+properties:
+  title:
+    type: string
+  kind:
+    type: string
+    enum: [case_study, test, tutorial]
+    description: "case_study: real data, a scientific question; test: small, fast, for CI; tutorial: data for a documentation tutorial"
+  region:
+    type: string
+  network:
+    type: string
+  short_description:
+    type: string
+  msnoise_version_min:
+    type: string
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+  data_open:
+    type: boolean
+  references:
+    type: array
+    description: "DOIs of related papers (optional)"
+    items: {type: string, pattern: "^10\\."}
+  projects:
+    $ref: "projects.schema.yaml"

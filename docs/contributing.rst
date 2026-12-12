@@ -4,6 +4,8 @@ Contributing a Paper
 Anyone can add a published study to the registry via a pull request.
 The CI will validate the schema and attempt a ``db init`` dry-run for
 every ``project*.yaml`` you add.
+Examples (case studies, small tests, tutorial data) go under ``examples/<id>/``
+with the same files minus ``citation.bib``.
 
 
 Folder structure
@@ -11,7 +13,8 @@ Folder structure
 
 Create ``papers/<YYYY_FirstAuthor_ShortTitle>/`` containing::
 
-    project.yaml        ← MSNoise 2.x config (required)
+    project_paper.yaml       ← the paper's config 1:1 (required)
+    project_recommended.yaml ← same data, current best practice (optional)
     citation.bib        ← BibTeX entry (required)
     meta.yaml           ← editorial fields (required)
     README.md           ← optional — shown on GitHub, not used by the docs build
@@ -21,7 +24,11 @@ Create ``papers/<YYYY_FirstAuthor_ShortTitle>/`` containing::
         nb_02_map.py
 
 Papers with two independent datasets use multiple project files:
-``project_<site>.yaml`` (e.g. ``project_pdf.yaml``, ``project_ruapehu.yaml``).
+``project_paper_<site>.yaml`` (e.g. ``project_paper_pdf.yaml``).
+
+The paper file keeps the paper's values; when MSNoise renames a parameter,
+only the name changes (with a comment). The recommended file may change with
+MSNoise; re-run it and update ``validated_with`` in ``meta.yaml``.
 
 
 ``meta.yaml``
@@ -38,13 +45,17 @@ Copy and fill in all fields::
     data_open: false            # true if data is freely available via FDSN
     uses_msnoise: true          # false for reproductions of pre-MSNoise studies
     validated: false            # set to true once pipeline runs end-to-end
+    projects:                   # one entry per project file
+      - file: project_paper.yaml
+        variant: paper          # paper | recommended
+        site: null
 
 Once a paper is fully validated (data download → pipeline → dv/v plots),
 set ``validated: true`` and re-run the registry scripts (see below).
 
 
-``project.yaml``
-----------------
+Project files
+-------------
 
 Start from the closest existing paper as a template, or from the
 `minimal AC-only template <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/blob/main/project_yaml_howto.md>`_.

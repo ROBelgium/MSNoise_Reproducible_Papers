@@ -1,0 +1,30 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: MSNoise project files of a paper or example
+description: >
+  One entry per project file. variant "paper" = the paper's choices 1:1 (values
+  frozen; only parameter renames when MSNoise renames a parameter).
+  variant "recommended" = same data, stations, period and bands with current
+  MSNoise best practice (may change; re-validate and update validated_with).
+type: array
+minItems: 1
+items:
+  type: object
+  required: [file, variant, site]
+  additionalProperties: false
+  properties:
+    file:
+      type: string
+      pattern: "^project_(paper|recommended)(_[a-z0-9]+)?\\.yaml$"
+    variant:
+      type: string
+      enum: [paper, recommended]
+    site:
+      type: [string, "null"]
+      pattern: "^[a-z0-9]+$"
+      description: "Dataset name for papers with several datasets (e.g. pdf, ruapehu); null otherwise"
+    validated_with:
+      type: string
+      description: "MSNoise version (commit) and date of the last end-to-end run, e.g. '2.0.0a1 (d5af205c), 2026-12-12'"
+    result:
+      type: string
+      description: "One line: main result of that run, against the paper's where there is one"

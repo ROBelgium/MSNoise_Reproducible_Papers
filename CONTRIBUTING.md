@@ -19,19 +19,28 @@ MSNoise_Reproducible_Papers/
 ├── LICENCE.TXT
 ├── _schema/
 │   ├── registry.schema.yaml           ← JSON-schema for registry.yaml
-│   ├── meta.schema.yaml               ← JSON-schema for each meta.yaml
+│   ├── meta.schema.yaml               ← JSON-schema for each paper meta.yaml
+│   ├── example_meta.schema.yaml       ← JSON-schema for each example meta.yaml
+│   ├── projects.schema.yaml           ← the projects: list (shared)
 │   └── bundle_pointer.schema.yaml     ← JSON-schema for bundle_pointer.yaml
 ├── scripts/
-│   ├── update_registry.py             ← regenerates registry.yaml from papers/
-│   ├── update_readme.py               ← regenerates the papers table in README.md
+│   ├── update_registry.py             ← regenerates registry.yaml from papers/ and examples/
+│   ├── update_readme.py               ← regenerates the papers and examples tables in README.md
+│   ├── validate_repo.py               ← schemas + folder layout (CI)
 │   └── check_projects.py             ← runs msnoise db init on every project*.yaml
 ├── papers/
 │   └── <YYYY_FirstAuthor_ShortTitle>/
-│       ├── project.yaml               ← MSNoise 2.x config (importable)
+│       ├── project_paper.yaml         ← the paper's config 1:1 (importable)
+│       ├── project_recommended.yaml   ← (optional) same data, current best practice
 │       ├── citation.bib               ← BibTeX reference
 │       ├── meta.yaml                  ← display/editorial fields
 │       ├── README.md                  ← paper summary & processing notes
 │       └── bundle_pointer.yaml        ← (optional) URLs to archived data bundles
+├── examples/
+│   └── <id>/                          ← case studies, small tests, tutorial data
+│       ├── project_recommended.yaml
+│       ├── meta.yaml                  ← _schema/example_meta.schema.yaml
+│       └── README.md
 └── .github/workflows/
     ├── validate.yml                   ← schema + registry consistency CI
     └── validate_projects.yml          ← MSNoise db init end-to-end CI
@@ -41,14 +50,15 @@ MSNoise_Reproducible_Papers/
 
 | File | Auto-derived from | Purpose |
 |------|------------------|---------|
-| `project.yaml` | manual | Full MSNoise 2.x config; importable via `msnoise db init --from-yaml` |
+| `project_paper.yaml` | manual | The paper's MSNoise config 1:1; values frozen, only parameter renames when MSNoise renames a parameter |
+| `project_recommended.yaml` | manual | (optional) Same data, stations, period, bands; current MSNoise best practice; may change, re-validate |
 | `citation.bib` | manual | BibTeX entry |
-| `meta.yaml` | manual | Display fields: `journal_abbrev`, `region`, `network`, `short_description`, `msnoise_version_min`, `levels_available`, `data_open`, `uses_msnoise`, `validated` |
+| `meta.yaml` | manual | Display fields: `journal_abbrev`, `region`, `network`, `short_description`, `msnoise_version_min`, `levels_available`, `data_open`, `uses_msnoise`, `validated`, `projects` (one entry per project file: `file`, `variant` paper/recommended, `site`, optional `validated_with`, `result`) |
 | `README.md` | manual | Paper summary, network/period, processing notes, data access |
-| `registry.yaml` | `update_registry.py` | Machine-readable index aggregated from all `citation.bib` + `project.yaml` + `meta.yaml` |
+| `registry.yaml` | `update_registry.py` | Machine-readable index aggregated from `citation.bib` + project files + `meta.yaml` (papers) and `meta.yaml` + project files (examples) |
 | `README.md` (root) | `update_readme.py` | Papers table with emoji flags |
 
-Papers with two independent datasets use multiple project files: `project_<site>.yaml` (e.g. `project_pdf.yaml`, `project_ruapehu.yaml`).
+Papers with two independent datasets use one file per site: `project_paper_<site>.yaml` (e.g. `project_paper_pdf.yaml`, `project_paper_ruapehu.yaml`).
 
 ---
 
@@ -95,7 +105,7 @@ pip install "git+https://github.com/ROBelgium/MSNoise.git@master"
 python scripts/check_projects.py
 
 # test a single paper
-python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project.yaml
+python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project_paper.yaml
 ```
 
 ---
@@ -103,7 +113,7 @@ python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project.yaml
 ## Adding a paper
 
 1. Create `papers/<YYYY_Author_Title>/` with:
-   - `project.yaml` — copy closest existing paper as template
+   - `project_paper.yaml` — copy closest existing paper as template (optional: `project_recommended.yaml`)
    - `citation.bib` — BibTeX entry
    - `meta.yaml` — copy template below, fill in all fields
    - `README.md` — summary, network/period, processing notes, data access
@@ -131,9 +141,15 @@ levels_available: []        # populated when bundles are published
 data_open: false            # true if data is freely available (FDSN or archive)
 uses_msnoise: true          # false for reproductions of pre-MSNoise studies
 validated: false            # set to true once pipeline runs end-to-end
+projects:                   # one entry per project file
+  - file: project_paper.yaml
+    variant: paper          # paper | recommended
+    site: null              # dataset name if the paper has several
+    # validated_with: "2.0.0 (commit), YYYY-MM-DD"
+    # result: "dv/v ... (paper: ...)"
 ```
 
-### `data_sources` requirement in `project.yaml`
+### `data_sources` requirement in project files
 
 Every `data_sources` entry must have a `name` field distinct from `"local"` (which is reserved by MSNoise as the default local SDS source):
 
