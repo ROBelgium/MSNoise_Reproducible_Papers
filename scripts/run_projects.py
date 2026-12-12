@@ -148,9 +148,21 @@ def msnoise(args, cwd, log, threads=None, bars=False):
         return p.wait()
 
 
-def download_with_bar(args, cwd, log, sds):
+def used_stations(cwd):
+    """Number of stations used by the project (0 if unknown)."""
+    code = ("from msnoise.core.db import connect; from msnoise.msnoise_table_def import Station; "
+            "print(connect().query(Station).filter(Station.used == 1).count())")
+    r = subprocess.run([sys.executable, "-c", code], cwd=cwd, capture_output=True, text=True)
+    try:
+        return int(r.stdout.strip().splitlines()[-1])
+    except (IndexError, ValueError):
+        return 0
+
+
+def download_with_bar(args, cwd, log, sds, estimate=None):
     """``msnoise utils download`` with a progress bar: day files in *sds*
-    against the intervals the downloader announces (output in *log*)."""
+    against the intervals the downloader announces (output in *log*); until
+    it does, against *estimate* (days × stations)."""
     import re
     try:
         from rich.progress import (BarColumn, MofNCompleteColumn, Progress,
@@ -176,8 +188,8 @@ def download_with_bar(args, cwd, log, sds):
                     for i, m in enumerate(pat.finditer(rd.read())):
                         totals[i] = int(m.group(1))
                 n = sum(1 for f in pathlib.Path(sds).rglob("*") if f.is_file())
-                bar.update(task, total=sum(totals.values()) or None,
-                           completed=min(n, sum(totals.values()) or n))
+                total = sum(totals.values()) or estimate or None
+                bar.update(task, total=total, completed=min(n, total or n))
                 time.sleep(2)
             if totals:
                 bar.update(task, completed=sum(totals.values()))
@@ -238,8 +250,10 @@ def run_one(kind, pid, run, a, version):
                 sds = pathlib.Path(a.raw_cache, pid, "SDS").resolve()
                 sds.mkdir(parents=True, exist_ok=True)
                 if ECHO:   # a progress bar in a terminal
+                    days = (dt.date.fromisoformat(end[:10]) - dt.date.fromisoformat(start[:10])).days + 1
                     if download_with_bar(["utils", "download", "--sds-path", str(sds)],
-                                         folder, log, sds) != 0:
+                                         folder, log, sds,
+                                         estimate=days * max(used_stations(folder), 1)) != 0:
                         raise RuntimeError(f"msnoise utils download failed (see {log})")
                 else:
                     step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
