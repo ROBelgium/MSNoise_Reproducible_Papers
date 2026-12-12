@@ -42,8 +42,11 @@ Fail-safe, project after project:
   resumes (jobs left In progress go back to To do);
 - Ctrl-C stops after writing the summary; call again to continue.
 
-In a terminal, each step shows MSNoise's progress bars (the step logs go to
-``<project>/logs/``); otherwise everything goes to ``<project>/run.log``.
+On the terminal: one line per project, the output of each set-up step
+(download, scan, job creation) as it comes, and MSNoise's progress bars for
+the workflow (step logs in ``<project>/logs/``); ``-v`` adds MSNoise's debug
+messages. With ``--quiet`` or without a terminal (cron), everything goes to
+``<project>/run.log``.
 
 The summary (``WORKDIR/summary.md`` and ``summary.json``) lists, per project,
 the MSNoise version, wall time, job counts per step and flag, and the log.
@@ -113,21 +116,36 @@ def db_args(url, database):
             "database": database}
 
 
+ECHO = False      # also print the output of the other steps (set by main)
+VERBOSE = False   # msnoise -v (DEBUG)
+
+
 def msnoise(args, cwd, log, threads=None, bars=False):
-    """Run one msnoise command in *cwd*; its output goes to *log*, or, with
-    *bars*, to the terminal (MSNoise progress bars, step logs in cwd/logs)."""
-    cmd = MSNOISE + (["-t", str(threads)] if threads and threads > 1 else []) + args
+    """Run one msnoise command in *cwd*; its output goes to *log* (and to the
+    terminal with ECHO), or, with *bars*, to the terminal (MSNoise progress
+    bars, step logs in cwd/logs)."""
+    cmd = (MSNOISE + (["-v"] if VERBOSE else [])
+           + (["-t", str(threads)] if threads and threads > 1 else []) + args)
     if bars:
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(f"\n$ msnoise {' '.join(args)}   (progress on the terminal, "
                      f"step logs in logs/)\n")
         return subprocess.run(cmd, cwd=cwd).returncode
+    env = dict(os.environ, MSNOISE_PROGRESS="0")
     with open(log, "a", encoding="utf-8") as fh:
         fh.write(f"\n$ msnoise {' '.join(args)}\n")
         fh.flush()
-        r = subprocess.run(cmd, cwd=cwd, stdout=fh, stderr=subprocess.STDOUT,
-                           env=dict(os.environ, MSNOISE_PROGRESS="0"))
-    return r.returncode
+        if not ECHO:
+            return subprocess.run(cmd, cwd=cwd, stdout=fh, stderr=subprocess.STDOUT,
+                                  env=env).returncode
+        print(f"    $ msnoise {' '.join(args)}", flush=True)
+        p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, env=env, text=True,
+                             encoding="utf-8", errors="replace")
+        for line in p.stdout:   # to the log and the terminal, as it comes
+            fh.write(line)
+            print("      " + line, end="", flush=True)
+        return p.wait()
 
 
 def job_counts(cwd):
@@ -262,10 +280,16 @@ def main(argv=None):
     p.add_argument("--force", action="store_true",
                    help="run again the projects already ok in the summary")
     p.add_argument("--quiet", action="store_true",
-                   help="no progress bars: everything into run.log")
+                   help="only one line per project on the terminal; everything "
+                        "else into run.log")
+    p.add_argument("-v", "--verbose", action="store_true",
+                   help="MSNoise debug messages (msnoise -v)")
     p.add_argument("--dry-run", action="store_true", help="list the projects only")
     a = p.parse_args(argv)
 
+    global ECHO, VERBOSE
+    ECHO = sys.stdout.isatty() and not a.quiet
+    VERBOSE = a.verbose
     import msnoise
     version = getattr(msnoise, "__version__", "?")
     started = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
