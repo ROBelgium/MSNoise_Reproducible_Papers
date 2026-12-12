@@ -1,0 +1,72 @@
+Papers
+======
+
+9 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Validated**: a run went through end to end.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 44 22 12 10 6 6
+
+   * - Paper
+     - Network, region
+     - Runs
+     - Levels
+     - Open
+     - Validated
+   * - :doc:`Lecocq et al. (2014) <auto_papers/2014_Lecocq_MSNoiseUndervolc/index>` 🐍, *SRL*: MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise
+     - YA, Piton de la Fournaise, La Réunion
+     - paper
+     - ``stack``, ``dvv``
+     - ✅
+     - ✅
+   * - :doc:`De Plaen et al. (2016) <auto_papers/2016_DePlaen_PitonDeLaFournaise/index>`, *GRL*: Single‐station monitoring of volcanoes using seismic ambient noise
+     - PF, Piton de la Fournaise, La Réunion
+     - paper, recommended
+     - ``preprocess``, ``cc``, ``stack``, ``mwcs``, ``dvv``
+     - ✅
+     - ❌
+   * - :doc:`Taira & Brenguier (2016) <auto_papers/2016_Taira_Lassen/index>`, *EPS*: Response of hydrothermal system to stress transients at Lassen Volcanic Center, California, inferred from seismic interferometry with ambient noise
+     - NC, Lassen Volcanic Center, California
+     - paper, recommended
+     - ``dvv``
+     - ✅
+     - ✅
+   * - :doc:`Taira et al. (2018) <auto_papers/2018_Taira_SaltonSea/index>`, *Sci. Adv.*: Monitoring reservoir response to earthquakes and fluid extraction, Salton Sea geothermal field, California
+     - EN, Salton Sea geothermal field, California
+     - paper, recommended
+     - -
+     - ✅
+     - ✅
+   * - :doc:`De Plaen et al. (2019) <auto_papers/2019_DePlaen_Etna/index>`, *Front. Earth Sci.*: Temporal Changes of Seismic Velocity Caused by Volcanic Activity at Mt. Etna Revealed by the Autocorrelation of Ambient Seismic Noise
+     - IV, Mt. Etna, Sicily, Italy
+     - paper
+     - -
+     - ❌
+     - ❌
+   * - :doc:`Yates et al. (2019) <auto_papers/2019_Yates_WhiteIsland/index>`, *GRL*: Volcanic, Coseismic, and Seasonal Changes Detected at White Island (Whakaari) Volcano, New Zealand, Using Seismic Ambient Noise
+     - NZ, White Island (Whakaari), New Zealand
+     - paper
+     - -
+     - ✅
+     - ❌
+   * - :doc:`Wang et al. (2022) <auto_papers/2022_Wang_Hikurangi/index>`, *EPSL*: Temporal velocity variations in the northern Hikurangi margin and the relation to slow slip
+     - YH, Northern Hikurangi margin, New Zealand (offshore)
+     - paper
+     - -
+     - ✅
+     - ❌
+   * - :doc:`Yates et al. (2023) <auto_papers/2023_Yates_ClusteringCCFs/index>`, *GJI*: Assessing similarity in continuous seismic cross-correlation functions using hierarchical clustering: application to Ruapehu and Piton de la Fournaise volcanoes
+     - YA, NZ, Piton de la Fournaise, La Réunion + Mt. Ruapehu, New Zealand
+     - paper
+     - -
+     - ✅
+     - ❌
+   * - :doc:`Yates et al. (2024) <auto_papers/2024_Yates_RuapehuSnow/index>`, *JGR Solid Earth*: Seasonal Snow Cycles and Their Possible Influence on Seismic Velocity Changes and Eruptive Activity at Ruapehu Volcano, New Zealand
+     - NZ, Mt. Ruapehu, New Zealand
+     - paper
+     - -
+     - ✅
+     - ❌
+
+🐍: the paper folder has analysis notebooks.
+
