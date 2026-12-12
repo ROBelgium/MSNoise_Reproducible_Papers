@@ -72,6 +72,25 @@ html_favicon = "_static/favicon.png"
 html_static_path = ["_static"]
 html_css_files = ["my-styles.css"]   # the stylesheet of the MSNoise documentation
 html_js_files = ["a11y.js"]
+html_last_updated_fmt = "%Y-%m-%d %H:%M"   # "Last updated on …" in the footer, as in the MSNoise docs
+
+
+def _build_context():
+    import subprocess
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                         text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = ""
+    try:
+        import msnoise
+        version = msnoise.__version__
+    except Exception:  # noqa: BLE001 - the footer only
+        version = "?"
+    return {"mrp_commit": commit, "msnoise_version": version}
+
+
+html_context = _build_context()
 copybutton_prompt_text = r"\$ |>>> |\.\.\. "
 copybutton_prompt_is_regexp = True
 

@@ -1,0 +1,9 @@
+{% extends "!layout.html" %}
+{% block footer %}
+  {{ super() }}
+  {% if mrp_commit %}
+  <p class="mrp-build">Built from commit
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/{{ mrp_commit }}">{{ mrp_commit[:8] }}</a>
+    with MSNoise {{ msnoise_version }}.</p>
+  {% endif %}
+{% endblock %}
