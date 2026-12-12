@@ -31,14 +31,14 @@ cc_1:
   overlap: 0.0
   # Paper: "Clipping eventually provided the most stable results"
   # "clipping at 3 times the RMS of each time window"
-  winsorizing: 3.0
+  time_norm_before_whiten: 3.0
   # Paper: "spectral whitening ... was not applied for AC since only the phase
   #         of the signal would remain and the auto-correlation of such a signal
   #         does not contain information on the medium anymore"
   # whitening=C → only applied when components are different (SC), not same (AC)
   whitening: "C"
   whitening_type: B
-  clip_after_whiten: "N"
+  time_norm_after_whiten: 0.0   # was clip_after_whiten: N
   stack_method: linear
   # No inter-station CC in this study
   components_to_compute: ""
@@ -60,7 +60,6 @@ filter_1:
   CC: "N"
   SC: "Y"
   AC: "Y"
-  used: "Y"
 
 filter_2:
   after: cc_1
@@ -69,7 +68,6 @@ filter_2:
   CC: "N"
   SC: "Y"
   AC: "Y"
-  used: "Y"
 
 filter_3:
   after: cc_1
@@ -79,7 +77,6 @@ filter_3:
   CC: "N"
   SC: "Y"
   AC: "Y"
-  used: "Y"
 
 filter_4:
   after: cc_1
@@ -88,7 +85,6 @@ filter_4:
   CC: "N"
   SC: "Y"
   AC: "Y"
-  used: "Y"
 
 # ── Stacks: one per filter, 5-day linear ──
 # Paper: "averaged with a 5-days linear stacking to maximise the signal-to-noise ratio"
@@ -191,7 +187,7 @@ mwcs_dtt_1:
   dtt_lag: static
   dtt_sides: both
   dtt_mincoh: 0.5
-  dtt_maxerr: 0.1
+  dtt_maxerr_cycles: 0.055   # was dtt_maxerr: 0.1 s; × centre 0.55 Hz (other bands: 0.75, 1.5, 3 Hz → 0.075, 0.15, 0.3)
   dtt_maxdtt: 1.0
 
 # ── DVV: one per mwcs_dtt ──
@@ -203,9 +199,7 @@ mwcs_dtt_dvv_1:
   dvv_split_pair_type: "Y"
   dvv_split_components: "Y"
   dvv_sc_value: m0
-  dvv_sc_error: em0
   dvv_ac_value: m0
-  dvv_ac_error: em0
   dvv_weighted_mean: "Y"
   dvv_trimmed_mean: "Y"
   dvv_output_percent: "Y"

@@ -46,7 +46,8 @@ cc_1:
   maxlag: 150.0
   corr_duration: 1800.0
   overlap: 0.0
-  winsorizing: 3.0                  # §2.2: "clipped at three times the RMS"
+  time_norm_before_whiten: 3.0                  # §2.2: "clipped at three times the RMS"
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   # §2.2: "spectrally whitened between 0.1 and 8.0 Hz"
   # whitening="C": applied only for cross-components (SC), not AC
   whitening: "C"
@@ -81,10 +82,9 @@ wavelet_1:
   wavelet_type: "('Morlet',6.)"
   wct_freqmin: 0.1
   wct_freqmax: 8.0
-  wct_ns: 5                         # §2.4: Gaussian smoothing, 5-scale boxcar
+  wct_ns_octaves: 0.417   # was wct_ns: 5 scales at 12 per octave
   wct_nt: 1                         # temporal smoothing (std≈1.5 s in paper)
   wct_vpo: 12
-  wct_nptsfreq: 100
   wct_norm: True
   wct_compute_dtt: True
 
@@ -99,7 +99,7 @@ wavelet_dtt_1:
   wct_width: 115.0                  # fallback max: 120 s - 5 s start (used when dynamic exceeds this)
   wct_sides: "both"
   wct_mincoh: 0.7                   # §2.4: "wavelet coherence less than 0.7 → weight = 0"
-  wct_maxdt: 0.3                    # §2.4: "maximum delay time measurement of 0.3 s"
+  # wct_maxdt: 0.3 s (paper) has no 2.0 equivalent: 2.0 bounds dt/t with wct_maxdtt (default 0.02)
   wct_min_nonzero: 0.25             # §2.4: "at least 25% of measurements with non-zero weight"
 
 wavelet_dtt_dvv_1:

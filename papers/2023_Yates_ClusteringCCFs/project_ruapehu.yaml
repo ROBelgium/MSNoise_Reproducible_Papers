@@ -34,7 +34,8 @@ cc_1:
   maxlag: 120.0
   corr_duration: 1800.0
   overlap: 0.0
-  winsorizing: -1
+  time_norm_before_whiten: -1
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   whitening: "A"
   components_to_compute: "ZZ"
   keep_days: "Y"
@@ -79,7 +80,8 @@ cc_2:
   maxlag: 120.0
   corr_duration: 1800.0
   overlap: 0.0
-  winsorizing: -1
+  time_norm_before_whiten: -1
+  time_norm_after_whiten: 0.0        # 1.x: no normalisation after whitening
   whitening: "A"
   components_to_compute: "ZZ"
   keep_days: "Y"
