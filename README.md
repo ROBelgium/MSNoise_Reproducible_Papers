@@ -55,6 +55,7 @@ Case studies, small tests and tutorial data (`examples/<id>/`: `project_recommen
 | Example | Kind | Network | Description | Data | Runs |
 |---------|------|---------|-------------|------|------|
 | [Ridgecrest 2019: dv/v across a large earthquake, two references](examples/2019_Ridgecrest) | case study | CI - Ridgecrest, California | 5 stations near the M7.1 rupture; pre-event and late references; MWCS, stretching and WCT | ✅ | recommended |
+| [Test: 2 stations, 8 days (Ridgecrest, before the earthquakes)](examples/test_ridgecrest_2sta) | test | CI - Ridgecrest, California | Whole workflow in ~2 min (59 MB); dv/v compared weekly with expected_dvv.csv | ✅ | recommended |
 <!-- EXAMPLES_END -->
 
 ## Contributing
@@ -79,6 +80,12 @@ python scripts/update_readme.py     # regenerates the papers and examples tables
 python scripts/validate_repo.py     # schemas and folder layout (what CI checks)
 python scripts/check_projects.py    # msnoise db init on every project file (needs MSNoise)
 ```
+
+A weekly CI run (Mondays, or by hand from the Actions tab) imports every
+project file with MSNoise master, checks DOIs, FDSN station endpoints and
+bundle URLs (`scripts/check_links.py`), and runs the `test` examples end to
+end against their `expected_dvv.csv` (`scripts/run_example.py`). A failure
+opens an issue labelled `weekly-check`.
 
 Commit the updated `registry.yaml` and `README.md` as part of the PR.
 The CI will re-run both scripts and fail if the committed files are out of sync.
