@@ -1,0 +1,14 @@
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+   :caption: Papers
+
+   2014 — Lecocq et al. 🐍 <auto_papers/2014_Lecocq_MSNoiseUndervolc/index>
+   2016 — De Plaen et al. <auto_papers/2016_DePlaen_PitonDeLaFournaise/index>
+   2016 — Taira et al. <auto_papers/2016_Taira_Lassen/index>
+   2018 — Taira et al. <auto_papers/2018_Taira_SaltonSea/index>
+   2019 — De Plaen et al. <auto_papers/2019_DePlaen_Etna/index>
+   2019 — Yates et al. <auto_papers/2019_Yates_WhiteIsland/index>
+   2022 — Wang et al. <auto_papers/2022_Wang_Hikurangi/index>
+   2023 — Yates et al. <auto_papers/2023_Yates_ClusteringCCFs/index>
+   2024 — Yates et al. <auto_papers/2024_Yates_RuapehuSnow/index>
