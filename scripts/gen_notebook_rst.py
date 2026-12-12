@@ -22,6 +22,8 @@ import textwrap
 import bibtexparser
 import yaml
 
+import runs_compare  # noqa: E402 - same folder
+
 ROOT   = pathlib.Path(__file__).parent.parent
 PAPERS = ROOT / "papers"
 OUT    = ROOT / "docs" / "auto_papers"
@@ -239,7 +241,14 @@ def _build_page(paper_dir: pathlib.Path, bib: dict, meta: dict,
     lines.append("")
 
     # ------------------------------------------------------------------
-    # 3. Data bundles
+    # 3. Runs: paper vs recommended (workflow graphs, differing parameters)
+    # ------------------------------------------------------------------
+    runs = runs_compare.rst(paper_dir)
+    if runs:
+        lines += runs.splitlines() + [""]
+
+    # ------------------------------------------------------------------
+    # 4. Data bundles
     # ------------------------------------------------------------------
     lines += _section("Data bundles")
 
@@ -354,7 +363,7 @@ def generate_paper(paper_dir: pathlib.Path):
     meta = yaml.safe_load(meta_path.read_text(encoding="utf-8")) or {}
 
     # Optional sources
-    proj_files = sorted(paper_dir.glob("project*.yaml"))
+    proj_files = sorted(paper_dir.glob("project_paper*.yaml")) or sorted(paper_dir.glob("project*.yaml"))
     proj = _parse_project(proj_files[0]) if proj_files else {}
     bundles = _parse_bundle_pointer(paper_dir / "bundle_pointer.yaml")
 

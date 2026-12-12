@@ -21,11 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: MSNoise parameter defaults (for the paper vs recommended tables)
+        uses: actions/checkout@v4
+        with:
+          repository: ROBelgium/MSNoise
+          path: _msnoise
+          sparse-checkout: msnoise/config
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: sudo apt-get install -y pandoc
       - run: pip install -r docs/requirements-docs.txt
       - name: Build
+        env: {MSNOISE_CONFIG_DIR: "${{ github.workspace }}/_msnoise/msnoise/config"}
         run: sphinx-build -b html -W --keep-going docs docs/_build/html
       - name: Publish (main only)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
