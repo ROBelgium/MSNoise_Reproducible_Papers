@@ -62,17 +62,10 @@ Papers with two independent datasets use one file per site: `project_paper_<site
 
 ---
 
-## Current papers (7)
+## Current papers and examples
 
-| Year | Paper | Network | Pipeline end |
-|------|-------|---------|-------------|
-| 2014 | Lecocq, Caudron & Brenguier — *SRL* | YA (PdF, RESIF) | `mwcs_dtt_dvv` |
-| 2016 | De Plaen et al. — *GRL* | PF (PdF, RESIF) | `mwcs_dtt_dvv` |
-| 2019 | De Plaen et al. — *Front. Earth Sci.* | IV (Etna, INGV — not public) | `mwcs_dtt_dvv` |
-| 2019 | Yates et al. — *GRL* | NZ (White Island, GeoNet) | `mwcs_dtt_dvv` × 2 bands |
-| 2022 | Wang et al. — *EPSL* | YH (Hikurangi OBS, IRIS) | `mwcs_dtt_dvv` × 2 instrument types |
-| 2023 | Yates et al. — *GJI* | YA + NZ (PdF + Ruapehu, RESIF/GeoNet) | `stretching_dvv` × 2 sites × 2 bands |
-| 2024 | Yates et al. — *JGR Solid Earth* | NZ (Ruapehu, GeoNet) | `wavelet_dtt_dvv` |
+See the tables in [README.md](README.md) (generated from `registry.yaml`) or the
+[documentation site](https://robelgium.github.io/MSNoise_Reproducible_Papers/).
 
 ---
 
@@ -80,17 +73,13 @@ Papers with two independent datasets use one file per site: `project_paper_<site
 
 ### `validate.yml` (lightweight, runs on every push/PR)
 
-- Validates `registry.yaml` against `_schema/registry.schema.yaml`
-- Validates every `meta.yaml` against `_schema/meta.schema.yaml`
-- Validates every `bundle_pointer.yaml` (if present) against `_schema/bundle_pointer.schema.yaml`
-- Checks that every folder in `papers/` is listed in `registry.yaml` and vice versa
-- Checks that every paper folder contains `README.md`, `citation.bib`, `project*.yaml`, `meta.yaml`
-- Checks that `registry.yaml` is up to date (runs `update_registry.py` and diffs)
-- Checks that `README.md` papers table is up to date (runs `update_readme.py` and diffs)
+- `registry.yaml` and the README tables are up to date (`update_registry.py`, `update_readme.py`, then a diff)
+- `scripts/validate_repo.py`: schemas of `registry.yaml`, every `meta.yaml` (papers and examples) and `bundle_pointer.yaml`; every folder listed in the registry and the reverse; required files present; every `project*.yaml` listed in its `meta.yaml` `projects:`
+- `scripts/validate_repo.py --projects`: every project file against the schema generated from MSNoise master
 
 ### `validate_projects.yml` (heavier, runs when `project*.yaml` files change)
 
-Installs MSNoise from `master` once, then calls `scripts/check_projects.py` which loops over all `papers/**/project*.yaml` and runs:
+Installs MSNoise from `master` once, then calls `scripts/check_projects.py` which loops over all `papers/**/project*.yaml` and `examples/**/project*.yaml` and runs:
 
 ```
 msnoise db init --tech 1 --from-yaml <path>
@@ -107,6 +96,18 @@ python scripts/check_projects.py
 # test a single paper
 python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project_paper.yaml
 ```
+
+### `weekly.yml` (Mondays, or by hand from the Actions tab)
+
+- every project file imports with MSNoise master (catches parameter renames);
+- `scripts/check_links.py`: DOIs registered, FDSN station endpoints answer, bundle URLs exist with the size in `bundle_pointer.yaml`;
+- `scripts/run_example.py`: every example of kind `test` runs end to end and its network dv/v matches `expected_dvv.csv` (0.01 %); `--update` rewrites the reference after an intended change.
+
+A failure opens (or comments on) the issue labelled `weekly-check`.
+
+### `docs.yml`
+
+Builds the Sphinx site on every PR (warnings are errors); on `main`, publishes it to GitHub Pages (`gh-pages` branch).
 
 ---
 
