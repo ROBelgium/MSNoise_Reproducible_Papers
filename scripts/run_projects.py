@@ -44,9 +44,10 @@ Fail-safe, project after project:
   resumes (jobs left In progress go back to To do);
 - Ctrl-C stops after writing the summary; call again to continue.
 
-On the terminal: one line per project, the output of each set-up step
-(download, scan, job creation) as it comes, and MSNoise's progress bars for
-the workflow (step logs in ``<project>/logs/``); ``-v`` adds MSNoise's debug
+On the terminal: one line per project, the warnings, errors and summary
+lines of each set-up step (download, scan, job creation; their INFO lines
+stay in ``run.log``), and MSNoise's progress bars for the workflow (step logs
+in ``<project>/logs/``); ``-v`` shows every line and MSNoise's debug
 messages. With ``--quiet`` or without a terminal (cron), everything goes to
 ``<project>/run.log``.
 
@@ -58,6 +59,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -133,6 +135,7 @@ def db_args(url, database):
 
 ECHO = False      # also print the output of the other steps (set by main)
 VERBOSE = False   # msnoise -v (DEBUG)
+_ROUTINE = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d (INFO|DEBUG) ")   # log lines kept in run.log only
 
 
 def msnoise(args, cwd, log, threads=None, bars=False):
@@ -157,9 +160,10 @@ def msnoise(args, cwd, log, threads=None, bars=False):
         p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, env=env, text=True,
                              encoding="utf-8", errors="replace")
-        for line in p.stdout:   # to the log and the terminal, as it comes
+        for line in p.stdout:   # to the log; to the terminal unless INFO/DEBUG
             fh.write(line)
-            print("      " + line, end="", flush=True)
+            if VERBOSE or not _ROUTINE.match(line):
+                print("      " + line, end="", flush=True)
         return p.wait()
 
 
