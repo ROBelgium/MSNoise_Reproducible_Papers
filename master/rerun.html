@@ -219,7 +219,10 @@ server, their databases (the raw cache stays).</p></li>
 <code class="docutils literal notranslate"><span class="pre">--raw-cache</span> <span class="pre">DIR</span></code> downloads the raw data once into <code class="docutils literal notranslate"><span class="pre">DIR/&lt;id&gt;/SDS</span></code>
 (later runs read it from there); <code class="docutils literal notranslate"><span class="pre">--keep-preprocessed</span></code> stores the
 preprocessed days in the project, so <code class="docutils literal notranslate"><span class="pre">--rerun-from</span> <span class="pre">cc</span></code> skips both
-download and preprocessing. Check the disk first: <code class="docutils literal notranslate"><span class="pre">msnoise</span> <span class="pre">config</span> <span class="pre">check</span></code>
+download and preprocessing. Runs of the same paper share both: a run whose
+dates and stations were already downloaded downloads nothing, and one with
+the same preprocessing (section, dates, data sources, stations) reads the
+first run’s preprocessed days. Check the disk first: <code class="docutils literal notranslate"><span class="pre">msnoise</span> <span class="pre">config</span> <span class="pre">check</span></code>
 estimates each project’s outputs.</p></li>
 </ul>
 </section>
@@ -237,7 +240,7 @@ estimates each project’s outputs.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Thomas Lecocq.
-      <span class="lastupdated">Last updated on 2026-12-12 23:39.
+      <span class="lastupdated">Last updated on 2026-12-12 23:47.
       </span></p>
   </div>
 
@@ -259,7 +262,7 @@ estimates each project’s outputs.</p></li>
    
   
   <p class="mrp-build">Built from commit
-    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/1b38f0daeda0bdcc944d9586efe48af72eeba15a">1b38f0da</a>
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/55bcc2aabe31c888478f0030db00edfdcf86cc49">55bcc2aa</a>
     with MSNoise 2.0.0a2.dev66+g2d27fa863.</p>
   
 
