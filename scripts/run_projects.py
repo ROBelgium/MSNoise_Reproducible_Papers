@@ -339,8 +339,10 @@ def run_one(kind, pid, run, a, version):
     g = doc.get("global_1") or {}
     start, end = str(g.get("startdate")), str(g.get("enddate"))
 
-    def step(args, threads=None):
-        if msnoise(args, folder, log, threads) != 0:
+    bars = sys.stdout.isatty() and not a.quiet
+
+    def step(args, threads=None, bars=False):
+        if msnoise(args, folder, log, threads, bars=bars) != 0:
             raise RuntimeError(f"msnoise {' '.join(args)} failed (see {log})")
 
     try:
@@ -387,12 +389,12 @@ def run_one(kind, pid, run, a, version):
                     step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
                 if not hit:
                     record.write_text(json.dumps(done + [want], indent=1), encoding="utf-8")
-                step(["scan-archive", "--init"])
+                step(["scan-archive", "--init"], bars=bars)
                 step(["new-jobs", "--init"])
             elif remote:
                 step(["utils", "create-jobs", "preprocess", "--date-range", start, end])
             else:
-                step(["scan-archive", "--init"])
+                step(["scan-archive", "--init"], bars=bars)
                 step(["new-jobs", "--init"])
             if a.keep_preprocessed:
                 shared = share_preprocessed(folder, doc, preprocess_signature(
@@ -408,7 +410,7 @@ def run_one(kind, pid, run, a, version):
             else:
                 msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
         rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
-                     folder, log, a.threads, bars=sys.stdout.isatty() and not a.quiet)
+                     folder, log, a.threads, bars=bars)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
         pre_dir = folder / str(g.get("output_folder", "OUTPUT")) / "preprocess_1" / "_output"
         if rc == 0 and a.keep_preprocessed and pre_dir.is_dir() and not pre_dir.is_symlink():
