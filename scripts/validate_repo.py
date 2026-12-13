@@ -45,7 +45,9 @@ errors = []
 
 def check(data, schema_name, label):
     try:
-        jsonschema.validate(data, schema(schema_name))
+        s = schema(schema_name)
+        # format: date etc. are only checked with a format checker
+        jsonschema.validate(data, s, format_checker=jsonschema.validators.validator_for(s).FORMAT_CHECKER)
         print(f"  OK  {label}")
     except jsonschema.ValidationError as e:
         errors.append(f"{label}: {list(e.path)} {e.message[:160]}")
@@ -54,6 +56,10 @@ def check(data, schema_name, label):
 
 registry = load(ROOT / "registry.yaml")
 check(registry, "registry.schema.yaml", "registry.yaml")
+for kind in ("papers", "examples"):
+    seen = [p["id"] for p in registry.get(kind) or []]
+    for x in sorted({i for i in seen if seen.count(i) > 1}):
+        errors.append(f"registry.yaml: {kind} id {x} listed twice")
 
 KINDS = {"papers": ("meta.schema.yaml", ("README.md", "citation.bib", "meta.yaml")),
          "examples": ("example_meta.schema.yaml", ("README.md", "meta.yaml"))}
@@ -71,6 +77,7 @@ for kind, (meta_schema, required) in KINDS.items():
         for r in required:
             if not (d / r).exists():
                 errors.append(f"{kind}/{name} missing {r}")
+        meta = None
         if (d / "meta.yaml").exists():
             meta = load(d / "meta.yaml")
             check(meta, meta_schema, f"{kind}/{name}/meta.yaml")
@@ -81,8 +88,13 @@ for kind, (meta_schema, required) in KINDS.items():
             for f in sorted(listed - on_disk):
                 errors.append(f"{kind}/{name}: meta.yaml lists missing {f}")
         if (d / "bundle_pointer.yaml").exists():
-            check(load(d / "bundle_pointer.yaml"), "bundle_pointer.schema.yaml",
-                  f"{kind}/{name}/bundle_pointer.yaml")
+            bp = load(d / "bundle_pointer.yaml")
+            check(bp, "bundle_pointer.schema.yaml", f"{kind}/{name}/bundle_pointer.yaml")
+            # the same minimum MSNoise version in meta.yaml and bundle_pointer.yaml
+            vm, vb = (meta or {}).get("msnoise_version_min"), (bp or {}).get("msnoise_version_min")
+            if vm and vb and str(vm) != str(vb):
+                errors.append(f"{kind}/{name}: msnoise_version_min {vb} in bundle_pointer.yaml, "
+                              f"{vm} in meta.yaml")
         if "--projects" in sys.argv:
             for f in sorted(d.glob("project*.yaml")):
                 s = schema("project.schema.yaml")

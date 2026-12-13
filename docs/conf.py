@@ -50,7 +50,7 @@ nbsphinx_custom_formats = {
 }
 import os
 nbsphinx_execute      = os.environ.get("MRP_EXECUTE_NOTEBOOKS", "never")   # docs CI: always
-nbsphinx_allow_errors = True
+nbsphinx_allow_errors = False   # a failing cell fails the build (-W)
 nbsphinx_timeout      = 900   # a notebook needing a level above 1 GB is not run (gen_notebook_rst)
 
 # -- autodoc ------------------------------------------------------------------

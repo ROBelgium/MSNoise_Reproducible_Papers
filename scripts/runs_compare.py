@@ -187,9 +187,13 @@ def rst(folder):
              "best practice. Import either with ``msnoise db init --from-yaml``.", ""]
     lines += [".. list-table::", "   :header-rows: 1", "   :widths: 22 12 22 44", "",
               "   * - File", "     - Run", "     - Validated with", "     - Result"]
+    def cell(text):   # one line of plain text: no RST directive from meta.yaml
+        t = " ".join(str(text).split())
+        return "\\" + t if t.startswith("..") else t
     for r in runs:
-        lines += [f"   * - ``{r['file']}``", f"     - {r['variant']}" + (f" ({r['site']})" if r.get("site") else ""),
-                  f"     - {r.get('validated_with', '—')}", f"     - {r.get('result', '—')}"]
+        lines += [f"   * - ``{cell(r['file'])}``",
+                  f"     - {cell(r['variant'])}" + (f" ({cell(r['site'])})" if r.get("site") else ""),
+                  f"     - {cell(r.get('validated_with', '—'))}", f"     - {cell(r.get('result', '—'))}"]
     lines.append("")
     sites = sorted({r.get("site") for r in runs}, key=lambda s: s or "")
     for site in sites:

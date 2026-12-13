@@ -1,3 +1,9 @@
+# ---
+# jupyter:
+#   nbsphinx:
+#     execute: never
+# ---
+
 # %% [markdown]
 """
 # Figure 3 — Interferogram and Correlation Coefficients
@@ -11,7 +17,7 @@ as a time–lag image.
 moving-window stacks against the reference stack, for negative and
 positive lag windows independently.
 
-**Bundle level required:** `stack`
+**Bundle level required:** `stack` (7.8 GB: not executed in the online docs)
 """
 
 # %%
@@ -59,9 +65,12 @@ import numpy as np
 import pandas as pd
 
 params     = result_stack.params
-mov_stacks = eval(params.stack.mov_stack)   # list of ("1D","1D") tuples
+ms_param   = params.stack.mov_stack          # (("1D","1D"), …), a string in old projects
+if isinstance(ms_param, str):
+    import ast
+    ms_param = ast.literal_eval(ms_param)
+mov_stacks = [tuple(m) for m in ms_param]
 print("Moving-window stacks:", mov_stacks)
-print(type(mov_stacks[0]))
 
 PAIR      = "YA.UV02.00:YA.UV05.00"   # NET.STA:NET.STA format
 COMPONENT = "ZZ"

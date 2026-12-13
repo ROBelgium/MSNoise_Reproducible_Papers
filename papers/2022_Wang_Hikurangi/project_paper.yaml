@@ -38,7 +38,7 @@ preprocess_1:
 
 data_sources:
   - name: iris-fdsn
-    uri: "fdsn://http://service.iris.edu"
+    uri: "fdsn://https://service.iris.edu"
     network: "YH"
     channels: "BH?,HH?,EH?"
 

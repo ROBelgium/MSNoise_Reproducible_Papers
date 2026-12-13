@@ -82,7 +82,7 @@ MSNOISE = [sys.executable, "-c",
            "from msnoise.scripts.msnoise import run; run()"]
 
 _INIT = r"""
-import json, sys
+import json, os, sys
 from msnoise.s00_installer import main
 from msnoise.core.config import check_project_yaml, create_project_from_yaml
 from msnoise.core.db import connect
@@ -97,7 +97,7 @@ if a["tech"] != 1:
     from sqlalchemy_utils import database_exists, drop_database
     host, _, port = a["host"].partition(":")
     url = URL.create("postgresql+psycopg2" if a["tech"] == 3 else "mysql+pymysql",
-                     username=a["user"], password=a["password"], host=host,
+                     username=a["user"], password=os.environ.get("MSNOISE_DB_PASSWORD"), host=host,
                      port=int(port) if port else None, database=a["database"])
     if database_exists(url):
         if not a["fresh"]:
@@ -105,7 +105,10 @@ if a["tech"] != 1:
                      "db.ini: run with --fresh to start it again (drops it)")
         drop_database(url)
         print(f"dropped database {a['database']!r} (--fresh)")
-if main(a["tech"], hostname=a["host"], username=a["user"], password=a["password"],
+# the password comes in the environment (MSNOISE_DB_PASSWORD), not in argv;
+# MSNoise then stores an empty one in db.ini and reads the variable
+if main(a["tech"], hostname=a["host"], username=a["user"],
+        password=os.environ.get("MSNOISE_DB_PASSWORD") or None,
         database=a["database"], prefix="") != 0:
     sys.exit("database initialisation failed")
 db = connect()
@@ -116,6 +119,14 @@ print("created:", ", ".join(created))
 """
 
 
+# the registry schema's patterns, checked here too: these names become folder
+# and database names (``--fresh`` deletes the folder)
+_NAMES = {"id": re.compile(r"^[A-Za-z0-9_]+$"),
+          "file": re.compile(r"^project_(paper|recommended)(_[a-z0-9]+)?\.yaml$"),
+          "variant": re.compile(r"^(paper|recommended)$"),
+          "site": re.compile(r"^[a-z0-9]*$")}
+
+
 def projects(kinds, only, variants):
     """(kind, id, run) of every project file of the registry, filtered."""
     reg = yaml.safe_load((ROOT / "registry.yaml").read_text(encoding="utf-8"))
@@ -124,20 +135,41 @@ def projects(kinds, only, variants):
             if only and entry["id"] not in only:
                 continue
             for run in entry.get("projects") or []:
+                bad = [k for k, v in (("id", entry["id"]), ("file", run.get("file", "")),
+                                      ("variant", run.get("variant", "")),
+                                      ("site", run.get("site") or ""))
+                       if not _NAMES[k].match(str(v))]
+                if bad:
+                    raise ValueError(f"registry.yaml {entry['id']!r}: invalid {', '.join(bad)}")
                 if "all" in variants or run.get("variant") in variants:
                     yield kind, entry["id"], run
+
+
+def _inside(path, root):
+    """*path*, refused unless inside *root* (resolved)."""
+    path = pathlib.Path(path).resolve()
+    if not path.is_relative_to(pathlib.Path(root).resolve()):
+        raise ValueError(f"{path} is outside {root}")
+    return path
+
+
+def _write_atomic(path, text):
+    """Write *text* to *path* through a temporary file (a crash leaves the
+    previous content, never a truncated file)."""
+    path = pathlib.Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def db_args(url, database):
     """Arguments of the MSNoise installer for *url* (None: SQLite)."""
     if not url or url == "sqlite":
-        return {"tech": 1, "host": None, "user": None, "password": None,
-                "database": None}
+        return {"tech": 1, "host": None, "user": None, "database": None}
     u = urllib.parse.urlparse(url)
     tech = {"mysql": 2, "postgresql": 3, "postgres": 3}[u.scheme.split("+")[0]]
     host = u.hostname + (f":{u.port}" if u.port else "")
     return {"tech": tech, "host": host, "user": u.username,
-            "password": u.password or os.environ.get("MRP_DB_PASSWORD", ""),
             "database": database}
 
 
@@ -305,8 +337,9 @@ def share_preprocessed(folder, doc, sig, log):
             continue
         done = json.loads(info.read_text(encoding="utf-8"))
         src = pathlib.Path(done["path"])
-        if done["signature"] != sig or not src.is_dir():
-            continue
+        if (done["signature"] != sig or not src.is_dir()
+                or not src.resolve().is_relative_to(folder.parent.resolve())):
+            continue   # another paper's run only, inside this workdir
         target.parent.mkdir(parents=True, exist_ok=True)
         target.symlink_to(src.resolve(), target_is_directory=True)
         r = subprocess.run([sys.executable, "-c", _SHARE, str(target)], cwd=folder,
@@ -323,7 +356,7 @@ def share_preprocessed(folder, doc, sig, log):
 
 def run_one(kind, pid, run, a, version):
     name = run["variant"] + (f"_{run['site']}" if run.get("site") else "")
-    folder = pathlib.Path(a.workdir, pid, name)
+    folder = _inside(pathlib.Path(a.workdir, pid, name), a.workdir)
     yml = ROOT / kind / pid / run["file"]
     log = folder / "run.log"
     out = {"id": pid, "run": name, "file": f"{kind}/{pid}/{run['file']}",
@@ -359,7 +392,7 @@ def run_one(kind, pid, run, a, version):
             remote = any(str(s.get("uri", "")).startswith("fdsn") or "://" in str(s.get("uri", ""))
                          for s in doc.get("data_sources") or [])
             if a.raw_cache and remote:
-                sds = pathlib.Path(a.raw_cache, pid, "SDS").resolve()
+                sds = _inside(pathlib.Path(a.raw_cache, pid, "SDS"), a.raw_cache)
                 sds.mkdir(parents=True, exist_ok=True)
                 # downloads done for this paper (any run): skip one that covers this run
                 record = sds.parent / "downloads.json"
@@ -367,7 +400,8 @@ def run_one(kind, pid, run, a, version):
                 stations = used_stations(folder)
                 want = {"run": name, "start": start, "end": end, "stations": stations,
                         "components": (doc.get("preprocess_1") or {}).get("preprocess_components", "")}
-                hit = next((d for d in done if _covers(d, want)), None)
+                # no station list (query failed): unknown, never "covered"
+                hit = next((d for d in done if stations and _covers(d, want)), None)
                 if hit:
                     msg = (f"raw data already in {sds} (downloaded for the "
                            f"{hit['run']} run): no download")
@@ -387,8 +421,8 @@ def run_one(kind, pid, run, a, version):
                         raise RuntimeError(f"msnoise utils download failed (see {log})")
                 else:
                     step(["utils", "download", "--sds-path", str(sds)])   # skips files on disk
-                if not hit:
-                    record.write_text(json.dumps(done + [want], indent=1), encoding="utf-8")
+                if not hit and stations:
+                    _write_atomic(record, json.dumps(done + [want], indent=1))
                 step(["scan-archive", "--init"], bars=bars)
                 step(["new-jobs", "--init"])
             elif remote:
@@ -412,14 +446,19 @@ def run_one(kind, pid, run, a, version):
         rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
                      folder, log, a.threads, bars=bars)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
+        if rc == 0:
+            counts = job_counts(folder)
+            n_done = sum(c.get("D", 0) for c in counts.values())
+            n_fail = sum(c.get("F", 0) for c in counts.values())
+            if not n_done or n_fail:   # e.g. no data found: not a validated run
+                out["status"] = f"done with {n_done} Done, {n_fail} Failed job(s)"
         pre_dir = folder / str(g.get("output_folder", "OUTPUT")) / "preprocess_1" / "_output"
         if rc == 0 and a.keep_preprocessed and pre_dir.is_dir() and not pre_dir.is_symlink():
-            (folder / "preprocess.json").write_text(json.dumps({   # for share_preprocessed
+            _write_atomic(folder / "preprocess.json", json.dumps({   # for share_preprocessed
                 "path": str(pre_dir.resolve()),
-                "signature": preprocess_signature(doc, used_stations(folder))}, indent=1),
-                encoding="utf-8")
+                "signature": preprocess_signature(doc, used_stations(folder))}, indent=1))
         if a.export and rc == 0:
-            dest = pathlib.Path(a.export, f"{pid}_{name}")
+            dest = _inside(pathlib.Path(a.export, f"{pid}_{name}"), a.export)
             args = ["project", "export", "--output-dir", str(dest)]
             for lv in a.levels:
                 args += ["--level", lv]
@@ -490,6 +529,14 @@ def main(argv=None):
     p.add_argument("--dry-run", action="store_true", help="list the projects only")
     a = p.parse_args(argv)
 
+    # database password: in the environment of every msnoise command
+    # (MSNOISE_DB_PASSWORD), never in a command line or in db.ini
+    if a.db and a.db != "sqlite":
+        pw = (urllib.parse.urlparse(a.db).password
+              or os.environ.get("MRP_DB_PASSWORD") or os.environ.get("MSNOISE_DB_PASSWORD"))
+        if not pw:
+            sys.exit("--db: no password (in the URL, MRP_DB_PASSWORD or MSNOISE_DB_PASSWORD)")
+        os.environ["MSNOISE_DB_PASSWORD"] = pw
     global ECHO, VERBOSE
     ECHO = sys.stdout.isatty() and not a.quiet
     VERBOSE = a.verbose
@@ -501,6 +548,15 @@ def main(argv=None):
         sys.exit("No project file matches.")
     work = pathlib.Path(a.workdir)
     work.mkdir(parents=True, exist_ok=True)
+    if not a.dry_run:
+        try:                     # one run per workdir: two would race on the summary
+            import fcntl
+            lock = open(work / ".run_projects.lock", "w")
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except ImportError:      # Windows: no lock
+            pass
+        except OSError:
+            sys.exit(f"{work}: another run_projects.py is running there")
     state_file = work / "summary.json"
     try:
         state = {(r["id"], r["run"]): r for r in json.loads(state_file.read_text())}
@@ -511,8 +567,8 @@ def main(argv=None):
         if a.dry_run:
             return
         rows = list(state.values())
-        state_file.write_text(json.dumps(rows, indent=1))
-        (work / "summary.md").write_text(summary_md(rows, started))
+        _write_atomic(state_file, json.dumps(rows, indent=1))
+        _write_atomic(work / "summary.md", summary_md(rows, started))
 
     t_all = time.time()
     for i, (kind, pid, run) in enumerate(todo, 1):

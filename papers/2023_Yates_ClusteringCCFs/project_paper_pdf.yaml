@@ -29,7 +29,7 @@ preprocess_1:
 
 data_sources:
   - name: resif-fdsn
-    uri: "fdsn://http://ws.resif.fr"
+    uri: "fdsn://https://ws.resif.fr"
     network: "YA"
     channels: "HH?"
 

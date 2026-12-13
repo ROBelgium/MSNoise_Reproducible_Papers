@@ -33,5 +33,5 @@ properties:
             minimum: 0
           doi:
             type: string
-            pattern: "^10\\."
+            pattern: "^10\\.\\d{4,9}/\\S+$"
             description: "DOI of the record holding the file (e.g. Zenodo)"

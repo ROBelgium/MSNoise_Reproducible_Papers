@@ -160,8 +160,12 @@ def build_schema() -> dict:
                     "properties": {
                         "name":           {"type": "string",
                                            "description": "Unique source name; 'local' is reserved."},
-                        "uri":            {"type": "string"},
-                        "data_structure": {"type": "string", "enum": ["SDS", "PDF"]},
+                        # MSNoise's own rule (core.stations.validate_data_source):
+                        # a path, sds://, or fdsn:// / eida:// wrapping http(s)
+                        "uri":            {"type": "string",
+                                           "pattern": "^((fdsn|eida)://https?://\\S+|sds://\\S*|(?!.*://).*)$"},
+                        # SDS, IDDS, BUD, PDF... or a custom path pattern
+                        "data_structure": {"type": "string", "minLength": 1},
                         "network":        {"type": "string"},
                         "channels":       {"type": "string"},
                         "auth_env":       {"type": "string"},
@@ -175,7 +179,7 @@ def build_schema() -> dict:
                     {
                         "type": "object",
                         "properties": {
-                            "station_endpoint": {"type": "string"},
+                            "station_endpoint": {"type": "string", "pattern": "^https?://\\S+$"},
                         },
                         "additionalProperties": True,
                     },

@@ -35,7 +35,7 @@ papers:
   data_open: true
   uses_msnoise: true
   validated: true
-  data_source: fdsn://http://ws.resif.fr
+  data_source: fdsn://https://ws.resif.fr
   projects:
   - file: project_paper.yaml
     variant: paper
@@ -93,7 +93,7 @@ papers:
   data_open: true
   uses_msnoise: true
   validated: false
-  data_source: fdsn://http://ws.resif.fr
+  data_source: fdsn://https://ws.resif.fr
   projects:
   - file: project_paper.yaml
     variant: paper
@@ -316,7 +316,7 @@ papers:
   data_open: true
   uses_msnoise: true
   validated: false
-  data_source: fdsn://http://service.iris.edu
+  data_source: fdsn://https://service.iris.edu
   projects:
   - file: project_paper.yaml
     variant: paper
@@ -358,7 +358,7 @@ papers:
   data_open: true
   uses_msnoise: true
   validated: false
-  data_source: fdsn://http://ws.resif.fr
+  data_source: fdsn://https://ws.resif.fr
   projects:
   - file: project_paper_pdf.yaml
     variant: paper

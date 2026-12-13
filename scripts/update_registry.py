@@ -14,6 +14,7 @@ Examples (examples/<id>/): meta.yaml + the first project file; no citation.bib.
 Run manually or via CI:
     python scripts/update_registry.py
 """
+import os
 import pathlib
 import re
 import sys
@@ -59,6 +60,8 @@ def _normalise_author(author: str) -> str:
     """Shorten 'De Plaen, Raphael S. M.' → 'De Plaen, R.S.M.'"""
     if "," not in author:
         return author
+    if "," not in author:
+        raise ValueError(f"citation.bib author {author!r}: expected 'Last, Given'")
     last, rest = author.split(",", 1)
     given = rest.strip()
     if re.match(r"^[A-Z]\.(\s?[A-Z]\.)*$", given):
@@ -171,10 +174,14 @@ def update():
         project_files = sorted(d.glob("project*.yaml"))
         if not (d / "citation.bib").exists() or not project_files:
             print(f"SKIP {d.name} — missing citation.bib or project*.yaml")
+            ok = False     # a folder left out of the registry is an error
             continue
         if not (d / "meta.yaml").exists():
             print(f"WARN {d.name} — missing meta.yaml, using defaults")
         entry = build_entry(d)
+        if not entry.get("year"):
+            print(f"FAIL {d.name} — no year in citation.bib")
+            ok = False
         if not entry.get("short_description"):
             print(f"WARN {d.name} — short_description is empty in meta.yaml")
             ok = False
@@ -188,6 +195,7 @@ def update():
     for d in sorted(x for x in ex_root.iterdir() if x.is_dir()) if ex_root.exists() else []:
         if not (d / "meta.yaml").exists() or not list(d.glob("project*.yaml")):
             print(f"SKIP {d.name} — missing meta.yaml or project*.yaml")
+            ok = False
             continue
         examples.append(build_example(d))
         print(f"  OK  examples/{d.name}")
@@ -200,7 +208,9 @@ def update():
     )
     body = yaml.dump({"papers": papers, "examples": examples}, allow_unicode=True, sort_keys=False,
                      default_flow_style=False)
-    REGISTRY.write_text(header + body, encoding="utf-8")
+    tmp = REGISTRY.with_name(REGISTRY.name + ".tmp")   # never a truncated registry
+    tmp.write_text(header + body, encoding="utf-8")
+    os.replace(tmp, REGISTRY)
     print(f"registry.yaml updated ({len(papers)} papers, {len(examples)} examples).")
     if not ok:
         print("WARNING: some short_description fields are empty — fill in meta.yaml",

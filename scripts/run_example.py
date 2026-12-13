@@ -47,6 +47,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         got = run(example, pathlib.Path(tmp))
     if "--update" in sys.argv:
+        if not got:
+            sys.exit("no dv/v value: reference not rewritten")
         with open(expected_file, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["method", "day", "dvv_percent"])
