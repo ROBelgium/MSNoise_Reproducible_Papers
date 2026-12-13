@@ -88,7 +88,7 @@ patternProperties:
         - Y
         - N
         description: 'Y: workers do not create the jobs of the next step; run ``msnoise new-jobs --after <category>`` between
-          steps (``run-workflow --hpc`` does it). For schedulers that run each step as a separate job.'
+          steps. For workers started by hand or by a scheduler, one step at a time (``msnoise utils run-wo'
       output_folder:
         type: string
         description: Folder in which all the results will be output (base of the folder structure)
@@ -167,7 +167,7 @@ patternProperties:
         - Y
         - N
         description: 'Y: rotate the components to Z, N, E with the azimuth and dip of each channel in the StationXML (same
-          files as ``remove_response``). For misoriented or replaced sensors, and channels named 1, 2: correc'
+          files as ``remove_response``). For misoriented or replaced sensors (correct the orientation in the '
       response_prefilt:
         type: string
         description: 'Remove instrument correction pre-filter (in Hz, see <a href=''https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html''
@@ -175,7 +175,7 @@ patternProperties:
       preprocess_components:
         type: string
         description: 'Components to preprocess: ``Z`` only is enough for ZZ Cross-Correlation (CC) jobs, while ``E,N,Z`` is
-          needed if e.g. SC jobs are desired.'
+          needed if e.g. SC jobs are desired. Channels named 1, 2: ``1,2,Z`` with ``rotate_to_zne`` (they co'
       preprocess_store:
         type: string
         enum:
@@ -334,7 +334,7 @@ patternProperties:
       rotation_components:
         type: string
         description: Rotated component CCFs produced by 'msnoise cc rotate' and picked up by downstream steps; empty (default)
-          = no rotated components. Set e.g. 'ZZ,ZR,ZT,RZ,RR,RT,TZ,TR,TT' to enable them. Needs Z/E/N cha
+          = no rotated components. Set e.g. 'ZZ,ZR,ZT,RZ,RR,RT,TZ,TR,TT' to enable them. Needs Z, E, N c
       rotation_azimuth_single_station:
         type: number
         description: Reference azimuth (deg from North) used on both sides for single-station (A:A) tensor rotation
@@ -1093,5 +1093,75 @@ patternProperties:
         - VEL
         - ACC
         description: 'Ground-motion unit of the RMS: DISP (displacement), VEL (velocity) or ACC (acceleration).'
+  ^amplitude_\d+$:
+    type: object
+    additionalProperties: false
+    properties:
+      after:
+        oneOf:
+        - type: string
+        - type: array
+          items:
+            type: string
+      amp_components:
+        type: string
+        description: 'Components to process, comma separated (e.g. ''Z'' or ''E,N,Z''): last letter of the channel code.'
+      amp_remove_response:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: remove the instrument response (output ground velocity, m/s; channels without a usable response are
+          skipped). N: counts. The amplitude thresholds of the corrupt-data classes (NC10, NC11, NC12 clipp'
+      amp_response_prefilt:
+        type: string
+        description: Pre-filter of the response removal (Hz), see ObsPy Trace.remove_response. Keep its upper corners above
+          the highest band.
+      amp_compute_envelope:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: band envelopes (|analytic signal| of the band-passed data, averaged in blocks of 1/amp_envelope_rate
+          s): RSAM, SSAM, DSAR and SARA are computed from them.'
+      amp_envelope_bands:
+        type: string
+        description: Frequency bands of the envelopes, [(fmin, fmax), ...] in Hz. Bands above the Nyquist frequency of a channel
+          are skipped.
+      amp_envelope_rate:
+        type: number
+        description: Sampling rate of the envelopes (blocks of 1/rate s).
+      amp_envelope_integrate:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: integrate before filtering (velocity → displacement, m with amp_remove_response = Y), as for the
+          DSAR of Caudron et al. (2019).'
+      amp_envelope_agg:
+        type: string
+        enum:
+        - mean
+        - median
+        - max
+        description: 'Aggregation of the envelope in each block: mean (RSAM-like), median (robust to spikes) or max.'
+      amp_compute_stats:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: amplitude distribution per window and band: percentile intervals I68, I95, I99, their ratios, symmetry
+          and the noise class of Groos & Ritter (2009).'
+      amp_stats_bands:
+        type: string
+        description: Frequency bands of the distribution statistics, [(fmin, fmax), ...] in Hz. fmax above 0.999 x Nyquist
+          is lowered to it.
+      amp_stats_window:
+        type: number
+        description: 'Window length of the distribution statistics. Groos & Ritter (2009) derived the class thresholds on
+          4-h windows at 100 Hz: shorter windows give noisier tail percentiles, so fewer windows reach the Gau'
+      amp_filter_order:
+        type: integer
+        description: Order of the zero-phase Butterworth band-pass (applied forward and backward, as in Groos & Ritter 2009).
 additionalProperties: false
 unevaluatedProperties: false
