@@ -1,0 +1,300 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARA — seismic amplitude ratios of the 2 January 2010 intrusion &mdash; MSNoise Reproducible Papers</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../_static/my-styles.css?v=35ed74ea" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mrp.css?v=dcc9b150" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fc97db16"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/a11y.js?v=6303b8b7"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise" href="../2014_Lecocq_MSNoiseUndervolc/index.html" />
+    <link rel="prev" title="Imaging the dynamics of magma propagation using radiated seismic intensity" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            MSNoise Reproducible Papers
+              <img src="../../_static/msnoise.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reuse.html">Use a published result</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rerun.html">Run a paper again</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples_index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing a Paper</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Papers</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2011 — Taisne et al. 🐍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#bibtex">BibTeX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#runs">Runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#data-bundles">Data bundles</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#how-to-use">How to use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2014_Lecocq_MSNoiseUndervolc/index.html">2014 — Lecocq et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_DePlaen_PitonDeLaFournaise/index.html">2016 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_Taira_Lassen/index.html">2016 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2018_Taira_SaltonSea/index.html">2018 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_DePlaen_Etna/index.html">2019 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_Yates_WhiteIsland/index.html">2019 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2022_Wang_Hikurangi/index.html">2022 — Wang et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2023_Yates_ClusteringCCFs/index.html">2023 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2024_Yates_RuapehuSnow/index.html">2024 — Yates et al.</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MSNoise Reproducible Papers</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Imaging the dynamics of magma propagation using radiated seismic intensity</a></li>
+      <li class="breadcrumb-item active">SARA — seismic amplitude ratios of the 2 January 2010 intrusion</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/auto_papers/2011_Taisne_PitonDeLaFournaise/nb_sara.pct.py.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span># ---
+# jupyter:
+#   nbsphinx:
+#     execute: never
+# ---
+</pre></div>
+</div>
+</div>
+<section id="SARA-—-seismic-amplitude-ratios-of-the-2-January-2010-intrusion">
+<h1>SARA — seismic amplitude ratios of the 2 January 2010 intrusion<a class="headerlink" href="#SARA-—-seismic-amplitude-ratios-of-the-2-January-2010-intrusion" title="Link to this heading"></a></h1>
+<p>Reproduces the approach of Taisne, Brenguier, Shapiro &amp; Ferrazzini (2011), GRL 38, L04304: during the swarm before the eruption, the ratio of the 5–15 Hz seismic intensity at two stations depends on the position of the swarm, not on its strength. The ratios of all pairs move as the dike propagates.</p>
+<p><strong>Run first:</strong> <code class="docutils literal notranslate"><span class="pre">project_paper.yaml</span></code> (MSNoise <code class="docutils literal notranslate"><span class="pre">amplitude</span></code> step only), e.g. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/run_projects.py</span> <span class="pre">2011_Taisne_PitonDeLaFournaise</span></code>; then set <code class="docutils literal notranslate"><span class="pre">PROJECT_DIR</span></code> below (or the environment variable <code class="docutils literal notranslate"><span class="pre">MRP_PROJECT_DIR</span></code>). No result bundle yet.</p>
+<p>DRAFT: site terms here are the median envelope of each station over the quiet day before (2010-01-01); the paper calibrates them with coda waves.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>import os
+
+PROJECT_DIR = os.environ.get("MRP_PROJECT_DIR")   # folder of the run of project_paper.yaml
+BAND = "5-15"
+QUIET = ("2010-01-01", "2010-01-01")      # site terms (DRAFT, see above)
+CRISIS = ("2010-01-02", "2010-01-02")
+WINDOW = "1min"             # smoothing of the intensities (DRAFT)
+# from the RSAM below: swarm ~08:00–09:40 UTC, quiet ~09:40–10:20, eruption
+# tremor from ~10:20 (DRAFT: check against the paper)
+SWARM = ("2010-01-02T07:50", "2010-01-02T09:45")
+TREMOR = "2010-01-02T10:20"
+
+import itertools
+
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from msnoise.project import MSNoiseProject
+
+assert PROJECT_DIR, "Run project_paper.yaml first and set PROJECT_DIR"
+project = MSNoiseProject.from_current(PROJECT_DIR)   # a run folder (db.ini)
+os.chdir(project.project_dir)   # the output folder is relative to the project
+r = project.list("amplitude")[0]
+seeds = sorted(r.get_envelope().keys())
+print(r, seeds)
+</pre></div>
+</div>
+</div>
+<section id="1-·-Seismic-intensity-at-each-station-(RSAM,-1-min)">
+<h2>1 · Seismic intensity at each station (RSAM, 1 min)<a class="headerlink" href="#1-·-Seismic-intensity-at-each-station-(RSAM,-1-min)" title="Link to this heading"></a></h2>
+<p>The swarm (volcano-tectonic events) raises all stations together from about 08:00 UTC; it stops about 09:40, and the eruption tremor starts about 10:20. Grey: the swarm window of the ratios below; red: tremor onset.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>rsam = {s: r.get_rsam(s, BAND, *CRISIS, window=WINDOW) for s in seeds}
+fig, ax = plt.subplots(figsize=(11, 4))
+for s, da in rsam.items():
+    ax.semilogy(da.times, da, lw=0.7, label=s)
+ax.axvspan(pd.Timestamp(SWARM[0]), pd.Timestamp(SWARM[1]), color="0.85", zorder=0)
+ax.axvline(pd.Timestamp(TREMOR), color="tab:red", lw=1)
+ax.set(ylabel=f"RSAM {BAND} Hz, {WINDOW} [m/s]")
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+ax.legend(fontsize=7, ncol=4); fig.tight_layout(); plt.show()
+t0, t1 = pd.Timestamp(SWARM[0]), pd.Timestamp(SWARM[1])
+</pre></div>
+</div>
+</div>
+</section>
+<section id="2-·-Site-terms">
+<h2>2 · Site terms<a class="headerlink" href="#2-·-Site-terms" title="Link to this heading"></a></h2>
+<p>Median envelope of each station over the quiet day: divides out the constant site and instrument differences (the paper uses coda waves).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>site = {s: float(r.get_rsam(s, BAND, *QUIET, window=WINDOW).median()) for s in seeds}
+pd.Series(site, name="site term [m/s]")
+</pre></div>
+</div>
+</div>
+</section>
+<section id="3-·-Amplitude-ratios-during-the-swarm">
+<h2>3 · Amplitude ratios during the swarm<a class="headerlink" href="#3-·-Amplitude-ratios-during-the-swarm" title="Link to this heading"></a></h2>
+<p><strong>Pairs:</strong> log10 of A/B for every pair, each corrected by its site term (<code class="docutils literal notranslate"><span class="pre">get_sara_ratio(...,</span> <span class="pre">site_terms=...)</span></code>), 5-min running medians. A swarm that stays in place keeps the ratios constant; a migrating swarm changes them, with a sign set by the station it approaches. Right: the ratios of the eruption tremor (median from one hour after its onset), i.e. of the eruptive fissure.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>pairs = list(itertools.combinations(seeds, 2))
+fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 5.5), sharey=True,
+                              gridspec_kw={"width_ratios": [3, 1]})
+for a, b in pairs:
+    sara = r.get_sara_ratio(a, b, BAND, *CRISIS, site_terms=site, window=WINDOW)
+    lbl = f"{a.split('.')[1]}/{b.split('.')[1]}"
+    sw = np.log10(sara.sel(times=slice(t0, t1))).to_series().rolling("5min").median()
+    line, = ax.plot(sw.index, sw.values, lw=0.9, label=lbl)
+    tr = sara.sel(times=slice(pd.Timestamp(TREMOR) + pd.Timedelta("1h"), None))
+    ax2.plot([0, 1], [float(np.log10(tr).median())] * 2, color=line.get_color(), lw=2)
+ax.axhline(0, color="0.5", lw=0.8)
+ax.set(ylabel="log10 amplitude ratio (site-corrected)",
+       title=f"SARA {BAND} Hz, swarm ({WINDOW} windows, 5-min medians)")
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
+ax.legend(fontsize=6, ncol=4)
+ax2.set(title="eruption tremor (median)", xticks=[])
+fig.tight_layout(); plt.show()
+</pre></div>
+</div>
+</div>
+<p><strong>Each station against the network</strong>, the whole day: the site-corrected envelope of a station over the geometric mean of all (one line per station instead of 28 pairs). Before the swarm, SNE (summit) dominates; during it the ratios drift; with the tremor, UV05 (Dolomieu south-west) dominates. Grey: swarm window; red: tremor onset.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>corr = pd.DataFrame({s.split(".")[1]: r.get_rsam(s, BAND, *SWARM, window=WINDOW).to_series()
+                     / site[s] for s in seeds})
+logc = np.log10(corr)
+rel = logc.sub(logc.mean(axis=1), axis=0).rolling("5min").median()
+ax = rel.plot(figsize=(11, 4), lw=1.2)
+ax.axhline(0, color="0.5", lw=0.8)
+ax.axvspan(pd.Timestamp(SWARM[0]), pd.Timestamp(SWARM[1]), color="0.85", zorder=0)
+ax.axvline(pd.Timestamp(TREMOR), color="tab:red", lw=1)
+ax.set(ylabel="log10 (station / network mean)", xlabel="",
+       title="Site-corrected intensity of each station relative to the network")
+ax.legend(fontsize=7, ncol=4); plt.tight_layout(); plt.show()
+</pre></div>
+</div>
+</div>
+</section>
+<section id="To-do-(against-the-paper)">
+<h2>To do (against the paper)<a class="headerlink" href="#To-do-(against-the-paper)" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>stations and pairs of the paper’s figures;</p></li>
+<li><p>smoothing window of the intensities;</p></li>
+<li><p>coda-wave site terms (Taisne et al. 2011, after Aki &amp; Ferrazzini 2000);</p></li>
+<li><p>source location from the ratios (Q = 170, β = 1700 m/s, f = 10 Hz, body waves, as quoted by James et al. 2023): a grid search of the dike path, as a possible later MSNoise step under <code class="docutils literal notranslate"><span class="pre">amplitude_1/</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Imaging the dynamics of magma propagation using radiated seismic intensity" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../2014_Lecocq_MSNoiseUndervolc/index.html" class="btn btn-neutral float-right" title="MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Lecocq.
+      <span class="lastupdated">Last updated on 2026-12-13 23:36.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+   
+  
+  <p class="mrp-build">Built from commit
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/b6f86bb566c6d1175fa40dd72877037e15a7ec87">b6f86bb5</a>
+    with MSNoise 2.0.0a2.dev86+g8b8aaf42d.</p>
+  
+
+
+</body>
+</html>
