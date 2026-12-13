@@ -9,49 +9,36 @@ example of kind ``test``; needs MSNoise and network access to its FDSN.
 dv/v in %, per method, CC ZZ, first moving stack. A difference above
 TOLERANCE (or a day missing on either side) fails: MSNoise changed a result.
 """
+import contextlib
 import csv
 import pathlib
-import subprocess
 import sys
 import tempfile
 
 import yaml
+from msnoise.project import MSNoiseProject
 
 TOLERANCE = 0.01      # % dv/v
 METHODS = ("mwcs_dtt_dvv", "stretching_dvv", "wavelet_dtt_dvv")
 
 
-def msnoise(*args, cwd):
-    print("$ msnoise", " ".join(args), flush=True)
-    r = subprocess.run(["msnoise", *args], cwd=cwd, text=True,
-                       stdin=subprocess.DEVNULL)
-    if r.returncode:
-        sys.exit(f"msnoise {' '.join(args)} failed ({r.returncode})")
-
-
 def run(example: pathlib.Path, work: pathlib.Path) -> dict:
     meta = yaml.safe_load((example / "meta.yaml").read_text())
     project = example / meta["projects"][0]["file"]
-    msnoise("db", "init", "--from-yaml", str(project.resolve()), "-y", cwd=work)
-    msnoise("utils", "download", cwd=work)
-    msnoise("scan-archive", "--init", cwd=work)
-    msnoise("new-jobs", "--init", cwd=work)
-    msnoise("-t", "2", "utils", "run-workflow", cwd=work)
-    code = (
-        "import csv, sys\n"
-        "from msnoise.core.db import connect\n"
-        "from msnoise.results import MSNoiseResult\n"
-        "db = connect(); w = csv.writer(sys.stdout)\n"
-        f"for cat in {METHODS!r}:\n"
-        "    for r in MSNoiseResult.list(db, cat):\n"
-        "        ms = tuple(r.params.stack.mov_stack[0])\n"
-        "        ds = r.get_dvv(pair_type='CC', components='ZZ', mov_stack=ms)\n"
-        "        for t, v in ds['mean'].to_series().items():\n"
-        "            w.writerow([cat, t.strftime('%Y-%m-%d'), f'{v:.4f}'])\n"
-    )
-    out = subprocess.run([sys.executable, "-c", code], cwd=work, text=True,
-                         capture_output=True, check=True).stdout
-    return {(m, d): float(v) for m, d, v in csv.reader(out.splitlines())}
+    p = MSNoiseProject.create(work / "project", from_yaml=project, init=False)
+    print(p.run("utils download"), flush=True)
+    p.scan_archive(init=True)
+    p.new_jobs(init=True)
+    print(p.run("-t 2 utils run-workflow"), flush=True)
+    out = {}
+    with contextlib.chdir(p.project_dir):     # the output folder is relative
+        for cat in METHODS:
+            for r in p.list(cat):
+                ms = tuple(r.params.stack.mov_stack[0])
+                ds = r.get_dvv(pair_type="CC", components="ZZ", mov_stack=ms)
+                for t, v in ds["mean"].to_series().items():
+                    out[(cat, t.strftime("%Y-%m-%d"))] = round(float(v), 4)
+    return out
 
 
 def main():

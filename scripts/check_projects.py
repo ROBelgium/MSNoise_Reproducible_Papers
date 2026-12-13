@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Run `msnoise db init --tech 1 --from-yaml` for every project*.yaml found
-under papers/ and examples/. Used by CI and can be run locally too:
+"""Run `msnoise db init --tech 1 -y --from-yaml` (msnoise.project.run_cli) for
+every project*.yaml found under papers/ and examples/. Used by CI and can be run locally too:
 
     python scripts/check_projects.py
     python scripts/check_projects.py papers/2024_Yates_RuapehuSnow/project_paper.yaml
 """
 import pathlib
-import subprocess
 import sys
 import tempfile
-import threading
+
+from msnoise.project import run_cli
 
 root = pathlib.Path(__file__).parent.parent
 
@@ -25,14 +25,6 @@ if not yamls:
 SEP = "─" * 60
 
 
-def stream(pipe, prefix, store):
-    """Read lines from pipe, print immediately, and accumulate in store."""
-    for raw in pipe:
-        line = raw.rstrip()
-        print(f"{prefix}{line}", flush=True)
-        store.append(line)
-
-
 failures  = []
 all_warns = []
 
@@ -41,45 +33,25 @@ for yaml_path in yamls:
     print(f"  {yaml_path}")
     print(SEP, flush=True)
 
-    stdout_lines = []
-    stderr_lines = []
-
     with tempfile.TemporaryDirectory() as tmpdir:
-        proc = subprocess.Popen(
-            ["msnoise", "db", "init", "--tech", "1",
-             "--from-yaml", str(yaml_path.resolve())],
-            cwd=tmpdir,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-        proc.stdin.write("3\n")
-        proc.stdin.close()
-
-        # stream stdout and stderr concurrently so neither blocks the other
-        t_out = threading.Thread(target=stream, args=(proc.stdout, "  ", stdout_lines))
-        t_err = threading.Thread(target=stream, args=(proc.stderr, "  ", stderr_lines))
-        t_out.start()
-        t_err.start()
-        t_out.join()
-        t_err.join()
-        proc.wait()
-
-    warns  = [l for l in stderr_lines if "WARNING" in l]
-    errors = [l for l in stderr_lines if l.strip() and "WARNING" not in l]
-
+        try:
+            out, ok = run_cli(tmpdir, "db", "init", "--tech", "1", "-y",
+                              "--from-yaml", str(yaml_path.resolve())), True
+        except RuntimeError as e:
+            out, ok = str(e), False
+    lines = out.splitlines()
+    for line in lines:
+        print(f"  {line}")
+    warns = [line for line in lines if "WARNING" in line or line.startswith("Warning:")]
     if warns:
         all_warns.append((str(yaml_path), warns))
-
-    if proc.returncode != 0:
-        print(f"\n  ✖  FAILED")
-        if errors:
-            for line in errors[-5:]:
-                print(f"     {line}")
+    if not ok:
+        print("\n  ✖  FAILED")
+        for line in [x for x in lines if x.strip()][-5:]:
+            print(f"     {line}")
         failures.append(str(yaml_path))
     else:
-        print(f"\n  ✔  OK")
+        print("\n  ✔  OK")
 
 # ── Summary ──────────────────────────────────────────────────────────────────
 print(f"\n{'═' * 60}")
