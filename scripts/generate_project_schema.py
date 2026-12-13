@@ -48,6 +48,7 @@ CATEGORIES = {
     "wavelet_dtt_dvv": "config_wavelet_dtt_dvv",
     "psd":             "config_psd",
     "psd_rms":         "config_psd_rms",
+    "amplitude":       "config_amplitude",
 }
 
 
