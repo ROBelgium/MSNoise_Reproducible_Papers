@@ -1,7 +1,7 @@
 Papers
 ======
 
-9 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+10 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -14,6 +14,14 @@ Papers
      - Levels
      - Open
      - Ran
+   * - :doc:`Taisne et al. (2011) <auto_papers/2011_Taisne_PitonDeLaFournaise/index>` 🐍, *GRL*
+
+       Imaging the dynamics of magma propagation using radiated seismic intensity
+     - Piton de la Fournaise, La Réunion (YA)
+     - paper
+     - —
+     - ✅
+     - ✅
    * - :doc:`Lecocq et al. (2014) <auto_papers/2014_Lecocq_MSNoiseUndervolc/index>` 🐍, *SRL*
 
        MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise

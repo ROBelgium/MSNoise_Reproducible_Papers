@@ -3,6 +3,7 @@
    :maxdepth: 1
    :caption: Papers
 
+   2011 — Taisne et al. 🐍 <auto_papers/2011_Taisne_PitonDeLaFournaise/index>
    2014 — Lecocq et al. 🐍 <auto_papers/2014_Lecocq_MSNoiseUndervolc/index>
    2016 — De Plaen et al. <auto_papers/2016_DePlaen_PitonDeLaFournaise/index>
    2016 — Taira et al. <auto_papers/2016_Taira_Lassen/index>
