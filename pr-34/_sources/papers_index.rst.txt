@@ -21,7 +21,7 @@ Papers
      - paper
      - —
      - ✅
-     - ❌
+     - ✅
    * - :doc:`Lecocq et al. (2014) <auto_papers/2014_Lecocq_MSNoiseUndervolc/index>` 🐍, *SRL*
 
        MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise
