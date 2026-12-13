@@ -48,14 +48,13 @@ Fail-safe, project after project:
   to To do);
 - Ctrl-C stops after writing the summary; call again to continue.
 
-The workflow runs in MSNoise's HPC mode (``run-workflow --hpc``): each step
-finishes before the jobs of the next one are created in one go, instead of
-workers creating them job by job.
+The workflow runs with ``msnoise utils run-workflow``, in HPC mode: each step
+finishes before the jobs of the next one are created in one go.
 
 On the terminal: one line per project, the warnings, errors and summary
 lines of each set-up step (download, scan, job creation; their INFO lines
-stay in ``run.log``), and MSNoise's progress bars for the workflow (step logs
-in ``<project>/logs/``); ``-v`` shows every line and MSNoise's debug
+stay in ``run.log``), and MSNoise's progress bars for the archive scan and the
+workflow (step logs in ``<project>/logs/``); ``-v`` shows every line and MSNoise's debug
 messages. With ``--quiet`` or without a terminal (cron), everything goes to
 ``<project>/run.log``.
 

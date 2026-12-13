@@ -114,7 +114,7 @@ after an MSNoise change, or to make the bundles.
   call (``--force`` to run it again); an unfinished one resumes; Ctrl-C stops
   cleanly. ``--fresh`` starts the projects again from scratch: folders and, on a
   server, their databases (the raw cache stays).
-- In a terminal each step shows MSNoise's progress bars; otherwise
+- In a terminal the archive scan and each step show MSNoise's progress bars; otherwise
   (``--quiet``, cron) everything goes to ``<project>/run.log``.
 - Data: by default each day is streamed from FDSN and not stored;
   ``--raw-cache DIR`` downloads the raw data once into ``DIR/<id>/SDS``

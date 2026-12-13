@@ -13,7 +13,8 @@ Install
 
     pip install msnoise pooch zstandard
 
-The registry client is part of MSNoise (``msnoise.papers``).
+MSNoise 2 needs Python 3.14 or later. The registry client is part of
+MSNoise (``msnoise.papers``).
 
 Download and read a level
 -------------------------
