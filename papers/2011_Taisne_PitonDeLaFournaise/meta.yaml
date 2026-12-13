@@ -6,7 +6,7 @@ msnoise_version_min: 2.0.0
 levels_available: []
 data_open: true
 uses_msnoise: false
-validated: false
+validated: true
 
 projects:
   - file: project_paper.yaml
