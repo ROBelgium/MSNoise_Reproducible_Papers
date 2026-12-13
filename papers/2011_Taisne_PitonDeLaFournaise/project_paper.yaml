@@ -1,0 +1,36 @@
+msnoise_project_version: 1
+# Taisne, Brenguier, Shapiro & Ferrazzini (2011) - Geophys. Res. Lett. 38, L04304
+# Seismic Amplitude Ratio Analysis (SARA) of the seismic swarm of the
+# 2 January 2010 dike intrusion and eruption, Piton de la Fournaise.
+# DRAFT: band (5–15 Hz), Q = 170, beta = 1700 m/s, f = 10 Hz as quoted by
+# James et al. (2023, JVGR) for this eruption; stations, envelope smoothing
+# and site correction to check against the paper.
+# Network: YA (UnderVolc + OVPF stations at RESIF), HHZ, 100 Hz
+# Period:  2010-01-01 – 2010-01-03 (background day, crisis day, eruption)
+
+global_1:
+  startdate: "2010-01-01"
+  enddate: "2010-01-03"
+  output_folder: OUTPUT
+
+amplitude_1:
+  after: global_1
+  amp_components: "Z"
+  amp_remove_response: "Y"
+  amp_response_prefilt: "(0.5, 1.0, 40.0, 45.0)"
+  amp_compute_envelope: "Y"
+  amp_envelope_bands: "[(5.0, 15.0)]"
+  amp_envelope_rate: 1.0
+  amp_envelope_agg: mean
+  amp_compute_stats: "Y"
+  amp_stats_bands: "[(5.0, 15.0)]"
+  amp_stats_window: 600.0
+
+data_sources:
+  - name: EPOS-FR
+    uri: "fdsn://https://ws.resif.fr"
+    data_structure: SDS
+    auth_env: MSNOISE
+
+stations:
+  station_endpoint: "http://ws.resif.fr/fdsnws/station/1/query?network=YA&station=FJS,FLR,FOR,RVL,SNE,UV05,UV11,UV12&channel=HH?&level=response&starttime=2010-01-01&endtime=2010-01-04"

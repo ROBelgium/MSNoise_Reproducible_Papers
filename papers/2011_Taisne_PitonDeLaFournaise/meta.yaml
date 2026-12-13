@@ -1,0 +1,16 @@
+journal_abbrev: GRL
+region: Piton de la Fournaise, La Réunion
+network: YA
+short_description: "SARA: seismic amplitude ratios of the 2 January 2010 dike intrusion (amplitude step, 5–15 Hz envelopes)"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: false
+validated: false
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (8b8aaf4), 2026-12-14; FDSN RESIF, 8 stations, 7 min on 4 workers"
+    result: "Draft run: swarm 08:00–09:40 UTC, tremor from ~10:20 UTC on 2 Jan 2010; site-corrected ratios drift during the swarm and settle with the tremor (UV05 highest); not yet compared with the paper's figures"

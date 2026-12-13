@@ -24,7 +24,7 @@ properties:
     type: array
     items:
       type: string
-      enum: [preprocess, cc, stack, mwcs, stretching, wavelet, dvv]
+      enum: [preprocess, cc, stack, mwcs, stretching, wavelet, dvv, amplitude]
   data_open:
     type: boolean
     description: "True if raw data is freely accessible (FDSN or downloadable archive)"
