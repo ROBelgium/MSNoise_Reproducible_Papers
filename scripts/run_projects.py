@@ -425,7 +425,10 @@ def run_one(kind, pid, run, a, version):
                 step(["scan-archive", "--init"], bars=bars)
                 step(["new-jobs", "--init"])
             elif remote:
-                step(["utils", "create-jobs", "preprocess", "--date-range", start, end])
+                # day steps fed by the data: preprocess, psd, amplitude
+                for cat in ("preprocess", "psd", "amplitude"):
+                    if any(k.rsplit("_", 1)[0] == cat for k in doc):
+                        step(["utils", "create-jobs", cat, "--date-range", start, end])
             else:
                 step(["scan-archive", "--init"], bars=bars)
                 step(["new-jobs", "--init"])
@@ -441,7 +444,9 @@ def run_one(kind, pid, run, a, version):
             if a.rerun_from:
                 step(["reset", a.rerun_from, "-a", "-d"])
             else:
-                msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
+                for cat in ("preprocess", "psd", "amplitude"):   # jobs left In progress
+                    if any(k.rsplit("_", 1)[0] == cat for k in doc):
+                        msnoise(["reset", cat, "-d"], folder, log)
         rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
                      folder, log, a.threads, bars=bars)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"

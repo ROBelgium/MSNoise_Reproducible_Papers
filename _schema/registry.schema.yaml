@@ -73,7 +73,8 @@ properties:
             enum: [CC, PCC]
         n_filters:
           type: integer
-          minimum: 1
+          minimum: 0
+          description: "0 for papers without cross-correlation (amplitude step only)"
         short_description:
           type: string
           description: "One-line approach summary for the papers table"
@@ -84,7 +85,7 @@ properties:
           type: array
           items:
             type: string
-            enum: [preprocess, cc, stack, mwcs, stretching, wavelet, dvv]
+            enum: [preprocess, cc, stack, mwcs, stretching, wavelet, dvv, amplitude]
         data_open:
           type: boolean
         uses_msnoise:
@@ -123,7 +124,7 @@ properties:
         cc_types:
           type: array
           items: {type: string, enum: [CC, PCC]}
-        n_filters: {type: integer, minimum: 1}
+        n_filters: {type: integer, minimum: 0}
         short_description: {type: string}
         msnoise_version_min:
           type: string
