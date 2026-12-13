@@ -44,7 +44,8 @@ Fail-safe, project after project:
   the summary and the next project starts;
 - the summary is written after every project; a project already ``ok`` is
   skipped on the next call (``--force`` runs it again), an unfinished one
-  resumes (jobs left In progress go back to To do);
+  resumes (``msnoise db upgrade`` first, then jobs left In progress go back
+  to To do);
 - Ctrl-C stops after writing the summary; call again to continue.
 
 The workflow runs in MSNoise's HPC mode (``run-workflow --hpc``): each step
@@ -398,10 +399,14 @@ def run_one(kind, pid, run, a, version):
                     doc, used_stations(folder)), log)
                 if shared:
                     out["preprocessed_from"] = shared
-        elif a.rerun_from:
-            step(["reset", a.rerun_from, "-a", "-d"])
         else:
-            msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
+            # an existing project: parameters added to MSNoise since it was
+            # created get their default (missing rows made jobs fail)
+            step(["db", "upgrade"])
+            if a.rerun_from:
+                step(["reset", a.rerun_from, "-a", "-d"])
+            else:
+                msnoise(["reset", "preprocess", "-d"], folder, log)   # jobs left In progress
         rc = msnoise(["utils", "run-workflow", "--hpc", "--on-failure", "continue"],
                      folder, log, a.threads, bars=sys.stdout.isatty() and not a.quiet)
         out["status"] = "ok" if rc == 0 else f"run-workflow exit {rc}"
