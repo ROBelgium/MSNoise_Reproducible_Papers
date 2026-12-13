@@ -42,7 +42,7 @@ properties:
           minimum: 2000
         doi:
           type: string
-          pattern: "^10\\."
+          pattern: "^10\\.\\d{4,9}/\\S+$"
         journal:
           type: string
         journal_abbrev:

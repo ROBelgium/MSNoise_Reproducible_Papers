@@ -34,9 +34,9 @@ def build_table(papers: list) -> str:
     for p in sorted(papers, key=lambda x: x["year"]):
         authors = fmt_authors(p["authors"])
         journal = p.get("journal_abbrev") or p["journal"]
-        ref = f"[{authors}, *{journal}*](https://doi.org/{p['doi']})"
-        network = f"{p['network']} - {p.get('region', '')}"
-        approach = p.get("short_description", "")
+        ref = f"[{_md(authors)}, *{_md(journal)}*](https://doi.org/{_md(p['doi']).replace(' ', '')})"
+        network = _md(f"{p['network']} - {p.get('region', '')}")
+        approach = _md(p.get("short_description", ""))
         data_flag = "✅" if p.get("data_open") else "❌"
         msnoise_flag = "✅" if p.get("uses_msnoise") else "❌"
         validated_flag = "✅" if p.get("validated") else "❌"
@@ -44,6 +44,13 @@ def build_table(papers: list) -> str:
         runs = _runs(p)
         rows.append(f"| {p['year']} | {ref} | {network} | {approach} | {data_flag} | {msnoise_flag} | {validated_flag} | {runs} | {project_link} |")
     return "\n".join(rows)
+
+
+def _md(text) -> str:
+    """A registry string as one Markdown table cell: no newline, no pipe, no
+    raw HTML (the README is rendered on GitHub)."""
+    return (str(text).replace("\n", " ").replace("|", "\\|")
+            .replace("<", "&lt;").replace(">", "&gt;"))
 
 
 def _runs(entry: dict) -> str:
@@ -63,10 +70,10 @@ def build_examples_table(examples: list) -> str:
         "|---------|------|---------|-------------|------|------|",
     ]
     for e in examples:
-        network = f"{e['network']} - {e.get('region', '')}"
+        network = _md(f"{e['network']} - {e.get('region', '')}")
         data_flag = "✅" if e.get("data_open") else "❌"
-        rows.append(f"| [{e['title']}](examples/{e['id']}) | {e['kind'].replace('_', ' ')} "
-                    f"| {network} | {e.get('short_description', '')} | {data_flag} | {_runs(e)} |")
+        rows.append(f"| [{_md(e['title'])}](examples/{e['id']}) | {e['kind'].replace('_', ' ')} "
+                    f"| {network} | {_md(e.get('short_description', ''))} | {data_flag} | {_runs(e)} |")
     return "\n".join(rows)
 
 

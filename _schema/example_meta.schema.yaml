@@ -25,6 +25,6 @@ properties:
   references:
     type: array
     description: "DOIs of related papers (optional)"
-    items: {type: string, pattern: "^10\\."}
+    items: {type: string, pattern: "^10\\.\\d{4,9}/\\S+$"}
   projects:
     $ref: "projects.schema.yaml"

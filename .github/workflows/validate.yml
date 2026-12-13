@@ -45,4 +45,6 @@ jobs:
       - name: Validate project files against the schema of MSNoise master
         run: |
           python scripts/generate_project_schema.py
+          # the committed schema should match MSNoise master: warn on drift
+          git diff --quiet _schema/project.schema.yaml || echo "::warning file=_schema/project.schema.yaml::stale vs MSNoise master: run scripts/generate_project_schema.py and commit"
           python scripts/validate_repo.py --projects

@@ -112,7 +112,7 @@ mwcs_dtt_dvv_1:
 
 data_sources:
   - name: EPOS-FR
-    uri: "fdsn://http://ws.resif.fr"
+    uri: "fdsn://https://ws.resif.fr"
     data_structure: SDS
     auth_env: MSNOISE
 

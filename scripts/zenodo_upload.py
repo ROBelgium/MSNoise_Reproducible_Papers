@@ -25,6 +25,7 @@ import json
 import os
 import pathlib
 import sys
+import urllib.parse
 import urllib.request
 
 import yaml
@@ -32,12 +33,20 @@ import yaml
 ROOT = pathlib.Path(__file__).parent.parent
 
 
-def api(base, method, path, data=None, raw=None, token=None, ctype="application/json"):
+def api(base, method, path, data=None, raw=None, token=None, ctype="application/json",
+        size=None):
+    """*raw*: bytes or an open file (streamed, *size* bytes)."""
     url = path if path.startswith("http") else f"{base}/api{path}"
+    # the token only goes to Zenodo over https (bucket links come from the API)
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or u.hostname not in (urllib.parse.urlsplit(base).hostname,):
+        sys.exit(f"refusing to send the token to {url}")
     body = raw if raw is not None else (json.dumps(data).encode() if data is not None else None)
     req = urllib.request.Request(url, data=body, method=method)
     if body is not None:
         req.add_header("Content-Type", ctype)
+    if size is not None:
+        req.add_header("Content-Length", str(size))
     if token:
         req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=3600) as r:
@@ -58,6 +67,7 @@ def main():
     ap.add_argument("folder", help="papers/<id> or examples/<id>")
     ap.add_argument("files", nargs="+", help="bundle archives (.tar.zst)")
     ap.add_argument("--level", action="append", required=True,
+                    choices=["preprocess", "cc", "stack", "mwcs", "stretching", "wavelet", "dvv"],
                     help="level of each file, in the same order (dvv, stack, ...)")
     ap.add_argument("--run", default="recommended", choices=["paper", "recommended"])
     ap.add_argument("--creator", action="append", required=True,
@@ -118,9 +128,9 @@ def main():
     for path, level in zip(a.files, a.level):
         p = pathlib.Path(path)
         name = f"{folder.name}_{a.run}_{level}.tar.zst"   # self-describing once downloaded
-        with open(p, "rb") as fh:
-            up = api(base, "PUT", f"{bucket}/{name}", raw=fh.read(), token=token,
-                     ctype="application/octet-stream")
+        with open(p, "rb") as fh:   # streamed: bundles reach tens of GB
+            up = api(base, "PUT", f"{bucket}/{name}", raw=fh, token=token,
+                     ctype="application/octet-stream", size=p.stat().st_size)
         md5 = digest(p, "md5")
         if up.get("checksum", "").replace("md5:", "") != md5:
             sys.exit(f"{name}: checksum mismatch after upload ({up.get('checksum')} vs md5:{md5})")

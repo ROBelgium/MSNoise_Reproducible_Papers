@@ -27,11 +27,10 @@ properties:
           description: Unique source name; 'local' is reserved.
         uri:
           type: string
+          pattern: ^((fdsn|eida)://https?://\S+|sds://\S*|(?!.*://).*)$
         data_structure:
           type: string
-          enum:
-          - SDS
-          - PDF
+          minLength: 1
         network:
           type: string
         channels:
@@ -49,6 +48,7 @@ properties:
       properties:
         station_endpoint:
           type: string
+          pattern: ^https?://\S+$
       additionalProperties: true
     - type: array
       items:
@@ -161,6 +161,13 @@ patternProperties:
         - Y
         - N
         description: 'Y: remove the instrument response (files in ``global.response_path``, or the stations'' StationXML).'
+      rotate_to_zne:
+        type: string
+        enum:
+        - Y
+        - N
+        description: 'Y: rotate the components to Z, N, E with the azimuth and dip of each channel in the StationXML (same
+          files as ``remove_response``). For misoriented or replaced sensors, and channels named 1, 2: correc'
       response_prefilt:
         type: string
         description: 'Remove instrument correction pre-filter (in Hz, see <a href=''https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html''
