@@ -30,11 +30,19 @@ fissure opens. Applied to the 2 January 2010 eruption.
 
 ## Status
 
-Draft, not validated against the paper. First run (8 stations, 3 days, 7 min):
-swarm about 08:00–09:40 UTC on 2 January 2010, quiet until the eruption
-tremor about 10:20 UTC; the site-corrected ratios drift during the swarm and
-settle with the tremor, UV05 (Dolomieu south-west) the strongest.
+Run with MSNoise 2.0 (8 stations, 3 days, 6 min). Against the paper:
 
-To check against the paper: the stations, the smoothing window of the
-intensities, the coda site-amplification correction, the swarm times, and
-the location of the dike from the ratios (Q = 170, β = 1700 m/s, f = 10 Hz).
+- Figure 2: same intensities (swarm peak 3–4 × 10⁻⁶ m/s at UV05 and FLR,
+  tremor ≈ 8–9 × 10⁻⁶ at UV05, ≈ 1 × 10⁻⁶ at FLR); UV05/FLR ≈ 1 until 09:00,
+  then rising to ≈ 8 at the eruption, as in the paper.
+- Figure 3a: the five pairs follow the paper (UV05 pairs to 8–10, UV11/FJS
+  ≈ 5, UV11/FLR ≈ 4 after the eruption).
+- Figure 4: the source stays at the bottom of the grid until ~09:25, then
+  rises to the surface by ~09:35 (paper: migration from 09:00–09:25, more
+  gradual, arrest around 10:00); final position E 366.3, N 7649.9 km for the
+  fissure at 366.0, 7650.0.
+
+Differences: site terms from the first phase of the swarm (the paper's coda
+amplification factors are not published), so ratios ≈ 1 then by
+construction; ratios hidden between ~09:45 and 10:10 where FLR is below twice
+the background.
