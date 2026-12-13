@@ -113,12 +113,24 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="Figure-3-—-Interferogram-and-Correlation-Coefficients">
+  <div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span># ---
+# jupyter:
+#   nbsphinx:
+#     execute: never
+# ---
+</pre></div>
+</div>
+</div>
+<section id="Figure-3-—-Interferogram-and-Correlation-Coefficients">
 <h1>Figure 3 — Interferogram and Correlation Coefficients<a class="headerlink" href="#Figure-3-—-Interferogram-and-Correlation-Coefficients" title="Link to this heading"></a></h1>
 <p>Reproduces Figure 3 of Lecocq, Caudron &amp; Brenguier (2014), SRL 85(3).</p>
 <p><strong>Top panel:</strong> daily stacked CCFs for pair YA.UV02–YA.UV05 displayed as a time–lag image.</p>
 <p><strong>Lower panels:</strong> absolute correlation coefficient of different moving-window stacks against the reference stack, for negative and positive lag windows independently.</p>
-<p><strong>Bundle level required:</strong> <code class="docutils literal notranslate"><span class="pre">stack</span></code></p>
+<p><strong>Bundle level required:</strong> <code class="docutils literal notranslate"><span class="pre">stack</span></code> (7.8 GB: not executed in the online docs)</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -177,9 +189,12 @@ import numpy as np
 import pandas as pd
 
 params     = result_stack.params
-mov_stacks = eval(params.stack.mov_stack)   # list of ("1D","1D") tuples
+ms_param   = params.stack.mov_stack          # (("1D","1D"), …), a string in old projects
+if isinstance(ms_param, str):
+    import ast
+    ms_param = ast.literal_eval(ms_param)
+mov_stacks = [tuple(m) for m in ms_param]
 print("Moving-window stacks:", mov_stacks)
-print(type(mov_stacks[0]))
 
 PAIR      = "YA.UV02.00:YA.UV05.00"   # NET.STA:NET.STA format
 COMPONENT = "ZZ"
@@ -347,7 +362,7 @@ plt.show()
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Thomas Lecocq.
-      <span class="lastupdated">Last updated on 2026-12-13 16:28.
+      <span class="lastupdated">Last updated on 2026-12-13 16:58.
       </span></p>
   </div>
 
@@ -369,8 +384,8 @@ plt.show()
    
   
   <p class="mrp-build">Built from commit
-    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/4614e33df7b6ffc11621fcd5b5f79910900123e1">4614e33d</a>
-    with MSNoise 2.0.0a2.dev76+gff930e35d.</p>
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/0680c2d83e2a2ecba7773e2d139eb4fe07feda0b">0680c2d8</a>
+    with MSNoise 2.0.0a2.dev78+g91d5e8ba9.</p>
   
 
 

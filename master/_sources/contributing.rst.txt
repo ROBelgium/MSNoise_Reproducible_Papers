@@ -159,4 +159,3 @@ and commit them::
 Then open a pull request.  CI will validate schemas, check registry
 consistency, and run ``msnoise db init --from-yaml`` for every
 ``project*.yaml`` in the repository.
-diff --git a/scripts/gen_papers_index.py b/scripts/gen_papers_index.py
