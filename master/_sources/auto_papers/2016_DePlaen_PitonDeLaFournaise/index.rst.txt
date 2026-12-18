@@ -135,35 +135,35 @@ Parameters that differ (an unset value is MSNoise's default):
    * - ``mwcs_1``
      - ``mwcs_step``
      - 5.0
-     - 2.0 (default)
+     -  (default)
    * - ``mwcs_1``
      - ``mwcs_wlen``
      - 10.0
-     - 12.0 (default)
+     -  (default)
    * - ``mwcs_2``
      - ``mwcs_step``
      - 5.0
-     - 2.0 (default)
+     -  (default)
    * - ``mwcs_2``
      - ``mwcs_wlen``
      - 10.0
-     - 12.0 (default)
+     -  (default)
    * - ``mwcs_3``
      - ``mwcs_step``
      - 5.0
-     - 2.0 (default)
+     -  (default)
    * - ``mwcs_3``
      - ``mwcs_wlen``
      - 10.0
-     - 12.0 (default)
+     -  (default)
    * - ``mwcs_4``
      - ``mwcs_step``
      - 5.0
-     - 2.0 (default)
+     -  (default)
    * - ``mwcs_4``
      - ``mwcs_wlen``
      - 10.0
-     - 12.0 (default)
+     -  (default)
    * - ``mwcs_dtt_1``
      - ``dtt_lag``
      - static
@@ -184,6 +184,10 @@ Parameters that differ (an unset value is MSNoise's default):
      - ``dtt_minlag``
      - 5.0
      - 0.0 (default)
+   * - ``mwcs_dtt_1``
+     - ``dtt_width``
+     - 30.0
+     -  (default)
 
 Steps only in the recommended run: ``stretching_1``, ``stretching_2``, ``stretching_3``, ``stretching_4``, ``stretching_dvv_1``, ``wavelet_1``, ``wavelet_2``, ``wavelet_3``, ``wavelet_4``, ``wavelet_dtt_1``, ``wavelet_dtt_2``, ``wavelet_dtt_3``, ``wavelet_dtt_4``, ``wavelet_dtt_dvv_1``.
 

@@ -110,11 +110,11 @@ Parameters that differ (an unset value is MSNoise's default):
    * - ``mwcs_1``
      - ``mwcs_step``
      - 5.0
-     - 2.0 (default)
+     -  (default)
    * - ``mwcs_1``
      - ``mwcs_wlen``
      - 10.0
-     - 12.0 (default)
+     -  (default)
    * - ``mwcs_dtt_1``
      - ``dtt_maxdtt``
      - 0.5
