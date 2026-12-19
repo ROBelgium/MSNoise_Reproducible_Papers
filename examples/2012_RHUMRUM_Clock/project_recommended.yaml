@@ -1,0 +1,52 @@
+msnoise_project_version: 1
+# RHUM-RUM (La Réunion, 2012-2013): clock errors of ocean-bottom and land stations
+# 4 land stations (ETAN, SGIL, STPI: GPS references; MAID: GPS failure from mid-2013)
+# 5 OBS: RR06 (drift not corrected in the archive), RR07 (jump), RR05, RR17, RR25 (skew-corrected)
+# Z, 1, 2 (OBS) and Z, E, N (land), Z-horizontal pairs, 1 Hz, daily correlations kept (for get_clock_jumps), 10-day stacks every 5 days
+# Clocks are read with MSNoiseResult.get_clock and get_clock_jumps (no workflow step).
+
+global_1:
+  startdate: "2012-10-06"
+  enddate: "2013-11-04"
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 1.0
+  preprocess_highpass: 0.02
+  preprocess_lowpass: 0.45
+  preprocess_components: "Z,1,2,E,N"
+  remove_response: "Y"
+  response_prefilt: "(0.005, 0.01, 0.45, 0.48)"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 1.0
+  maxlag: 600.0
+  components_to_compute: "ZZ,Z1,Z2,1Z,2Z,EZ,NZ,ZE,ZN"
+  whitening_type: "PSD"
+  whitening_psd_share: "ZEN"
+  components_to_compute_single_station: ""
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.05
+  freqmax: 0.3
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: filter_1
+  mov_stack: "(('10D','5D'),)"
+
+data_sources:
+  - name: resif-fdsn
+    uri: "fdsn://https://ws.resif.fr"
+    network: "YV"
+    channels: "HH?,BH?"
+
+stations:
+  station_endpoint: "https://ws.resif.fr/fdsnws/station/1/query?network=YV&station=ETAN,SGIL,STPI,MAID,RR05,RR06,RR07,RR17,RR25&channel=HH?,BH?&level=response&starttime=2012-10-06T00:00:00&endtime=2013-11-04T00:00:00"
