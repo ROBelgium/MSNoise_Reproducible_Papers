@@ -1,7 +1,7 @@
 Papers
 ======
 
-10 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+12 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -14,6 +14,14 @@ Papers
      - Levels
      - Open
      - Ran
+   * - :doc:`Stehly et al. (2007) <auto_papers/2007_Stehly_SouthernCalifornia/index>` 🐍, *GJI*
+
+       Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts
+     - Southern California (CI)
+     - paper
+     - —
+     - ✅
+     - ✅
    * - :doc:`Taisne et al. (2011) <auto_papers/2011_Taisne_PitonDeLaFournaise/index>` 🐍, *GRL*
 
        Imaging the dynamics of magma propagation using radiated seismic intensity
@@ -44,6 +52,14 @@ Papers
      - Lassen Volcanic Center, California (NC)
      - paper, recommended
      - dvv
+     - ✅
+     - ✅
+   * - :doc:`Hable et al. (2018) <auto_papers/2018_Hable_RHUMRUM/index>` 🐍, *GJI*
+
+       Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations
+     - La Réunion (land stations) (YV, PF)
+     - paper
+     - —
      - ✅
      - ✅
    * - :doc:`Taira et al. (2018) <auto_papers/2018_Taira_SaltonSea/index>`, *Sci. Adv.*
