@@ -15,6 +15,10 @@ master and must match their ``expected_dvv.csv``.
      - Kind
      - Network
      - Description
+   * - `RHUM-RUM 2012–2013: clock errors of ocean-bottom and land stations <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2012_RHUMRUM_Clock>`_
+     - case study
+     - YV — La Réunion, western Indian Ocean (offshore and onshore)
+     - 5 OBS and 4 land stations, Z and horizontals, one year; OBS drift, an OBS clock jump and a land station losing its GPS timing, from get_clock and get_clock_jumps — *Land references ETAN, SGIL, STPI agree within ±0.05 ms/day; MAID flagged by the reference check (drift from mid-June 2013, ~1.5 ms/day); RR06 drifts ~1.1 ms/day; RR07 jump −0.9 s on 2013-06-08; RR05, RR17, RR25 flat*
    * - `Ridgecrest 2019: dv/v across a large earthquake, two references <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2019_Ridgecrest>`_
      - case study
      - CI — Ridgecrest, California
