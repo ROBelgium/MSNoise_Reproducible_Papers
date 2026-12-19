@@ -48,6 +48,7 @@ project = paper.get_project("dvv")
 <!-- EXAMPLES_START -->
 | Example | Kind | Network | Description | Data | Runs |
 |---------|------|---------|-------------|------|------|
+| [RHUM-RUM 2012–2013: clock errors of ocean-bottom and land stations](examples/2012_RHUMRUM_Clock) | case study | YV - La Réunion, western Indian Ocean (offshore and onshore) | 5 OBS and 4 land stations, Z and horizontals, one year; OBS drift, an OBS clock jump and a land station losing its GPS timing, from get_clock and get_clock_jumps | ✅ | recommended |
 | [Ridgecrest 2019: dv/v across a large earthquake, two references](examples/2019_Ridgecrest) | case study | CI - Ridgecrest, California | 5 stations near the M7.1 rupture; pre-event and late references; MWCS, stretching and WCT | ✅ | recommended |
 | [Test: 2 stations, 8 days (Ridgecrest, before the earthquakes)](examples/test_ridgecrest_2sta) | test | CI - Ridgecrest, California | Whole workflow in ~2 min (59 MB); dv/v compared weekly with expected_dvv.csv | ✅ | recommended |
 <!-- EXAMPLES_END -->
