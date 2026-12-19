@@ -1,0 +1,16 @@
+journal_abbrev: GJI
+region: Southern California
+network: CI
+short_description: "Instrumental time-shifts of a broadband station from noise correlations: a 2 s clock drift episode (1992) and a 1 s step (1994) at GSC"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: false
+validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (master after #833), 2026-12-19; IRIS FDSN, 3 stations, 6 years, 5 min"
+    result: "GSC: clock ramps 0 → +1.9–2.0 s from late March to early June 1992, back near zero after a July gap (paper: 2.1–2.4 s peak in 1992); +1.0 s step 23 Mar – 1 Apr 1994 (paper: minor 1994 peak); PFO without jump"

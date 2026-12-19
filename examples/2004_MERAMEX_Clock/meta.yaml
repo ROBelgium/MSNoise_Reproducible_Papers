@@ -1,0 +1,13 @@
+title: "MERAMEX 2004: screening a temporary network around Merapi for timing failures"
+kind: case_study
+region: Merapi, central Java, Indonesia
+network: Z6
+short_description: "33 temporary stations, May–Oct 2004; noise correlations flag a timing failure at CHB (30 June – 23 July 2004), supported by earthquake P arrivals"
+msnoise_version_min: 2.0.0
+data_open: true
+projects:
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev (master after #833), 2026-12-19; GEOFON, 33 stations, 14 min"
+    result: "CHB daily lags erratic by ±1–3 s from 2004-06-30 to 07-23, normal before and after; P arrivals of M≥5 earthquakes CHB−neighbours erratic in July (−8.5 to +4.5 s), stable (−0.5 to −1.9 s) from 07-29; other stations within ~0.1 s"

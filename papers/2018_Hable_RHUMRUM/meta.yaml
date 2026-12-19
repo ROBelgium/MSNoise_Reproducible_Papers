@@ -1,0 +1,16 @@
+journal_abbrev: GJI
+region: La Réunion (land stations)
+network: YV, PF
+short_description: "Clock errors of land stations from daily noise correlations: GPS failures, drifts, jumps of seconds to minutes (get_clock, get_clock_jumps)"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: false
+validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (master after #833), 2026-12-19; RESIF, 10 stations, 1 Hz"
+    result: "SALA −1.05 s jump 2013-04-02 then drift; CBNM drift from mid-2014 (+0.12 s by Nov); MAID +145 s jump 2014-01-14 (paper +2.5 min), back to 0 on 2015-02-26; the 6 OVPF references agree within ±0.03 ms/day"
