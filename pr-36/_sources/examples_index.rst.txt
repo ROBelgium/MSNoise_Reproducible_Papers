@@ -1,0 +1,29 @@
+Examples
+========
+
+Case studies, small tests and tutorial data that are not paper
+reproductions. Each folder holds a ``project_recommended.yaml``
+(``msnoise db init --from-yaml``), a ``meta.yaml`` and a README.
+Examples of kind *test* run end to end every week against MSNoise
+master and must match their ``expected_dvv.csv``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 10 20 40
+
+   * - Example
+     - Kind
+     - Network
+     - Description
+   * - `RHUM-RUM 2012–2013: clock errors of ocean-bottom and land stations <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2012_RHUMRUM_Clock>`_
+     - case study
+     - YV — La Réunion, western Indian Ocean (offshore and onshore)
+     - 5 OBS and 4 land stations, Z and horizontals, one year; OBS drift, an OBS clock jump and a land station losing its GPS timing, from get_clock and get_clock_jumps — *Land references ETAN, SGIL, STPI agree within ±0.05 ms/day; MAID flagged by the reference check (drift from mid-June 2013, ~1.5 ms/day); RR06 drifts ~1.1 ms/day; RR07 jump −0.9 s on 2013-06-08; RR05, RR17, RR25 flat*
+   * - `Ridgecrest 2019: dv/v across a large earthquake, two references <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2019_Ridgecrest>`_
+     - case study
+     - CI — Ridgecrest, California
+     - 5 stations near the M7.1 rupture; pre-event and late references; MWCS, stretching and WCT — *WCT vs October ref: −0.7 % mid-July, ~0 by early August; vs pre-event ref −1.3 % then −0.4/−0.5 %; the two curves differ by ~0.45 % throughout*
+   * - `Test: 2 stations, 8 days (Ridgecrest, before the earthquakes) <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/test_ridgecrest_2sta>`_
+     - test
+     - CI — Ridgecrest, California
+     - Whole workflow in ~2 min (59 MB); dv/v compared weekly with expected_dvv.csv — *dv/v within ±0.05 % every day (MWCS, stretching, WCT): quiet period*
