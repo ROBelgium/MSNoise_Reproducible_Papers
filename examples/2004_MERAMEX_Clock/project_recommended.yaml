@@ -1,0 +1,50 @@
+msnoise_project_version: 1
+# MERAMEX (Z6, central Java, 2004): screening 33 temporary stations within
+# 45 km of Merapi for timing failures, from the noise correlations alone.
+# ZZ, 1 Hz, 0.1-0.4 Hz, daily correlations kept (get_clock_jumps), 5-day
+# stacks (get_clock without reference: network mean held at zero).
+# Period: 2004-05-01 - 2004-10-07
+
+global_1:
+  startdate: "2004-05-01"
+  enddate: "2004-10-07"
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 1.0
+  preprocess_highpass: 0.05
+  preprocess_lowpass: 0.45
+  preprocess_components: "Z"
+  remove_response: "Y"
+  response_prefilt: "(0.02, 0.04, 0.45, 0.48)"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 1.0
+  maxlag: 300.0
+  components_to_compute: "ZZ"
+  components_to_compute_single_station: ""
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.1
+  freqmax: 0.4
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: filter_1
+  mov_stack: "(('5D','1D'),)"
+
+data_sources:
+  - name: GEOFON
+    uri: "fdsn://https://geofon.gfz.de"
+    network: "Z6"
+    channels: "HHZ"
+
+stations:
+  station_endpoint: "https://geofon.gfz.de/fdsnws/station/1/query?network=Z6&station=AG3,AH3,AH4,AH5,AHB,AI3,AI4,BG1,BG2,BGB,BH1,BH2,BH3,BI1,BI2,BI3,BI4,BIB,BJ1,CG3,CG4,CH1,CH2,CHB,CI1,CI2,CI3,CJ1,CJ2,CJ3,CJB,DH3,DI1&channel=HHZ&level=response"

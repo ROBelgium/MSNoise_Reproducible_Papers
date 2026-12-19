@@ -1,0 +1,53 @@
+msnoise_project_version: 1
+# Stehly, Campillo & Shapiro (2007) - GJI 171, 223-230
+# Instrumental time-shifts of Southern California broadband stations detected
+# from noise correlations (1991-1996): GSC, PAS, PFO.
+# Paper: long periods, correlations of each period against the mean, time
+# shift common to both sides. Here: ZZ, BHZ resampled to 1 Hz, 0.05-0.2 Hz,
+# daily correlations kept (get_clock_jumps) and 10-day stacks (get_clock).
+# Period: 1991-01-01 - 1996-12-31
+
+global_1:
+  startdate: "1991-01-01"
+  enddate: "1996-12-31"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 1.0
+  preprocess_highpass: 0.05
+  preprocess_lowpass: 0.45
+  preprocess_components: "Z"
+  remove_response: "Y"
+  response_prefilt: "(0.02, 0.04, 0.45, 0.48)"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 1.0
+  maxlag: 300.0
+  components_to_compute: "ZZ"
+  components_to_compute_single_station: ""
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.05
+  freqmax: 0.2
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: filter_1
+  mov_stack: "(('10D','5D'),)"
+
+data_sources:
+  - name: IRIS
+    uri: "fdsn://https://service.iris.edu"
+    network: "CI"
+    channels: "BHZ"
+
+stations:
+  station_endpoint: "https://service.iris.edu/fdsnws/station/1/query?network=CI&station=GSC,PAS,PFO&channel=BHZ&level=response&starttime=1991-01-01&endtime=1997-01-01"
