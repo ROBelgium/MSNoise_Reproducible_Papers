@@ -1,0 +1,21 @@
+journal_abbrev: GRL
+region: Axial Seamount, Juan de Fuca Ridge (offshore, OOI cabled array)
+network: OO
+short_description: "CC-ZZ on 5 cabled OBS, 2015-2023, 3 bands, 14-day stacks, MWCS: dv/v decrease during inflation until a transition in 2018-2019; plus MSNoise defaults with a wavelet read per octave, and a clock check"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: true
+validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (master after #841), 2026-12-20; EarthScope, OO MHZ at 8 Hz"
+    result: "1-2 Hz: +0.23 % (2016) to -0.15 % (2020), slope -0.07 %/yr 2016-mid 2018 then ~0 (paper -0.3 to -0.05 then +0.01 to +0.06 %/yr), transition late 2018 / early 2019 reproduced; median 3 of 10 pairs pass. 0.1-1 Hz: no trend, seasonal +/-0.1-0.15 %. 2-3.9 Hz: no values with MHZ. Clock: no error."
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a1.dev (master after #841), 2026-12-20; EarthScope, OO MHZ at 8 Hz"
+    result: "1-2 Hz: same shape, slope -0.11 %/yr then +0.01 %/yr; 10 of 10 pairs pass. Wavelet per octave: 0.9-1.9 Hz +0.37 % (2016) to -0.25 % (early 2019), back to -0.08 % (2023); 1.9-3.9 Hz same shape, half amplitude; below 0.4 Hz no trend."
