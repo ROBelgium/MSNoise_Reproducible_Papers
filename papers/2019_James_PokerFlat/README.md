@@ -47,9 +47,10 @@ the frequency dependence for depth (Bayesian, 2-D; not reproduced here).
   (`refstack_4`; Jan 2014 has no HHZ).
 - MWCS per band: windows of 15 cycles (≤ 2.4 s), window centres 0.2–2.0 s,
   both sides, coherence ≥ 0.8.
-- MSNoise computes every stack × reference combination (refstack_2 on the
-  10-day stacks, …): read the matched ones (`stack_N/refstack_N`) and
-  `refstack_4`.
+- Each adjacent reference runs on its own stack only (`refstack_N: after:
+  [filters…, stack_N]`; MSNoise ≥ #841). Older versions also computed the
+  mismatched combinations (e.g. `-5D` on 10-day stacks): read
+  `stack_N/refstack_N` and `refstack_4`.
 - Notebook: `notebooks/nb_bands.pct.py` (thaw, band × stack table, freeze-back vs fixed reference).
 - `msnoise config check` flags the 3–5 Hz bands: a ±10 % band in a window
   that fits 0.2–2.0 s holds 1.4–2.4 independent frequencies (cycle skips,
