@@ -1,0 +1,258 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A clock that drifted 2 seconds: Goldstone, 1992 &mdash; MSNoise Reproducible Papers</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../_static/my-styles.css?v=35ed74ea" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mrp.css?v=dcc9b150" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fc97db16"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/a11y.js?v=6303b8b7"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Imaging the dynamics of magma propagation using radiated seismic intensity" href="../2011_Taisne_PitonDeLaFournaise/index.html" />
+    <link rel="prev" title="Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            MSNoise Reproducible Papers
+              <img src="../../_static/msnoise.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reuse.html">Use a published result</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rerun.html">Run a paper again</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples_index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing a Paper</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Papers</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2007 — Stehly et al. 🐍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#bibtex">BibTeX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#runs">Runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#data-bundles">Data bundles</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#how-to-use">How to use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2011_Taisne_PitonDeLaFournaise/index.html">2011 — Taisne et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2014_Lecocq_MSNoiseUndervolc/index.html">2014 — Lecocq et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_DePlaen_PitonDeLaFournaise/index.html">2016 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_Taira_Lassen/index.html">2016 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2017_James_PokerFlat/index.html">2017 — James et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2018_Hable_RHUMRUM/index.html">2018 — Hable et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2018_Taira_SaltonSea/index.html">2018 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_DePlaen_Etna/index.html">2019 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_James_PokerFlat/index.html">2019 — James et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_Yates_WhiteIsland/index.html">2019 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2021_Lindner_Zugspitze/index.html">2021 — Lindner et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2022_Wang_Hikurangi/index.html">2022 — Wang et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2023_Yates_ClusteringCCFs/index.html">2023 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2024_Yates_RuapehuSnow/index.html">2024 — Yates et al.</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MSNoise Reproducible Papers</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts</a></li>
+      <li class="breadcrumb-item active">A clock that drifted 2 seconds: Goldstone, 1992</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/auto_papers/2007_Stehly_SouthernCalifornia/nb_gsc_clock.pct.py.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span># ---
+# jupyter:
+#   nbsphinx:
+#     execute: never
+# ---
+</pre></div>
+</div>
+</div>
+<section id="A-clock-that-drifted-2-seconds:-Goldstone,-1992">
+<h1>A clock that drifted 2 seconds: Goldstone, 1992<a class="headerlink" href="#A-clock-that-drifted-2-seconds:-Goldstone,-1992" title="Link to this heading"></a></h1>
+<p>Reproduces Stehly, Campillo &amp; Shapiro (2007), GJI 171, 223–230, doi:10.1111/j.1365-246X.2007.03492.x, with MSNoise.</p>
+<p>Three Southern California broadband stations, 1991–1996: GSC (Goldstone), PAS (Pasadena) and PFO (Piñon Flat). The paper measured the time shift of each correlation against the mean: a shift common to the causal and acausal sides is an instrument problem, not the Earth. It found that GSC was wrong by 2.1–2.4 s in 1992, and again in 1994.</p>
+<p><strong>Run first:</strong> <code class="docutils literal notranslate"><span class="pre">project_paper.yaml</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/run_projects.py</span> <span class="pre">WORKDIR</span> <span class="pre">--only</span> <span class="pre">2007_Stehly_SouthernCalifornia</span></code>, then set <code class="docutils literal notranslate"><span class="pre">MRP_PROJECT_DIR</span></code> to the run folder.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from msnoise.project import MSNoiseProject
+
+PROJECT_DIR = os.environ.get("MRP_PROJECT_DIR")   # folder of the run of project_paper.yaml
+assert PROJECT_DIR, "Run project_paper.yaml first and set MRP_PROJECT_DIR"
+project = MSNoiseProject.from_current(PROJECT_DIR)
+os.chdir(project.project_dir)
+r = project.list("stack")[0]
+plt.rcParams.update({"axes.grid": True, "grid.alpha": 0.3})
+</pre></div>
+</div>
+</div>
+<section id="1-·-Every-day-of-GSC">
+<h2>1 · Every day of GSC<a class="headerlink" href="#1-·-Every-day-of-GSC" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_clock_jumps</span></code> compares each daily correlation of GSC’s two pairs with the mean of all days (time-domain lag over the whole correlation). The sign is that of GSC’s clock: positive when GSC is late.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>j = r.get_clock_jumps("CI.GSC.--", components=("ZZ",), fmin=0.05, fmax=0.2,
+                      threshold=0.3, max_lag=10.0, min_cc=0.3, window="full")
+print("steps:", [(str(t)[:10], round(v, 2)) for t, v in j["jumps"]])
+
+fig, ax = plt.subplots(figsize=(11, 3.8))
+for c in j["daily"].columns:
+    ax.plot(j["daily"].index, j["daily"][c], ".", ms=2, label=c.split("/")[0].replace(".--", ""))
+ax.plot(j["median"].index, j["median"], "k.", ms=2, label="median")
+ax.set(ylim=(-3, 3), ylabel="GSC clock (s)")
+ax.legend(fontsize=8, ncol=3)
+plt.show()
+</pre></div>
+</div>
+</div>
+<p>In spring 1992 GSC’s clock runs away: from late March to early June it gains about 25 ms per day, up to <strong>+1.9–2.0 s</strong>. After a gap in the data it is back near zero in July. This is the paper’s 1992 peak (2.1–2.4 s). From 23 March to 1 April 1994 it jumps by <strong>+1.0 s</strong> and back: the paper’s smaller 1994 peak. <code class="docutils literal notranslate"><span class="pre">detect_steps</span></code> finds the 1994 step; the 1992 episode is a ramp, not a step, so it is read from the series.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>fig, ax = plt.subplots(figsize=(11, 3.5))
+m = j["median"]["1992-03-01":"1992-07-15"]
+ax.plot(m.index, m, "k.-", ms=3, lw=0.6)
+ax.set(ylabel="GSC clock (s)", title="Spring 1992, day by day")
+plt.show()
+</pre></div>
+</div>
+</div>
+</section>
+<section id="2-·-The-network-view">
+<h2>2 · The network view<a class="headerlink" href="#2-·-The-network-view" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_clock</span></code> measures every pair on 10-day stacks and inverts for each station’s clock, PAS held at zero. Only three stations: GSC and PFO are each constrained by two pairs.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>clk = r.get_clock(components=["ZZ"], mov_stack=("10D", "5D"), fmin=0.05, fmax=0.2,
+                  vmin=1.0, vmax=4.5, mode="lapse", reference=["CI.PAS"],
+                  iterations=3, reference_qc=False)
+d = clk["delta"]
+fig, ax = plt.subplots(figsize=(11, 3.8))
+for s in ("CI.GSC.--", "CI.PFO.--"):
+    ax.plot(d.index, d[s], ".", ms=3, label=s.split(".")[1])
+ax.set(ylim=(-1.5, 2.5), ylabel="clock vs PAS (s)")
+ax.legend()
+plt.show()
+</pre></div>
+</div>
+</div>
+<p>Same picture: the 1992 ramp and the 1994 step belong to GSC; PFO has none. Early 1991 shows offsets of ±0.6 s on both, which the three-station network cannot assign to one station (the paper reports slow offsets of about 0.6 s for GSC and −0.2 s for PFO in 1991–1992).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../2011_Taisne_PitonDeLaFournaise/index.html" class="btn btn-neutral float-right" title="Imaging the dynamics of magma propagation using radiated seismic intensity" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Lecocq.
+      <span class="lastupdated">Last updated on 2026-12-20 11:57.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+   
+  
+  <p class="mrp-build">Built from commit
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/8eacb64a7351e4358fbf09ad490d789e1c479329">8eacb64a</a>
+    with MSNoise 2.0.0a3.dev119+g2c9cfe6fa.</p>
+  
+
+
+</body>
+</html>
