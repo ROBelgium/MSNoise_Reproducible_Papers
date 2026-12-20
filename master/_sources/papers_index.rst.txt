@@ -1,7 +1,7 @@
 Papers
 ======
 
-12 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+14 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -54,6 +54,14 @@ Papers
      - dvv
      - ✅
      - ✅
+   * - :doc:`James et al. (2017) <auto_papers/2017_James_PokerFlat/index>` 🐍, *GRL*
+
+       Improved moving window cross-spectral analysis for resolving large temporal seismic velocity changes in permafrost
+     - Poker Flat, Alaska (permafrost) (7J)
+     - paper
+     - —
+     - ✅
+     - ✅
    * - :doc:`Hable et al. (2018) <auto_papers/2018_Hable_RHUMRUM/index>` 🐍, *GJI*
 
        Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations
@@ -86,6 +94,14 @@ Papers
      - —
      - ✅
      - ❌
+   * - :doc:`Lindner et al. (2021) <auto_papers/2021_Lindner_Zugspitze/index>` 🐍, *GRL*
+
+       Seasonal Freeze-Thaw Cycles and Permafrost Degradation on Mt. Zugspitze (German/Austrian Alps) Revealed by Single-Station Seismic Monitoring
+     - Zugspitze, German/Austrian Alps (permafrost) (BW)
+     - paper
+     - —
+     - ✅
+     - ✅
    * - :doc:`Wang et al. (2022) <auto_papers/2022_Wang_Hikurangi/index>`, *EPSL*
 
        Temporal velocity variations in the northern Hikurangi margin and the relation to slow slip
