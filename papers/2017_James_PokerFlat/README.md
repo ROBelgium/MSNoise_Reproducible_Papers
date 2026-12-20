@@ -2,7 +2,7 @@
 
 **Full title (2017):** Improved moving window cross-spectral analysis for resolving large temporal seismic velocity changes in permafrost
 **DOI:** [10.1002/2016GL072468](https://doi.org/10.1002/2016GL072468) — Geophysical Research Letters, 44(9), 4018–4026
-**Companion (2019):** James, Knox, Abbott, Panning & Screaton, *Insights into permafrost and seasonal active-layer dynamics from ambient seismic noise monitoring*, JGR Earth Surface 124, [10.1029/2019JF005051](https://doi.org/10.1029/2019JF005051)
+**Companion (2019):** James, Knox, Abbott, Panning & Screaton, *Insights into permafrost and seasonal active-layer dynamics from ambient seismic noise monitoring*, JGR Earth Surface 124, [10.1029/2019JF005051](https://doi.org/10.1029/2019JF005051) — reproduced in [`2019_James_PokerFlat`](../2019_James_PokerFlat/)
 
 ## Summary
 
@@ -18,9 +18,12 @@ contrast of frozen and thawed soil velocities, not a measured dv/v.)
 ## Network & stations
 
 - **7J** (2013–2015, [10.7914/SN/7J_2013](https://doi.org/10.7914/SN/7J_2013)), HHZ at EarthScope.
-- **Archive coverage (Dec 2026) is partial:** R1B 2014-02 – 2014-11 (and 2015-04 →), R2B 2014-05 – 2015-03,
-  R2C from 2014-09, CE1/R1A/R1C from late 2014, R2A none. The paper pair
-  CE1:R2C has no 2014 data, so the 2017 figure cannot be rebuilt.
+- **Channels in the archive (checked Dec 2026):** HHZ only from mid-2014
+  (R1B, R2B) or Dec 2014 (CE1, R1C, R2C), R1A/R2A late 2014, R2A none here;
+  **HHE is continuous Sep 2013 – Feb 2015 at all stations** (a real
+  horizontal, not a mislabelled vertical). With ZZ the paper pair CE1:R2C has
+  no 2014 data, so the 2017 figure cannot be rebuilt on ZZ. Not done here:
+  the same recipe on EE (see [`2019_James_PokerFlat`](../2019_James_PokerFlat/)).
 - Channel-level coordinates are 0,0 in the metadata; the lag windows are static.
 
 ## Processing notes
