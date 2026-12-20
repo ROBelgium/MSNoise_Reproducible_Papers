@@ -7,7 +7,8 @@ msnoise_project_version: 1
 # Trillium Compact (HH?) from 2019-04, about 60 m away. One project per epoch
 # (the channel names and the site change): this file: Mark L4-3D, EH?, 2006-02-10 - 2017-08-10.
 # Here: 2-8 Hz and sub-bands 2-4 / 4-8 Hz; stretching in 0.3-1.5, 1.5-3, 0.3-3
-# and 3-10 s; 10-min windows; 30-day stacks every 2 days; fixed reference.
+# and 3-10 s; wavelet (2-8 Hz) in 0.3-3 and 1-10 s with dv/v over 2-8, 2-3, 3-5,
+# 5-8 Hz; 10-min windows; 30-day stacks every 2 days; fixed reference.
 # Validated on every 2nd day, 07-13 UTC (cable-car hours); this file uses
 # every day, all day.
 
@@ -130,6 +131,72 @@ stretching_4:
 stretching_dvv_4:
   after: stretching_4
   dvv_quality_min: 0.3
+
+# Wavelet: one transform (2-8 Hz) on the 2-8 Hz branch, two lag windows, and several dv/v
+# aggregations of the same dt/t: the whole band (median, weighted median) and 2-3, 3-5,
+# 5-8 Hz. dv/v depends on frequency here (2-3 Hz carries most of the seasonal change);
+# the 1/ERR2 weights of wmedian favour 4-8 Hz. Single-station pairs start at wct_ac_minlag.
+wavelet_1:
+  after: refstack_1
+  via: {refstack_1: filter_1}
+  wct_freqmin: 2.0
+  wct_freqmax: 8.0
+
+# 0.3-3 s
+wavelet_dtt_1:
+  after: wavelet_1
+  wct_dtt_freqmin: 2.0
+  wct_dtt_freqmax: 8.0
+  wct_lag: static
+  wct_minlag: 0.3
+  wct_ac_minlag: 0.3
+  wct_width: 2.7
+  wct_sides: both
+  wct_mincoh: 0.5
+  wct_maxdtt: 0.08
+
+# 1-10 s
+wavelet_dtt_2:
+  after: wavelet_1
+  wct_dtt_freqmin: 2.0
+  wct_dtt_freqmax: 8.0
+  wct_lag: static
+  wct_minlag: 1.0
+  wct_ac_minlag: 1.0
+  wct_width: 9.0
+  wct_sides: both
+  wct_mincoh: 0.5
+  wct_maxdtt: 0.08
+
+wavelet_dtt_dvv_1:
+  after: [wavelet_dtt_1, wavelet_dtt_2]
+  dvv_freqmin: 2.0
+  dvv_freqmax: 8.0
+  dvv_freq_agg: median
+
+wavelet_dtt_dvv_2:
+  after: [wavelet_dtt_1, wavelet_dtt_2]
+  dvv_freqmin: 2.0
+  dvv_freqmax: 8.0
+  dvv_freq_agg: wmedian
+
+wavelet_dtt_dvv_3:
+  after: [wavelet_dtt_1, wavelet_dtt_2]
+  dvv_freqmin: 2.0
+  dvv_freqmax: 3.0
+  dvv_freq_agg: median
+
+wavelet_dtt_dvv_4:
+  after: [wavelet_dtt_1, wavelet_dtt_2]
+  dvv_freqmin: 3.0
+  dvv_freqmax: 5.0
+  dvv_freq_agg: median
+
+wavelet_dtt_dvv_5:
+  after: [wavelet_dtt_1, wavelet_dtt_2]
+  dvv_freqmin: 5.0
+  dvv_freqmax: 8.0
+  dvv_freq_agg: median
 
 data_sources:
   - name: LMU

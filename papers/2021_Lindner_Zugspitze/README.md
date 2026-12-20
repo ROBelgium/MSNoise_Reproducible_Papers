@@ -27,7 +27,9 @@ permafrost degradation.
 - Single-station EN, EZ, NZ; 25 Hz; 10-min windows; no response removal (the
   same sensor on both components); 2–8 Hz and sub-bands 2–4 / 4–8 Hz.
 - 30-day stacks every 2 days; fixed reference per epoch (2008–2016, 2020–2025).
-- Stretching in 0.3–1.5, 1.5–3, 0.3–3 and 3–10 s (the paper: wavelet cross-spectrum).
+- Stretching in 0.3–1.5, 1.5–3, 0.3–3 and 3–10 s; wavelet (2–8 Hz, one
+  transform) in 0.3–3 and 1–10 s, with dv/v over 2–8 Hz (median, weighted
+  median) and 2–3, 3–5, 5–8 Hz (the paper: wavelet cross-spectrum).
 - Validated on every second day, 07–13 UTC (cable-car hours); the files use every day, all day.
 - Notebook: `notebooks/nb_zugspitze_seasons.pct.py`
 
@@ -42,3 +44,11 @@ permafrost degradation.
   trend (within ±0.03 %/yr). The paper's 15-year trend spans the sensor
   changes and the 2019 move, which separate fixed references cannot bridge.
 - The late coda (3–10 s) changes by 0.2–0.3 % only.
+- dv/v depends on frequency (wavelet, L4 epoch, 1–10 s): 2–3 Hz 1.8 %,
+  3–5 Hz 0.26 %, 5–8 Hz 0.19 % peak-to-peak, in phase; in the early coda
+  (0.3–3 s) 2–3 Hz reaches 3.0–3.2 % on EN and NZ, about the paper's 3 %,
+  also on the old sensor. Over 2–8 Hz the median gives 0.30 % (stretching
+  0.34 %) and the weighted median 0.18 %: its 1/ERR² weights put 90 % of the
+  weight on 4–8 Hz.
+- Single-station pairs start their lag window at `*_ac_minlag` (5 s by
+  default), not `*_minlag`: both are set in these files.
