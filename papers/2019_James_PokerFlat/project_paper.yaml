@@ -1,0 +1,540 @@
+msnoise_project_version: 1
+# James, Knox, Abbott, Panning & Screaton (2019) - J. Geophys. Res. Earth Surf. 124, 1798-1816
+# doi:10.1029/2019JF005051 - "Insights into permafrost and seasonal active-layer dynamics
+# from ambient seismic noise monitoring". Poker Flat, Alaska, network 7J (doi:10.7914/SN/7J_2013).
+# Paper (MSNoise 1.x): ZZ, 1-60 Hz, 3xRMS clipping, whitening, daily CCFs; 2-, 5- and 10-day
+# moving stacks; MWCS in 18 bands 3-30 Hz (corners +/-10 % of the centre), window and max dt
+# scaled with frequency; lags 0.2-2.0 s both sides, coherence > 0.8; each stack measured against
+# the adjacent previous stack, measurements accumulated, linear drift correction from
+# 1 Jan 2015 vs 1-15 Jan 2014. Results: 5-day stacks, 12 and 15 Hz, up to -6 % in Aug/Sep 2014.
+# Here: band centres 3,4,...,15,17,19,22,25,30 Hz (the paper gives no list); adjacent-stack
+# references reconstructed by MSNoise (least squares, no drift correction) and a fixed winter
+# reference (Jan 2014 is not in the archive). The paper's Bayesian 2-D inversion is not done.
+# Archive (Dec 2026) is partial: R1B 2014-02 -> 2014-11, R2B 2014-05 -> 2015-03, R2C 2014-09 ->,
+# CE1/R1A/R1C late 2014 ->, R2A none.
+
+global_1:
+  startdate: "2013-09-18"
+  enddate: "2015-06-18"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 125.0
+  preprocess_lowpass: 50.0
+  preprocess_highpass: 1.0
+  preprocess_components: "Z"
+  remove_response: "N"          # identical sensors
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 125.0
+  maxlag: 6.0
+  corr_duration: 1800.0
+  time_norm_before_whiten: 3.0
+  time_norm_after_whiten: 0.0
+  whitening: "A"
+  components_to_compute: "ZZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 2.7
+  freqmax: 3.3
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_2:
+  after: cc_1
+  freqmin: 3.6
+  freqmax: 4.4
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_3:
+  after: cc_1
+  freqmin: 4.5
+  freqmax: 5.5
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_4:
+  after: cc_1
+  freqmin: 5.4
+  freqmax: 6.6
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_5:
+  after: cc_1
+  freqmin: 6.3
+  freqmax: 7.7
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_6:
+  after: cc_1
+  freqmin: 7.2
+  freqmax: 8.8
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_7:
+  after: cc_1
+  freqmin: 8.1
+  freqmax: 9.9
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_8:
+  after: cc_1
+  freqmin: 9.0
+  freqmax: 11.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_9:
+  after: cc_1
+  freqmin: 9.9
+  freqmax: 12.1
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_10:
+  after: cc_1
+  freqmin: 10.8
+  freqmax: 13.2
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_11:
+  after: cc_1
+  freqmin: 11.7
+  freqmax: 14.3
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_12:
+  after: cc_1
+  freqmin: 12.6
+  freqmax: 15.4
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_13:
+  after: cc_1
+  freqmin: 13.5
+  freqmax: 16.5
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_14:
+  after: cc_1
+  freqmin: 15.3
+  freqmax: 18.7
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_15:
+  after: cc_1
+  freqmin: 17.1
+  freqmax: 20.9
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_16:
+  after: cc_1
+  freqmin: 19.8
+  freqmax: 24.2
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_17:
+  after: cc_1
+  freqmin: 22.5
+  freqmax: 27.5
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_18:
+  after: cc_1
+  freqmin: 27.0
+  freqmax: 33.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18]
+  mov_stack: "(('2D','1D'),)"
+
+stack_2:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18]
+  mov_stack: "(('5D','1D'),)"
+
+stack_3:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18]
+  mov_stack: "(('10D','1D'),)"
+
+# adjacent stack (2D earlier), as the paper
+refstack_1:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18, stack_1]
+  ref_begin: "-2D"
+  ref_end: "-2D"
+
+# adjacent stack (5D earlier), as the paper
+refstack_2:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18, stack_2]
+  ref_begin: "-5D"
+  ref_end: "-5D"
+
+# adjacent stack (10D earlier), as the paper
+refstack_3:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18, stack_3]
+  ref_begin: "-10D"
+  ref_end: "-10D"
+
+# fixed reference: frozen winter
+refstack_4:
+  after: [filter_1, filter_2, filter_3, filter_4, filter_5, filter_6, filter_7, filter_8, filter_9, filter_10, filter_11, filter_12, filter_13, filter_14, filter_15, filter_16, filter_17, filter_18, stack_1, stack_2, stack_3]
+  ref_begin: "2014-12-15"
+  ref_end: "2015-01-31"
+
+# One MWCS chain per band: windows of 15 cycles (James et al. 2017: 1 s at 13-17 Hz), at most
+# 2.4 s (3-6 Hz: longer windows cannot have centres within 0.2-2.0 s), dt/t
+# window placed so that the MWCS window centres span 0.2-2.0 s (the paper), coherence 0.8.
+mwcs_1:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_1, refstack_2: filter_1, refstack_3: filter_1, refstack_4: filter_1}
+  mwcs_wlen: 2.4
+
+mwcs_dtt_1:
+  after: mwcs_1
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 3.2
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+
+mwcs_2:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_2, refstack_2: filter_2, refstack_3: filter_2, refstack_4: filter_2}
+  mwcs_wlen: 2.4
+
+mwcs_dtt_2:
+  after: mwcs_2
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 3.2
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_2:
+  after: mwcs_dtt_2
+
+mwcs_3:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_3, refstack_2: filter_3, refstack_3: filter_3, refstack_4: filter_3}
+  mwcs_wlen: 2.4
+
+mwcs_dtt_3:
+  after: mwcs_3
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 3.2
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_3:
+  after: mwcs_dtt_3
+
+mwcs_4:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_4, refstack_2: filter_4, refstack_3: filter_4, refstack_4: filter_4}
+  mwcs_wlen: 2.4
+
+mwcs_dtt_4:
+  after: mwcs_4
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 3.2
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_4:
+  after: mwcs_dtt_4
+
+mwcs_5:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_5, refstack_2: filter_5, refstack_3: filter_5, refstack_4: filter_5}
+  mwcs_wlen: 2.143
+
+mwcs_dtt_5:
+  after: mwcs_5
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 3.071
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_5:
+  after: mwcs_dtt_5
+
+mwcs_6:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_6, refstack_2: filter_6, refstack_3: filter_6, refstack_4: filter_6}
+  mwcs_wlen: 1.875
+
+mwcs_dtt_6:
+  after: mwcs_6
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.938
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_6:
+  after: mwcs_dtt_6
+
+mwcs_7:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_7, refstack_2: filter_7, refstack_3: filter_7, refstack_4: filter_7}
+  mwcs_wlen: 1.667
+
+mwcs_dtt_7:
+  after: mwcs_7
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.833
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_7:
+  after: mwcs_dtt_7
+
+mwcs_8:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_8, refstack_2: filter_8, refstack_3: filter_8, refstack_4: filter_8}
+  mwcs_wlen: 1.5
+
+mwcs_dtt_8:
+  after: mwcs_8
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.75
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_8:
+  after: mwcs_dtt_8
+
+mwcs_9:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_9, refstack_2: filter_9, refstack_3: filter_9, refstack_4: filter_9}
+  mwcs_wlen: 1.364
+
+mwcs_dtt_9:
+  after: mwcs_9
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.682
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_9:
+  after: mwcs_dtt_9
+
+mwcs_10:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_10, refstack_2: filter_10, refstack_3: filter_10, refstack_4: filter_10}
+  mwcs_wlen: 1.25
+
+mwcs_dtt_10:
+  after: mwcs_10
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.625
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_10:
+  after: mwcs_dtt_10
+
+mwcs_11:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_11, refstack_2: filter_11, refstack_3: filter_11, refstack_4: filter_11}
+  mwcs_wlen: 1.154
+
+mwcs_dtt_11:
+  after: mwcs_11
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.577
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_11:
+  after: mwcs_dtt_11
+
+mwcs_12:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_12, refstack_2: filter_12, refstack_3: filter_12, refstack_4: filter_12}
+  mwcs_wlen: 1.071
+
+mwcs_dtt_12:
+  after: mwcs_12
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.535
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_12:
+  after: mwcs_dtt_12
+
+mwcs_13:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_13, refstack_2: filter_13, refstack_3: filter_13, refstack_4: filter_13}
+  mwcs_wlen: 1.0
+
+mwcs_dtt_13:
+  after: mwcs_13
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.5
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_13:
+  after: mwcs_dtt_13
+
+mwcs_14:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_14, refstack_2: filter_14, refstack_3: filter_14, refstack_4: filter_14}
+  mwcs_wlen: 0.882
+
+mwcs_dtt_14:
+  after: mwcs_14
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.441
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_14:
+  after: mwcs_dtt_14
+
+mwcs_15:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_15, refstack_2: filter_15, refstack_3: filter_15, refstack_4: filter_15}
+  mwcs_wlen: 0.789
+
+mwcs_dtt_15:
+  after: mwcs_15
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.394
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_15:
+  after: mwcs_dtt_15
+
+mwcs_16:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_16, refstack_2: filter_16, refstack_3: filter_16, refstack_4: filter_16}
+  mwcs_wlen: 0.682
+
+mwcs_dtt_16:
+  after: mwcs_16
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.341
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_16:
+  after: mwcs_dtt_16
+
+mwcs_17:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_17, refstack_2: filter_17, refstack_3: filter_17, refstack_4: filter_17}
+  mwcs_wlen: 0.6
+
+mwcs_dtt_17:
+  after: mwcs_17
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.3
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_17:
+  after: mwcs_dtt_17
+
+mwcs_18:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  via: {refstack_1: filter_18, refstack_2: filter_18, refstack_3: filter_18, refstack_4: filter_18}
+  mwcs_wlen: 0.5
+
+mwcs_dtt_18:
+  after: mwcs_18
+  dtt_lag: static
+  dtt_minlag: 0.0
+  dtt_width: 2.25
+  dtt_sides: both
+  dtt_mincoh: 0.8
+  dtt_maxdtt: 0.15
+
+mwcs_dtt_dvv_18:
+  after: mwcs_dtt_18
+
+data_sources:
+  - name: EarthScope
+    uri: "fdsn://https://service.earthscope.org"
+    network: "7J"
+    channels: "HHZ"
+
+stations:
+  # channel-level coordinates of 7J are 0,0 (station level is right); the lag
+  # windows are static, so the distance is not used
+  station_endpoint: "https://service.earthscope.org/fdsnws/station/1/query?network=7J&channel=HHZ&level=channel&starttime=2013-01-01&endtime=2016-01-01"
