@@ -22,6 +22,11 @@ the frequency dependence for depth (Bayesian, 2-D; not reproduced here).
   R2A have no HHZ before late 2014. **HHE is continuous Sep 2013 – Feb 2015 at
   all seven stations** (HHN at R1A, R2A, R2B in 2013). HHE is not a
   mislabelled vertical (3–20 Hz correlation with HHZ −0.45 to +0.30).
+  Checked too: every quality code (B, D, R, Q, M: identical, only M exists),
+  no other channel or location code (only HH[ZNE], location 00), no other
+  network for these stations (the nearby YE PIC1–4 are a different vault test).
+  Days also have gaps within them: coverage above is from one 10-min window
+  every 5 days.
 - So with ZZ (this file) the paper pair CE1:R2C has no 2014 summer; only
   R1B–R2B covers it. **Not done here, open to anyone:** the same recipe on EE
   (`components_to_compute: "EE"`, channels `HHE`), Sep 2013 – Feb 2015, all
