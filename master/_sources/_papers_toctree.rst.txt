@@ -17,4 +17,5 @@
    2021 — Lindner et al. 🐍 <auto_papers/2021_Lindner_Zugspitze/index>
    2022 — Wang et al. <auto_papers/2022_Wang_Hikurangi/index>
    2023 — Yates et al. <auto_papers/2023_Yates_ClusteringCCFs/index>
+   2024 — Lee et al. 🐍 <auto_papers/2024_Lee_AxialSeamount/index>
    2024 — Yates et al. <auto_papers/2024_Yates_RuapehuSnow/index>

@@ -1,7 +1,7 @@
 Papers
 ======
 
-15 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+16 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -126,6 +126,14 @@ Papers
      - —
      - ✅
      - ❌
+   * - :doc:`Lee et al. (2024) <auto_papers/2024_Lee_AxialSeamount/index>` 🐍, *GRL*
+
+       Relative seismic velocity variations at Axial Seamount observed with ambient seismic noise capture transition point in volcanic inflation
+     - Axial Seamount, Juan de Fuca Ridge (offshore, OOI cabled array) (OO)
+     - paper, recommended
+     - —
+     - ✅
+     - ✅
    * - :doc:`Yates et al. (2024) <auto_papers/2024_Yates_RuapehuSnow/index>`, *JGR Solid Earth*
 
        Seasonal Snow Cycles and Their Possible Influence on Seismic Velocity Changes and Eruptive Activity at Ruapehu Volcano, New Zealand
