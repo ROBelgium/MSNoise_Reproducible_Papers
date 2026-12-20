@@ -1,7 +1,7 @@
 Papers
 ======
 
-14 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+15 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -85,6 +85,14 @@ Papers
      - paper
      - —
      - ❌
+     - ❌
+   * - :doc:`James et al. (2019) <auto_papers/2019_James_PokerFlat/index>` 🐍, *JGR-ES*
+
+       Insights into permafrost and seasonal active-layer dynamics from ambient seismic noise monitoring
+     - Poker Flat, Alaska (permafrost) (7J)
+     - paper
+     - —
+     - ✅
      - ❌
    * - :doc:`Yates et al. (2019) <auto_papers/2019_Yates_WhiteIsland/index>`, *GRL*
 
