@@ -1,0 +1,21 @@
+journal_abbrev: GRL
+region: Zugspitze, German/Austrian Alps (permafrost)
+network: BW
+short_description: "Seasonal freeze-thaw dv/v of permafrost rock from single-station cross-component correlations (cable-car noise, 2-8 Hz), 2006-2026"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: false
+validated: true
+
+projects:
+  - file: project_paper_l4.yaml
+    variant: paper
+    site: l4
+    validated_with: "2.0.0a1.dev (master after #835), 2026-12-20; LMU FDSN, every 2nd day 07-13 UTC, 25 Hz"
+    result: "Mark L4-3D epoch 2006-2017: seasonal cycle fast Jan-Apr, slow Jun-Oct; 0.6-1.6 % peak-to-peak (2-8 Hz, 0.3-3 s: 0.8 %); trend 0.00 ± 0.03 %/yr"
+  - file: project_paper_trillium.yaml
+    variant: paper
+    site: trillium
+    validated_with: "2.0.0a1.dev (master after #835), 2026-12-20; LMU FDSN, every 2nd day 07-13 UTC, 25 Hz"
+    result: "Trillium Compact epoch 2019-2026 (new site): 2-8 Hz, 0.3-1.5 s: 3.1 % peak-to-peak (paper: ~3 %), trend -0.15 %/yr (paper: ~-0.1 %/yr over 2006-2021)"

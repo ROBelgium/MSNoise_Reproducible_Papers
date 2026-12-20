@@ -1,0 +1,16 @@
+journal_abbrev: GRL
+region: Poker Flat, Alaska (permafrost)
+network: 7J
+short_description: "Seasonal dv/v of the active layer from buried posthole sensors: fixed reference vs accumulated adjacent stacks vs MSNoise least-squares reconstruction"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: false
+validated: true
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (master after #835), 2026-12-20; EarthScope, 7J HHZ resampled to 50 Hz, 1048 station-days"
+    result: "Archive partial (paper pair CE1:R2C has no 2014 data). R2B–R2C 5–10 Hz freeze-back Sep 2014 → Mar 2015: −11 % → +2 % (fixed reference; stretching = MWCS), cf. +3/−8 % in James et al. 2019. MSNoise reconstruction of the adjacent-stack measurements matches within ~1 % without drift correction; James-style accumulation needs it. 13–17 Hz: fixed-reference MWCS cycle-skips, as in the paper."

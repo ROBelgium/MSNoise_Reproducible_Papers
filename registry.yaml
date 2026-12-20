@@ -230,6 +230,48 @@ papers:
     result: '0.5–0.9 Hz: MWCS −0.17 ± 0.04 %, stretching and WCT −0.13 ± 0.03 %, τ
       ≈ 490–530 d; errors 1.4–3.4× smaller than the paper run; 0.3–0.7 Hz seasonal
       0.01–0.03 %'
+- id: 2017_James_PokerFlat
+  title: Improved moving window cross-spectral analysis for resolving large temporal
+    seismic velocity changes in permafrost
+  authors:
+  - James, S. R.
+  - Knox, H. A.
+  - Abbott, R. E.
+  - Screaton, E. J.
+  year: 2017
+  doi: 10.1002/2016GL072468
+  journal: Geophysical Research Letters
+  journal_abbrev: GRL
+  volume: 44
+  pages: 4018-4026
+  network: 7J
+  region: Poker Flat, Alaska (permafrost)
+  period:
+  - '2013-09-18'
+  - '2015-06-18'
+  components:
+  - ZZ
+  cc_types: []
+  n_filters: 2
+  short_description: 'Seasonal dv/v of the active layer from buried posthole sensors:
+    fixed reference vs accumulated adjacent stacks vs MSNoise least-squares reconstruction'
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: false
+  validated: true
+  data_source: fdsn://https://service.earthscope.org
+  projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: '2.0.0a1.dev (master after #835), 2026-12-20; EarthScope, 7J HHZ
+      resampled to 50 Hz, 1048 station-days'
+    result: 'Archive partial (paper pair CE1:R2C has no 2014 data). R2B–R2C 5–10 Hz
+      freeze-back Sep 2014 → Mar 2015: −11 % → +2 % (fixed reference; stretching =
+      MWCS), cf. +3/−8 % in James et al. 2019. MSNoise reconstruction of the adjacent-stack
+      measurements matches within ~1 % without drift correction; James-style accumulation
+      needs it. 13–17 Hz: fixed-reference MWCS cycle-skips, as in the paper.'
 - id: 2018_Hable_RHUMRUM
   title: 'Clock errors in land and ocean bottom seismograms: high-accuracy estimates
     from multiple-component noise cross-correlations'
@@ -396,6 +438,53 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+- id: 2021_Lindner_Zugspitze
+  title: Seasonal Freeze-Thaw Cycles and Permafrost Degradation on Mt. Zugspitze (German/Austrian
+    Alps) Revealed by Single-Station Seismic Monitoring
+  authors:
+  - Lindner, F.
+  - Wassermann, J.
+  - Igel, H.
+  year: 2021
+  doi: 10.1029/2021GL094659
+  journal: Geophysical Research Letters
+  journal_abbrev: GRL
+  volume: 48
+  pages: e2021GL094659
+  network: BW
+  region: Zugspitze, German/Austrian Alps (permafrost)
+  period:
+  - '2006-02-10'
+  - '2017-08-10'
+  components:
+  - EN
+  - EZ
+  - NZ
+  cc_types: []
+  n_filters: 3
+  short_description: Seasonal freeze-thaw dv/v of permafrost rock from single-station
+    cross-component correlations (cable-car noise, 2-8 Hz), 2006-2026
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: false
+  validated: true
+  data_source: fdsn://https://erde.geophysik.uni-muenchen.de
+  projects:
+  - file: project_paper_l4.yaml
+    variant: paper
+    site: l4
+    validated_with: '2.0.0a1.dev (master after #835), 2026-12-20; LMU FDSN, every
+      2nd day 07-13 UTC, 25 Hz'
+    result: 'Mark L4-3D epoch 2006-2017: seasonal cycle fast Jan-Apr, slow Jun-Oct;
+      0.6-1.6 % peak-to-peak (2-8 Hz, 0.3-3 s: 0.8 %); trend 0.00 ± 0.03 %/yr'
+  - file: project_paper_trillium.yaml
+    variant: paper
+    site: trillium
+    validated_with: '2.0.0a1.dev (master after #835), 2026-12-20; LMU FDSN, every
+      2nd day 07-13 UTC, 25 Hz'
+    result: 'Trillium Compact epoch 2019-2026 (new site): 2-8 Hz, 0.3-1.5 s: 3.1 %
+      peak-to-peak (paper: ~3 %), trend -0.15 %/yr (paper: ~-0.1 %/yr over 2006-2021)'
 - id: 2022_Wang_Hikurangi
   title: Temporal velocity variations in the northern Hikurangi margin and the relation
     to slow slip

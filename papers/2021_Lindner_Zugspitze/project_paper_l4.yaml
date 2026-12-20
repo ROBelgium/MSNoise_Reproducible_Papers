@@ -1,0 +1,141 @@
+msnoise_project_version: 1
+# Lindner, Wassermann & Igel (2021) - Geophys. Res. Lett. 48, e2021GL094659
+# doi:10.1029/2021GL094659 - BW.ZUGS (Schneefernerhaus, Zugspitze, 2650 m)
+# Paper: single-station cross-components EN, EZ, NZ, 2-8 Hz, cable-car noise,
+# ~3 % seasonal dv/v and ~-0.1 %/yr over 2006-2021 (permafrost degradation).
+# Sensor epochs: Mark L4-3D (EH?) 2006-02 - 2017-08; CMG-3T 2017-08 - 2018-12;
+# Trillium Compact (HH?) from 2019-04, about 60 m away. One project per epoch
+# (the channel names and the site change): this file: Mark L4-3D, EH?, 2006-02-10 - 2017-08-10.
+# Here: 2-8 Hz and sub-bands 2-4 / 4-8 Hz; stretching in 0.3-1.5, 1.5-3, 0.3-3
+# and 3-10 s; 10-min windows; 30-day stacks every 2 days; fixed reference.
+# Validated on every 2nd day, 07-13 UTC (cable-car hours); this file uses
+# every day, all day.
+
+global_1:
+  startdate: "2006-02-10"
+  enddate: "2017-08-10"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 25.0
+  preprocess_lowpass: 10.0
+  preprocess_highpass: 0.5
+  preprocess_components: "E,N,Z"
+  remove_response: "N"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 25.0
+  maxlag: 20.0
+  corr_duration: 600.0
+  time_norm_before_whiten: 3.0
+  time_norm_after_whiten: 0.0
+  whitening: "A"
+  components_to_compute: ""
+  components_to_compute_single_station: "EN,EZ,NZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 2.0
+  freqmax: 8.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+filter_2:
+  after: cc_1
+  freqmin: 2.0
+  freqmax: 4.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+filter_3:
+  after: cc_1
+  freqmin: 4.0
+  freqmax: 8.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+stack_1:
+  after: [filter_1, filter_2, filter_3]
+  mov_stack: "(('30D','2D'),)"
+
+refstack_1:
+  after: [filter_1, filter_2, filter_3, stack_1]
+  ref_begin: "2008-01-01"
+  ref_end: "2016-12-31"
+
+# 0.3-1.5 s
+stretching_1:
+  after: refstack_1
+  stretching_lag: static
+  stretching_ac_minlag: 0.3
+  stretching_minlag: 0.3
+  stretching_width: 1.2
+  stretching_sides: both
+  stretching_max: 0.08
+  stretching_nsteps: 1601
+
+stretching_dvv_1:
+  after: stretching_1
+  dvv_quality_min: 0.3
+
+# 1.5-3 s
+stretching_2:
+  after: refstack_1
+  stretching_lag: static
+  stretching_ac_minlag: 1.5
+  stretching_minlag: 1.5
+  stretching_width: 1.5
+  stretching_sides: both
+  stretching_max: 0.08
+  stretching_nsteps: 1601
+
+stretching_dvv_2:
+  after: stretching_2
+  dvv_quality_min: 0.3
+
+# 0.3-3 s
+stretching_3:
+  after: refstack_1
+  stretching_lag: static
+  stretching_ac_minlag: 0.3
+  stretching_minlag: 0.3
+  stretching_width: 2.7
+  stretching_sides: both
+  stretching_max: 0.08
+  stretching_nsteps: 1601
+
+stretching_dvv_3:
+  after: stretching_3
+  dvv_quality_min: 0.3
+
+# 3-10 s (late coda)
+stretching_4:
+  after: refstack_1
+  stretching_lag: static
+  stretching_ac_minlag: 3.0
+  stretching_minlag: 3.0
+  stretching_width: 7.0
+  stretching_sides: both
+  stretching_max: 0.08
+  stretching_nsteps: 1601
+
+stretching_dvv_4:
+  after: stretching_4
+  dvv_quality_min: 0.3
+
+data_sources:
+  - name: LMU
+    uri: "fdsn://https://erde.geophysik.uni-muenchen.de"
+    network: "BW"
+    channels: "EH?"
+
+stations:
+  station_endpoint: "https://erde.geophysik.uni-muenchen.de/fdsnws/station/1/query?network=BW&station=ZUGS&channel=EH?&level=channel&starttime=2006-02-10&endtime=2017-08-10"
