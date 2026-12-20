@@ -1,0 +1,126 @@
+msnoise_project_version: 1
+# James, Knox, Abbott & Screaton (2017) - Geophys. Res. Lett. 44, 4018-4026, doi:10.1002/2016GL072468
+# James, Knox, Abbott, Panning & Screaton (2019) - J. Geophys. Res. Earth Surf. 124, doi:10.1029/2019JF005051
+# Poker Flat Research Range, Alaska: 7 Trillium Compact Posthole in the active layer/permafrost,
+#   network 7J (2013-2015), doi:10.7914/SN/7J_2013. Station pairs 30-80 m apart.
+# Paper (2017): ZZ, 13-17 Hz, MWCS 1 s windows, lags 0.2-1.7 s; fixed ref (1-15 Jan 2014)
+#   fails (cycle skipping); "moving reference": each stack against the previous adjacent stack,
+#   measurements accumulated, then a linear drift correction -> 5-10 % summer drop
+#   (abstract: frozen/thawed changes "> 75 %").
+# Paper (2019): +3 % / -8 % seasonal, adjacent stacks accumulated, linear drift correction.
+# Archive coverage (EarthScope, Dec 2026) is partial: R1B from 2014-02, R2B from 2014-05,
+#   R2C from 2014-09, CE1/R1A/R1C from late 2014; R2A none. The paper pair CE1:R2C lacks 2014.
+# Here: fixed winter reference + rolling reference with MSNoise reconstruction (least-squares
+#   inversion of the rolling-reference and moving-stack operators) instead of accumulation.
+
+global_1:
+  startdate: "2013-09-18"
+  enddate: "2015-06-18"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 50.0
+  preprocess_lowpass: 20.0
+  preprocess_highpass: 1.0
+  preprocess_components: "Z"
+  remove_response: "N"          # identical sensors
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 50.0
+  maxlag: 5.0
+  corr_duration: 1800.0
+  time_norm_before_whiten: 3.0   # paper: temporal normalisation 3 x RMS
+  time_norm_after_whiten: 0.0
+  whitening: "A"
+  components_to_compute: "ZZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 13.0
+  freqmax: 17.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_2:
+  after: cc_1
+  freqmin: 5.0
+  freqmax: 10.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+stack_1:
+  after: [filter_1, filter_2]
+  mov_stack: "(('2D','1D'),('10D','1D'))"
+
+# Fixed reference: frozen winter, most stations present
+refstack_1:
+  after: [filter_1, filter_2, stack_1]
+  ref_begin: "2014-12-15"
+  ref_end: "2015-01-31"
+
+# Fixed reference 2: November 2014 (refrozen; only period shared by R1B-R2B outside summer)
+refstack_3:
+  after: [filter_1, filter_2, stack_1]
+  ref_begin: "2014-11-01"
+  ref_end: "2014-11-30"
+
+# Rolling reference: stacks 20-10 days earlier (adjacent 10-day window), reconstructed
+refstack_2:
+  after: [filter_1, filter_2, stack_1]
+  ref_begin: "-20D"
+  ref_end: "-10D"
+
+# James et al. "moving reference": the adjacent stack, 10 days earlier (10D stacks, non-overlapping)
+refstack_4:
+  after: [filter_1, filter_2, stack_1]
+  ref_begin: "-10D"
+  ref_end: "-10D"
+
+mwcs_1:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  mwcs_wlen: 1.0
+  mwcs_step: 0.1
+
+mwcs_dtt_1:
+  after: mwcs_1
+  dtt_lag: static
+  dtt_minlag: 0.2
+  dtt_width: 1.5
+  dtt_sides: both
+  dtt_mincoh: 0.65
+  dtt_maxdtt: 0.3
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+
+stretching_1:
+  after: [refstack_1, refstack_2, refstack_3, refstack_4]
+  stretching_lag: static
+  stretching_minlag: 0.2
+  stretching_ac_minlag: 0.2
+  stretching_width: 1.5
+  stretching_sides: both
+  stretching_max: 0.3
+  stretching_nsteps: 1201
+
+stretching_dvv_1:
+  after: stretching_1
+  dvv_quality_min: 0.3
+
+data_sources:
+  - name: EarthScope
+    uri: "fdsn://https://service.earthscope.org"
+    network: "7J"
+    channels: "HHZ"
+
+stations:
+  # channel-level coordinates of 7J are 0,0 (station level is right); the lag
+  # windows are static, so the distance is not used
+  station_endpoint: "https://service.earthscope.org/fdsnws/station/1/query?network=7J&channel=HHZ&level=channel&starttime=2013-01-01&endtime=2016-01-01"

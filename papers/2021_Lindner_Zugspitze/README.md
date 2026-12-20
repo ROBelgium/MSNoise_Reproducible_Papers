@@ -1,0 +1,44 @@
+# Lindner, Wassermann & Igel (2021) — permafrost on the Zugspitze, one station
+
+**Full title:** Seasonal Freeze-Thaw Cycles and Permafrost Degradation on Mt. Zugspitze (German/Austrian Alps) Revealed by Single-Station Seismic Monitoring
+**DOI:** [10.1029/2021GL094659](https://doi.org/10.1029/2021GL094659)
+**Journal:** Geophysical Research Letters, 48(18), e2021GL094659
+
+## Summary
+
+BW.ZUGS sits in permafrost rock at the Schneefernerhaus (2650 m), below the
+summit of the Zugspitze. Cable cars and the building make noise at 2–8 Hz.
+Correlating the station's own components (EN, EZ, NZ) over 15 years
+(2006–2021), the paper finds a seasonal velocity change of about 3 %, fast
+when the rock is frozen, and a decrease of about 0.1 %/yr, read as
+permafrost degradation.
+
+## Network & stations
+
+- **BW** (BayernNetz, LMU, [10.7914/SN/BW](https://doi.org/10.7914/SN/BW)): ZUGS
+- Epochs: Mark L4-3D (EH?) 2006-02 – 2017-08; Güralp CMG-3T (HH?) 2017-08 –
+  2018-12; Trillium Compact (HH?) from 2019-04, about 60 m away.
+- One project per epoch (the channel names and the site change):
+  `project_paper_l4.yaml` (2006-02-10 – 2017-08-10) and
+  `project_paper_trillium.yaml` (2019-04-10 – 2026-12-18, beyond the paper).
+
+## Processing notes
+
+- Single-station EN, EZ, NZ; 25 Hz; 10-min windows; no response removal (the
+  same sensor on both components); 2–8 Hz and sub-bands 2–4 / 4–8 Hz.
+- 30-day stacks every 2 days; fixed reference per epoch (2008–2016, 2020–2025).
+- Stretching in 0.3–1.5, 1.5–3, 0.3–3 and 3–10 s (the paper: wavelet cross-spectrum).
+- Validated on every second day, 07–13 UTC (cable-car hours); the files use every day, all day.
+- Notebook: `notebooks/nb_zugspitze_seasons.pct.py`
+
+## Status
+
+- The seasonal cycle is reproduced in both epochs: fast January–April, slow
+  June–October.
+- Trillium epoch (2019–2026, new site): 2–8 Hz, 0.3–1.5 s, 3.1 % peak-to-peak
+  (single pairs up to 3.5 %), trend −0.15 %/yr (−0.07 to −0.18 %/yr across
+  windows). Matches the paper's ~3 % and ~−0.1 %/yr.
+- L4 epoch (2006–2017): 0.6–1.6 % peak-to-peak (2–8 Hz, 0.3–3 s: 0.8 %); no
+  trend (within ±0.03 %/yr). The paper's 15-year trend spans the sensor
+  changes and the 2019 move, which separate fixed references cannot bridge.
+- The late coda (3–10 s) changes by 0.2–0.3 % only.
