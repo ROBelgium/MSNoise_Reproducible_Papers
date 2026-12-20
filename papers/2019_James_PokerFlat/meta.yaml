@@ -1,0 +1,16 @@
+journal_abbrev: JGR-ES
+region: Poker Flat, Alaska (permafrost)
+network: 7J
+short_description: "Seasonal active-layer dv/v in 18 bands 3-30 Hz from buried posthole sensors: adjacent-stack references reconstructed by MSNoise vs a fixed winter reference"
+msnoise_version_min: 2.0.0
+levels_available: []
+data_open: true
+uses_msnoise: true
+validated: false
+
+projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: "2.0.0a1.dev (master after #839), 2026-12-20; EarthScope, 7J HHZ at 125 Hz"
+    result: "Partial. EarthScope holds HHZ only from mid-2014 (R1B, R2B) or Dec 2014 (CE1, R1C, R2C); HHE is continuous Sep 2013 - Feb 2015 for all stations (not run here). ZZ: summer 2014 only on R1B-R2B. Seasonal direction reproduced (thaw: 7-8 and 12 Hz -9 to -19 %; freeze-back R2B-R2C 6-8 and 13-15 Hz +8 to +34 %), band-by-band amplitudes not: signs flip between neighbouring bands, errors 3-15 %. Fixed winter reference: MWCS fails in September in 12 of 18 bands."

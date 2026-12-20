@@ -136,3 +136,35 @@ Fast in winter and spring (January–April), slow in summer and autumn
 layer of the rock. The signal lives in the early coda; the late coda
 (3–10 s) changes little.
 """
+
+# %% [markdown]
+"""
+## 3 · The wavelet, band by band
+
+One wavelet transform (2–8 Hz), and several dv/v steps reading the same
+dt/t: the whole band (median, and the default weighted median), and 2–3,
+3–5, 5–8 Hz. The weighted median favours the high frequencies (more cycles
+in the window, smaller errors); here they change least.
+"""
+
+# %%
+WWIN = {"wavelet_dtt_1": "0.3–3 s", "wavelet_dtt_2": "1–10 s"}
+WAGG = {"wavelet_dtt_dvv_1": "2–8 Hz median", "wavelet_dtt_dvv_2": "2–8 Hz wmedian",
+        "wavelet_dtt_dvv_3": "2–3 Hz", "wavelet_dtt_dvv_4": "3–5 Hz", "wavelet_dtt_dvv_5": "5–8 Hz"}
+rows = []
+for r in project.list("wavelet_dtt_dvv"):
+    ln = r.lineage_names
+    w = next((v for k, v in WWIN.items() if k in ln), None)
+    a = next((v for k, v in WAGG.items() if k in ln), None)
+    if w is None or a is None:
+        continue
+    for comp in COMPS:
+        ds = r.get_dvv_pairs("SC", comp, MS)
+        if ds is None:
+            continue
+        s = ds["dvv"].isel(pair=0).to_series()
+        s.index = pd.to_datetime(s.index)
+        if s.notna().sum() > 100:
+            rows.append(dict(window=w, dvv=a, comp=comp, seasonal_pp=seasonal(s)[1]))
+W = pd.DataFrame(rows)
+print(W.pivot_table(index="dvv", columns="window", values="seasonal_pp", aggfunc="median").round(2))
