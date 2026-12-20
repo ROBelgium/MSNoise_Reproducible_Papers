@@ -50,5 +50,10 @@ permafrost degradation.
   also on the old sensor. Over 2–8 Hz the median gives 0.30 % (stretching
   0.34 %) and the weighted median 0.18 %: its 1/ERR² weights put 90 % of the
   weight on 4–8 Hz.
+- MSNoise ≥ #837 writes the dv/v per octave (`dvv_oct` in the per-pair
+  file) and the amplitude of each octave over the others (`oct_gain`), and
+  logs a "dv/v depends on frequency" warning on the 2–8 Hz sets. Within each
+  epoch, 1–10 s: 2–4 Hz varies 2.0–3.9× more than 4–8 Hz (coherence
+  0.7–0.9). `dvv_freq_agg: octave` weights both octaves equally.
 - Single-station pairs start their lag window at `*_ac_minlag` (5 s by
   default), not `*_minlag`: both are set in these files.
