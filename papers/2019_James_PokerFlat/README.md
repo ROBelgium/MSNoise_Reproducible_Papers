@@ -16,6 +16,9 @@ the frequency dependence for depth (Bayesian, 2-D; not reproduced here).
 
 ## Network & stations
 
+![Stations](figures/stations.png)
+
+
 - **7J** (2013–2015, [10.7914/SN/7J_2013](https://doi.org/10.7914/SN/7J_2013)), EarthScope.
 - **Channels in the archive (checked Dec 2026, one 10-min window every 5 days):**
   HHZ only from mid-2014 (R1B, R2B) or Dec 2014 (CE1, R1C, R2C); R1A and
@@ -47,6 +50,7 @@ the frequency dependence for depth (Bayesian, 2-D; not reproduced here).
 - MSNoise computes every stack × reference combination (refstack_2 on the
   10-day stacks, …): read the matched ones (`stack_N/refstack_N`) and
   `refstack_4`.
+- Notebook: `notebooks/nb_bands.pct.py` (thaw, band × stack table, freeze-back vs fixed reference).
 - `msnoise config check` flags the 3–5 Hz bands: a ±10 % band in a window
   that fits 0.2–2.0 s holds 1.4–2.4 independent frequencies (cycle skips,
   dv/v biased low). This applies to the paper's set-up too.

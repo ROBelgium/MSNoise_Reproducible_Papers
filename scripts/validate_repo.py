@@ -119,6 +119,18 @@ for kind in KINDS:
         elif f.stat().st_size > limit:
             errors.append(f"{rel}: {f.stat().st_size / 1e6:.1f} MB, above {limit / 1e6:.0f} MB")
 
+# README figures (kept in git history forever): small and few
+IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+for kind in KINDS:
+    for d in sorted((ROOT / kind).glob("*/figures")) if (ROOT / kind).exists() else []:
+        imgs = [f for f in d.iterdir() if f.suffix.lower() in IMG_EXT]
+        if len(imgs) > 5:
+            errors.append(f"{d.relative_to(ROOT)}: {len(imgs)} images, at most 5")
+        for f in imgs:
+            if f.stat().st_size > 300e3:
+                errors.append(f"{f.relative_to(ROOT)}: {f.stat().st_size / 1e3:.0f} kB, "
+                              f"above 300 kB (smaller width, fewer colours)")
+
 if errors:
     print("\nERRORS:")
     for e in errors:

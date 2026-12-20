@@ -65,6 +65,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       response_path:
         type: string
         description: Instrument correction file(s) location (path relative to db.ini), defaults to './inventory', i.e. a subfolder
@@ -132,6 +140,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       cc_sampling_rate:
         type: number
         description: Sampling rate the data are brought to (Hz), the rate of the cross-correlation.
@@ -210,6 +226,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       cc_sampling_rate:
         type: number
         description: Sampling rate of the cross-correlation (Hz). Must equal preprocess.cc_sampling_rate.
@@ -372,6 +396,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       freqmin:
         type: number
         description: Low corner of the band (Hz). The CCFs are whitened and filtered in this band; MWCS / wavelet bands must
@@ -407,6 +439,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       stack_method:
         type: string
         enum:
@@ -465,6 +505,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       ref_begin:
         type: string
         description: 'Start of REF period. Absolute date (YYYY-MM-DD) OR, for a rolling reference, a negative integer (windows:
@@ -524,6 +572,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       freqmin:
         type: number
         description: 'Low end of the band (Hz) in which MWCS fits the cross-spectrum phase. Empty (default): the filter''s
@@ -574,6 +630,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       dtt_minlag:
         type: number
         description: 'Start of the lag window (s) for station pairs: with ``dtt_lag`` = dynamic (default), the margin after
@@ -636,6 +700,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       dvv_split_pair_type:
         type: string
         enum:
@@ -729,6 +801,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       stretching_minlag:
         type: number
         description: 'Start of the lag window (s) for station pairs: with ``stretching_lag`` = dynamic (default), the margin
@@ -785,6 +865,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       dvv_split_pair_type:
         type: string
         enum:
@@ -861,6 +949,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       wct_freqmin:
         type: number
         description: 'Low end of the wavelet band (Hz). Empty (default): the filter''s freqmin. Inside the filter band.'
@@ -916,6 +1012,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       wct_dtt_freqmin:
         type: number
         description: 'Low end (Hz) of the band where dv/v is computed from the WCT. Empty (default): wct_freqmin.'
@@ -989,6 +1093,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       dvv_freqmin:
         type: number
         description: 'Lower frequency bound (Hz) for dv/v extraction from the WCT-DTT output. Empty (default): wct_dtt_freqmin.
@@ -1082,6 +1194,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       psd_components:
         type: string
         description: Components to process for PSD, defaults to [E,N,Z], but can be any comma separated list (e.g. 'Z,E,N')
@@ -1127,6 +1247,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       psd_rms_frequency_ranges:
         type: string
         description: Specify the frequency bounds (in Hz) to compute the RMS from PSDs
@@ -1147,6 +1275,14 @@ patternProperties:
         - type: array
           items:
             type: string
+      via:
+        type: object
+        additionalProperties:
+          oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       amp_components:
         type: string
         description: 'Components to process, comma separated (e.g. ''Z'' or ''E,N,Z''): last letter of the channel code.'

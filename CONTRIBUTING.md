@@ -55,6 +55,7 @@ MSNoise_Reproducible_Papers/
 | `citation.bib` | manual | BibTeX entry |
 | `meta.yaml` | manual | Display fields: `journal_abbrev`, `region`, `network`, `short_description`, `msnoise_version_min`, `levels_available`, `data_open`, `uses_msnoise`, `validated`, `projects` (one entry per project file: `file`, `variant` paper/recommended, `site`, optional `validated_with`, `result`) |
 | `README.md` | manual | Paper summary, network/period, processing notes, data access |
+| `figures/` | the notebook or a script next to them | (optional) Up to 5 images shown in the README (station map, key results), ≤ 300 kB each (git keeps every version). Our own runs, never copies of the paper's figures; caption with MSNoise version and run date |
 | `registry.yaml` | `update_registry.py` | Machine-readable index aggregated from `citation.bib` + project files + `meta.yaml` (papers) and `meta.yaml` + project files (examples) |
 | `README.md` (root) | `update_readme.py` | Papers table with emoji flags |
 

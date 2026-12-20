@@ -35,6 +35,12 @@ permafrost degradation.
 
 ## Status
 
+![Seasonal dv/v, stretching, both sensor epochs](figures/zugs_seasonal_stretching.png)
+![Wavelet: band aggregations and octaves](figures/zugs_wavelet_octaves.png)
+
+*MSNoise 2.0.0a1.dev, runs of 2026-12-19/20; scripts in `figures/` (paths to adapt). Not the paper's figures: same quantities, our runs.*
+
+
 - The seasonal cycle is reproduced in both epochs: fast January–April, slow
   June–October.
 - Trillium epoch (2019–2026, new site): 2–8 Hz, 0.3–1.5 s, 3.1 % peak-to-peak

@@ -17,6 +17,9 @@ contrast of frozen and thawed soil velocities, not a measured dv/v.)
 
 ## Network & stations
 
+![Stations](figures/stations.png)
+
+
 - **7J** (2013–2015, [10.7914/SN/7J_2013](https://doi.org/10.7914/SN/7J_2013)), HHZ at EarthScope.
 - **Channels in the archive (checked Dec 2026):** HHZ only from mid-2014
   (R1B, R2B) or Dec 2014 (CE1, R1C, R2C), R1A/R2A late 2014, R2A none here;
@@ -39,6 +42,11 @@ contrast of frozen and thawed soil velocities, not a measured dv/v.)
   reconstruction, on the same measurements.
 
 ## Status
+
+![Freeze-back: fixed reference vs accumulation vs MSNoise reconstruction](figures/james2017_freeze_back.png)
+
+*MSNoise 2.0.0a1.dev, runs of 2026-12-19/20; scripts in `figures/` (paths to adapt). Not the paper's figures: same quantities, our runs.*
+
 
 - R2B–R2C 5–10 Hz, Sep 2014 → Mar 2015: −11 % → +2 % with a fixed reference
   (stretching and MWCS agree), consistent with the 2019 amplitudes.

@@ -10,6 +10,7 @@ The generated schema validates:
   - Per-category: known keys, types, and enum values where defined
   - Special top-level keys: data_sources (list), stations (object)
   - after: string or list of strings (cross-references not validated)
+  - via: {parent: step or [steps]} link scopes
 """
 import csv
 import io
@@ -96,7 +97,18 @@ def category_schema(rows: list[dict]) -> dict:
                 {"type": "string"},
                 {"type": "array", "items": {"type": "string"}},
             ]
-        }
+        },
+        # link scopes: {parent: step or [steps]}, the link from parent is
+        # used only in lineages through one of these steps
+        "via": {
+            "type": "object",
+            "additionalProperties": {
+                "oneOf": [
+                    {"type": "string"},
+                    {"type": "array", "items": {"type": "string"}},
+                ]
+            },
+        },
     }
     for row in rows:
         name = row["name"].strip()
