@@ -141,12 +141,17 @@ master and must match their <code class="docutils literal notranslate"><span cla
 <td><p>YV — La Réunion, western Indian Ocean (offshore and onshore)</p></td>
 <td><p>5 OBS and 4 land stations, Z and horizontals, one year; OBS drift, an OBS clock jump and a land station losing its GPS timing, from get_clock and get_clock_jumps — <em>Land references ETAN, SGIL, STPI agree within ±0.05 ms/day; MAID flagged by the reference check (drift from mid-June 2013, ~1.5 ms/day); RR06 drifts ~1.1 ms/day; RR07 jump −0.9 s on 2013-06-08; RR05, RR17, RR25 flat</em></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2019_Ridgecrest">Ridgecrest 2019: dv/v across a large earthquake, two references</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2014_Vatnajokull_SourceLocation">Vatnajökull 2014–2015: locating noise sources from daily CCFs (Bárðarbunga dyke, Holuhraun eruption)</a></p></td>
+<td><p>case study</p></td>
+<td><p>Z7 — Vatnajökull, Bárðarbunga and Holuhraun, Iceland</p></td>
+<td><p>22 Cambridge stations, May 2014 – Oct 2015, daily ZZ CCFs in 3 bands, 2-D back-projection (MSNoiseResult.locate): the dyke path in Aug 2014 and the eruption site Sep 2014 – Feb 2015, gone after the eruption — <em>Sep 2014 – Feb 2015: daily peaks at 64.85–64.89 N, 16.80–16.84 W in all bands (68 % of days within 3–6 km), the Holuhraun eruption site; 17–23 Aug 2014 (1–4 Hz): 64.51–64.66 N, 16.86–17.24 W, then north to 64.8–64.9 N by 26–29 Aug, along the dyke; gone from March 2015. Outside the eruption, 0.5–1 Hz peaks on the eastern grid edge (distant sources); a stable 4–8 Hz peak at 64.90 N, 16.37 W in Mar–Oct 2015 (not identified).</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2019_Ridgecrest">Ridgecrest 2019: dv/v across a large earthquake, two references</a></p></td>
 <td><p>case study</p></td>
 <td><p>CI — Ridgecrest, California</p></td>
 <td><p>5 stations near the M7.1 rupture; pre-event and late references; MWCS, stretching and WCT — <em>WCT vs October ref: −0.7 % mid-July, ~0 by early August; vs pre-event ref −1.3 % then −0.4/−0.5 %; the two curves differ by ~0.45 % throughout</em></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/test_ridgecrest_2sta">Test: 2 stations, 8 days (Ridgecrest, before the earthquakes)</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/test_ridgecrest_2sta">Test: 2 stations, 8 days (Ridgecrest, before the earthquakes)</a></p></td>
 <td><p>test</p></td>
 <td><p>CI — Ridgecrest, California</p></td>
 <td><p>Whole workflow in ~2 min (59 MB); dv/v compared weekly with expected_dvv.csv — <em>dv/v within ±0.05 % every day (MWCS, stretching, WCT): quiet period</em></p></td>
@@ -167,7 +172,7 @@ master and must match their <code class="docutils literal notranslate"><span cla
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Thomas Lecocq.
-      <span class="lastupdated">Last updated on 2026-12-21 11:47.
+      <span class="lastupdated">Last updated on 2026-12-21 20:19.
       </span></p>
   </div>
 
@@ -189,8 +194,8 @@ master and must match their <code class="docutils literal notranslate"><span cla
    
   
   <p class="mrp-build">Built from commit
-    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/e227b22dbde19c30f631272a6a272f3be4654bd0">e227b22d</a>
-    with MSNoise 2.0.0a3.dev156+g6f968803e.</p>
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/6cc948ebf33be0f78c7fbac2fb8485dcc07956be">6cc948eb</a>
+    with MSNoise 2.0.0a3.dev163+g115969937.</p>
   
 
 

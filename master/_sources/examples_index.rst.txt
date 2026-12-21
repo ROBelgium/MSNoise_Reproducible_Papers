@@ -23,6 +23,10 @@ master and must match their ``expected_dvv.csv``.
      - case study
      - YV — La Réunion, western Indian Ocean (offshore and onshore)
      - 5 OBS and 4 land stations, Z and horizontals, one year; OBS drift, an OBS clock jump and a land station losing its GPS timing, from get_clock and get_clock_jumps — *Land references ETAN, SGIL, STPI agree within ±0.05 ms/day; MAID flagged by the reference check (drift from mid-June 2013, ~1.5 ms/day); RR06 drifts ~1.1 ms/day; RR07 jump −0.9 s on 2013-06-08; RR05, RR17, RR25 flat*
+   * - `Vatnajökull 2014–2015: locating noise sources from daily CCFs (Bárðarbunga dyke, Holuhraun eruption) <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2014_Vatnajokull_SourceLocation>`_
+     - case study
+     - Z7 — Vatnajökull, Bárðarbunga and Holuhraun, Iceland
+     - 22 Cambridge stations, May 2014 – Oct 2015, daily ZZ CCFs in 3 bands, 2-D back-projection (MSNoiseResult.locate): the dyke path in Aug 2014 and the eruption site Sep 2014 – Feb 2015, gone after the eruption — *Sep 2014 – Feb 2015: daily peaks at 64.85–64.89 N, 16.80–16.84 W in all bands (68 % of days within 3–6 km), the Holuhraun eruption site; 17–23 Aug 2014 (1–4 Hz): 64.51–64.66 N, 16.86–17.24 W, then north to 64.8–64.9 N by 26–29 Aug, along the dyke; gone from March 2015. Outside the eruption, 0.5–1 Hz peaks on the eastern grid edge (distant sources); a stable 4–8 Hz peak at 64.90 N, 16.37 W in Mar–Oct 2015 (not identified).*
    * - `Ridgecrest 2019: dv/v across a large earthquake, two references <https://github.com/ROBelgium/MSNoise_Reproducible_Papers/tree/main/examples/2019_Ridgecrest>`_
      - case study
      - CI — Ridgecrest, California
