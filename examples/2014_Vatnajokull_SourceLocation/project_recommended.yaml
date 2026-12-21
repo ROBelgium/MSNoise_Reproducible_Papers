@@ -1,0 +1,47 @@
+msnoise_project_version: 1
+# Case study: locating noise sources from daily CCF stacks around Vatnajökull
+# (Iceland), May 2014 - Oct 2015, Z7 (Cambridge, doi:10.7914/SN/Z7_2010,
+# EarthScope), 22 stations. Method after Nowé et al. (2021), Volcanica 4(2),
+# doi:10.30909/vol.04.02.135147: daily CCFs (48 x 1800 s), 20 Hz, bands 0.5-1,
+# 1-4, 4-8 Hz, Ballmer-style grid search. Not a reproduction: the paper's IMO
+# (VI) stations are not on FDSN. Location: notebooks/nb_sources.pct.py
+# (MSNoiseResult.locate). preprocess_store N: data streamed from EarthScope.
+global_1:
+  startdate: "2014-05-01"
+  enddate: "2015-10-31"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 20.0
+  preprocess_lowpass: 9.0
+  preprocess_highpass: 0.2
+  preprocess_components: "Z"
+  remove_response: "N"
+  preprocess_store: "N"
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 20.0
+  maxlag: 120.0
+  corr_duration: 1800.0
+  components_to_compute: "ZZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1: {after: cc_1, freqmin: 0.5, freqmax: 1.0, CC: "Y", SC: "N", AC: "N"}
+filter_2: {after: cc_1, freqmin: 1.0, freqmax: 4.0, CC: "Y", SC: "N", AC: "N"}
+filter_3: {after: cc_1, freqmin: 4.0, freqmax: 8.0, CC: "Y", SC: "N", AC: "N"}
+
+stack_1:
+  after: [filter_1, filter_2, filter_3]
+  mov_stack: "(('1D','1D'),)"
+
+data_sources:
+  - name: EarthScope
+    uri: "fdsn://https://service.earthscope.org"
+    network: "Z7"
+    channels: "HHZ"
+
+stations:
+  station_endpoint: "https://service.earthscope.org/fdsnws/station/1/query?network=Z7&station=KALF,LAUF,SVIN,SKAF,BHAF,SYLG,BJK,DJK,VONK,RJUP,DYJN,URDU,KVER,STJA,LIND,BRU,FLUR,HRIM,DSAN,RIFR,VADA,KATT&channel=HHZ&level=channel&starttime=2014-01-01&endtime=2016-01-01"
