@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When GPS fails: clock errors of four land stations on La Réunion &mdash; MSNoise Reproducible Papers</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../../_static/my-styles.css?v=35ed74ea" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mrp.css?v=dcc9b150" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fc97db16"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/a11y.js?v=6303b8b7"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Monitoring reservoir response to earthquakes and fluid extraction, Salton Sea geothermal field, California" href="../2018_Taira_SaltonSea/index.html" />
+    <link rel="prev" title="Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            MSNoise Reproducible Papers
+              <img src="../../_static/msnoise.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reuse.html">Use a published result</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rerun.html">Run a paper again</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../concepts.html">Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples and contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples_index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing a Paper</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Papers</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../2007_Stehly_SouthernCalifornia/index.html">2007 — Stehly et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2011_Taisne_PitonDeLaFournaise/index.html">2011 — Taisne et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2014_Lecocq_MSNoiseUndervolc/index.html">2014 — Lecocq et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_DePlaen_PitonDeLaFournaise/index.html">2016 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2016_Taira_Lassen/index.html">2016 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2017_James_PokerFlat/index.html">2017 — James et al. 🐍</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2018 — Hable et al. 🐍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#bibtex">BibTeX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#runs">Runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#data-bundles">Data bundles</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#how-to-use">How to use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../2018_Taira_SaltonSea/index.html">2018 — Taira et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_DePlaen_Etna/index.html">2019 — De Plaen et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_James_PokerFlat/index.html">2019 — James et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2019_Yates_WhiteIsland/index.html">2019 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2021_Lindner_Zugspitze/index.html">2021 — Lindner et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2022_Wang_Hikurangi/index.html">2022 — Wang et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2023_Yates_ClusteringCCFs/index.html">2023 — Yates et al.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2024_Lee_AxialSeamount/index.html">2024 — Lee et al. 🐍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2024_Yates_RuapehuSnow/index.html">2024 — Yates et al.</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MSNoise Reproducible Papers</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations</a></li>
+      <li class="breadcrumb-item active">When GPS fails: clock errors of four land stations on La Réunion</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/auto_papers/2018_Hable_RHUMRUM/nb_land_clocks.pct.py.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span># ---
+# jupyter:
+#   nbsphinx:
+#     execute: never
+# ---
+</pre></div>
+</div>
+</div>
+<section id="When-GPS-fails:-clock-errors-of-four-land-stations-on-La-Réunion">
+<h1>When GPS fails: clock errors of four land stations on La Réunion<a class="headerlink" href="#When-GPS-fails:-clock-errors-of-four-land-stations-on-La-Réunion" title="Link to this heading"></a></h1>
+<p>Reproduces the land part of Hable, Sigloch, Barruol, Stähler &amp; Hadziioannou (2018), GJI 214, 2014–2034, doi:10.1093/gji/ggy236, with MSNoise.</p>
+<p>Four temporary RHUM-RUM stations (SALA, CBNM, POSS, MAID) lost their GPS synchronisation. Their clocks drifted, then jumped by seconds to minutes. The OVPF stations (CAM, CIL, MAT, MVL, PRO, HDL) kept GPS time: they are the references.</p>
+<p>A clock error <span class="math notranslate nohighlight">\(\\delta\)</span> moves the whole correlation of a pair by <span class="math notranslate nohighlight">\(\\Delta_{ij} = \\delta_j - \\delta_i\)</span>, on both sides; a velocity change stretches it. MSNoise reads clock errors from the correlations:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get_clock</span></code>: each 5-day stack against the mean stack, per pair, then a network inversion per epoch with the references held at zero;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_clock_jumps</span></code>: each daily correlation against a reference, by time-domain lag, then step detection.</p></li>
+</ul>
+<p><strong>Run first:</strong> <code class="docutils literal notranslate"><span class="pre">project_paper.yaml</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/run_projects.py</span> <span class="pre">WORKDIR</span> <span class="pre">--only</span> <span class="pre">2018_Hable_RHUMRUM</span></code>, then set <code class="docutils literal notranslate"><span class="pre">MRP_PROJECT_DIR</span></code> to the run folder.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from msnoise.project import MSNoiseProject
+
+PROJECT_DIR = os.environ.get("MRP_PROJECT_DIR")   # folder of the run of project_paper.yaml
+assert PROJECT_DIR, "Run project_paper.yaml first and set MRP_PROJECT_DIR"
+project = MSNoiseProject.from_current(PROJECT_DIR)
+os.chdir(project.project_dir)
+r = project.list("stack")[0]
+
+REF = ["PF.CAM", "PF.CIL", "PF.MAT", "PF.MVL", "PF.PRO", "PF.HDL"]
+LAND = ["YV.SALA.00", "YV.CBNM.00", "YV.POSS.00", "YV.MAID.00"]
+plt.rcParams.update({"axes.grid": True, "grid.alpha": 0.3})
+</pre></div>
+</div>
+</div>
+<section id="1-·-Are-the-references-good?">
+<h2>1 · Are the references good?<a class="headerlink" href="#1-·-Are-the-references-good?" title="Link to this heading"></a></h2>
+<p>A GPS-timed station is a reference only while its receiver locks. <code class="docutils literal notranslate"><span class="pre">get_clock</span></code> first estimates each reference with another one fixed, for every pair of references, and drops those that disagree with the majority.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>clk = r.get_clock(components=["ZZ"], mov_stack=("5D", "1D"), fmin=0.1, fmax=0.4,
+                  vmin=0.5, vmax=4.0, mode="lapse", reference=REF, iterations=3)
+print("references kept:", clk["reference"])
+(clk["reference_qc"].assign(median_drift_ms_day=lambda d: d.median_drift_s_per_day * 1e3)
+ [["median_drift_ms_day", "n_agree", "n_other", "ok"]].round(3))
+</pre></div>
+</div>
+</div>
+<p>All six OVPF stations agree within a few hundredths of a ms/day: they are kept.</p>
+</section>
+<section id="2-·-Clock-errors-of-the-four-stations-(seconds)">
+<h2>2 · Clock errors of the four stations (seconds)<a class="headerlink" href="#2-·-Clock-errors-of-the-four-stations-(seconds)" title="Link to this heading"></a></h2>
+<p>Clock error per 5-day stack, relative to the references.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>delta = clk["delta"]
+fig, axes = plt.subplots(len(LAND), 1, figsize=(11, 9), sharex=True)
+for ax, s in zip(axes, LAND):
+    x = delta[s].dropna()
+    ax.plot(x.index, x, ".", ms=3)
+    ax.set_ylabel("s")
+    ax.set_title(s.split(".")[1], fontsize=10, loc="left")
+fig.tight_layout()
+plt.show()
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p><strong>SALA</strong>: a jump of about −1 s right after the installation (GPS lock acquired days after the start, as the paper says), then a drift building to +0.3 s by October 2013, and jumps in February–March 2015.</p></li>
+<li><p><strong>CBNM</strong>: flat until mid-2014, then drifting (the paper: from late June 2014).</p></li>
+<li><p><strong>POSS</strong>: nearly flat.</p></li>
+<li><p><strong>MAID</strong>: a drift through 2013, then scattered points from January 2014. The 5-day stacks no longer match the reference at all: the clock jumped by far more than the measurement window. Section 3 measures it.</p></li>
+</ul>
+</section>
+<section id="3-·-Jumps,-located-on-the-daily-correlations">
+<h2>3 · Jumps, located on the daily correlations<a class="headerlink" href="#3-·-Jumps,-located-on-the-daily-correlations" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_clock_jumps</span></code> compares each daily correlation with a reference built from a quiet period (<code class="docutils literal notranslate"><span class="pre">ref_period</span></code>). With <code class="docutils literal notranslate"><span class="pre">window=&quot;full&quot;</span></code> the lag is searched over the whole ±300 s correlation, so that jumps of minutes are seen too.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>jumps = {}
+for s in LAND:
+    jumps[s] = r.get_clock_jumps(s, components=("ZZ",), fmin=0.1, fmax=0.4,
+                                 threshold=0.3, max_lag=280.0, min_cc=0.2,
+                                 window="full", ref_period=("2013-01-01", "2013-05-31"))
+    print(s.split(".")[1], [(str(t)[:10], round(v, 2)) for t, v in jumps[s]["jumps"]])
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>fig, axes = plt.subplots(2, 1, figsize=(11, 6.5), sharex=True)
+for ax, s, ylim in ((axes[0], "YV.MAID.00", (-20, 170)), (axes[1], "YV.SALA.00", (-2, 2))):
+    d = jumps[s]["daily"]
+    for c in d.columns:
+        ax.plot(d.index, d[c], ".", ms=2, color="0.75")
+    m = jumps[s]["median"]
+    ax.plot(m.index, m, "k.", ms=3, label="median of the pairs")
+    for t, v in jumps[s]["jumps"]:
+        ax.axvline(t, color="C3", ls="--", lw=0.8)
+    ax.set(ylim=ylim, ylabel="clock change (s)")
+    ax.set_title(s.split(".")[1], fontsize=10, loc="left")
+axes[0].legend()
+fig.tight_layout()
+plt.show()
+</pre></div>
+</div>
+</div>
+<p><strong>MAID</strong> jumps by <strong>+145 s on 14 January 2014</strong> (paper: +2.5 min), drifts by about one more second over 2014, and comes back to zero in February 2015 (paper: back to the initial state in late February 2015, after a repaired GPS receiver was installed). Between 5 and 12 February 2015 the paper reports a further +3.5 min: the total offset is then larger than the ±300 s correlation, and those days are blank.</p>
+</section>
+<section id="4-·-Against-the-paper">
+<h2>4 · Against the paper<a class="headerlink" href="#4-·-Against-the-paper" title="Link to this heading"></a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-none notranslate"><div class="highlight"><pre><span></span>pd.DataFrame({
+    "MSNoise": ["−1.05 s jump 2013-04-02; drift to +0.3 s by Oct 2013",
+                "flat until mid-2014, +0.12 s by Nov 2014; −1 s excursion Feb–Mar 2015",
+                "+0.05 s over 2014",
+                "+145 s jump 2014-01-14; back to 0 on 2015-02-26"],
+    "Hable et al. (2018)": ["~1 s jump at GPS sync; drift from May 2013",
+                            "drift from late June 2014; 2.3 s jump Jan 2015",
+                            "~0.5 ms/day from June 2014",
+                            "+2.5 min Jan 2014; +3.5 min Feb 2015; back late Feb 2015"],
+}, index=["SALA", "CBNM", "POSS", "MAID"])
+</pre></div>
+</div>
+</div>
+<p>The same failure happens wherever a GNSS receiver loses lock: a land station is a reference only after this check. Ocean-bottom clocks of the same experiment: MSNoise example <code class="docutils literal notranslate"><span class="pre">2012_RHUMRUM_Clock</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../2018_Taira_SaltonSea/index.html" class="btn btn-neutral float-right" title="Monitoring reservoir response to earthquakes and fluid extraction, Salton Sea geothermal field, California" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Thomas Lecocq.
+      <span class="lastupdated">Last updated on 2026-12-21 19:48.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+   
+  
+  <p class="mrp-build">Built from commit
+    <a href="https://github.com/ROBelgium/MSNoise_Reproducible_Papers/commit/5fd5774e2ba19deee0524bc9d6f889585f6ba73a">5fd5774e</a>
+    with MSNoise 2.0.0a3.dev163+g115969937.</p>
+  
+
+
+</body>
+</html>
