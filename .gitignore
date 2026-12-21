@@ -9,3 +9,4 @@ papers/*/notebooks/README.rst
 docs/_notebook_galleries.rst
 
 docs/_papers_toctree.rst
+__pycache__/

@@ -28,7 +28,16 @@ FDSN. Here the Z7 stations cluster north of Vatnajökull, around the dyke.
 ![Mean maps](figures/vatna_maps.png)
 ![Peak density during the eruption](figures/vatna_density.png)
 
-*MSNoise 2.0.0a2.dev (master after #853), run 2026-12-21; `figures/make_figures.py`.*
+Daily maps, 1–4 Hz, sum (Ballmer et al. 2013) against product of pair likelihoods (Li & Gudmundsson 2020):
+
+![Key days](figures/vatna_series.png)
+![Daily maps, animated](figures/vatna_daily.gif)
+
+*MSNoise 2.0.0a2.dev (master after #853), run 2026-12-21; `figures/make_figures.py`,
+`figures/make_animation.py` (the GIF has 12 colours to stay small).*
+
+- The product maps are much sharper than the sum maps for the same day: one pair far
+  from the source cannot spread the map, it only multiplies it by a factor ≥ the floor.
 
 - **Eruption (Sep 2014 – Feb 2015): the eruption site, in every band.**
 
@@ -64,6 +73,7 @@ FDSN. Here the Z7 stations cluster north of Vatnajökull, around the dyke.
 python scripts/run_projects.py WORKDIR --only 2014_Vatnajokull_SourceLocation
 MRP_RUN_DIR=WORKDIR/2014_Vatnajokull_SourceLocation python notebooks/nb_sources.pct.py
 MRP_LOC_DIR=WORKDIR/2014_Vatnajokull_SourceLocation/locate python figures/make_figures.py
+MRP_LOC_DIR=WORKDIR/2014_Vatnajokull_SourceLocation/locate python figures/make_animation.py
 ```
 
 - `preprocess_store: N`: data streamed from EarthScope, about 10 MB per station-day.

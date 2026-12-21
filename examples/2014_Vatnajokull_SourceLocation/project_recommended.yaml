@@ -29,9 +29,29 @@ cc_1:
   keep_all: "N"
   keep_days: "Y"
 
-filter_1: {after: cc_1, freqmin: 0.5, freqmax: 1.0, CC: "Y", SC: "N", AC: "N"}
-filter_2: {after: cc_1, freqmin: 1.0, freqmax: 4.0, CC: "Y", SC: "N", AC: "N"}
-filter_3: {after: cc_1, freqmin: 4.0, freqmax: 8.0, CC: "Y", SC: "N", AC: "N"}
+filter_1:
+  after: cc_1
+  freqmin: 0.5
+  freqmax: 1.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_2:
+  after: cc_1
+  freqmin: 1.0
+  freqmax: 4.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
+
+filter_3:
+  after: cc_1
+  freqmin: 4.0
+  freqmax: 8.0
+  CC: "Y"
+  SC: "N"
+  AC: "N"
 
 stack_1:
   after: [filter_1, filter_2, filter_3]
