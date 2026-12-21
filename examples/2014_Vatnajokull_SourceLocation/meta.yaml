@@ -1,0 +1,18 @@
+title: "Vatnajökull 2014–2015: locating noise sources from daily CCFs (Bárðarbunga dyke, Holuhraun eruption)"
+kind: case_study
+region: Vatnajökull, Bárðarbunga and Holuhraun, Iceland
+network: Z7
+short_description: "22 Cambridge stations, May 2014 – Oct 2015, daily ZZ CCFs in 3 bands, 2-D back-projection (MSNoiseResult.locate): the dyke path in Aug 2014 and the eruption site Sep 2014 – Feb 2015, gone after the eruption"
+msnoise_version_min: 2.0.0
+data_open: true
+references:
+  - 10.30909/vol.04.02.135147
+  - 10.1093/gji/ggt112
+  - 10.1002/2017JB014660
+  - 10.1126/sciadv.aax6642
+projects:
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: "2.0.0a2.dev (master after #853), 2026-12-21; EarthScope, Z7 HHZ, 22 stations, run in month chunks"
+    result: "Sep 2014 – Feb 2015: daily peaks at 64.85–64.89 N, 16.80–16.84 W in all bands (68 % of days within 3–6 km), the Holuhraun eruption site; 17–23 Aug 2014 (1–4 Hz): 64.51–64.66 N, 16.86–17.24 W, then north to 64.8–64.9 N by 26–29 Aug, along the dyke; gone from March 2015. Outside the eruption, 0.5–1 Hz peaks on the eastern grid edge (distant sources); a stable 4–8 Hz peak at 64.90 N, 16.37 W in Mar–Oct 2015 (not identified)."
