@@ -1,0 +1,105 @@
+msnoise_project_version: 1
+# Donaldson, Winder, Caudron & White (2019), Sci. Adv. 5, eaax6642,
+# doi:10.1126/sciadv.aax6642 — dv/v response to the 2014 Bardarbunga-Holuhraun
+# dyke and to seasonal loading, Northern Volcanic Zone, Iceland.
+# Paper (MSNoise 1.x, Table S1): 51 stations 2008-2018, single-station EN, EZ, NZ,
+# 3xRMS clipping, 30-min whitening, 10 Hz (0.01-4 Hz), bands 0.1-0.4, 0.4-1, 1-2,
+# 2-4 Hz (+ 4-16 Hz at 50 Hz, not done here); static reference before
+# 2014-08-15 and 30-day stacks (0.1-1 Hz); 5-day stacks and moving reference
+# (1-4 Hz); MWCS and stretching windows per band.
+# This file: MSNoise 2 defaults (normalisation, whitening, wavelet dv/v per octave
+# over 0.1-4 Hz, fixed reference before the dyke, 30-day and 5-day stacks).
+# Here: 12 Cambridge Z7 stations with data through 2013-08 .. 2015-12 (EarthScope);
+# IMO (VI) stations are not on FDSN.
+global_1:
+  startdate: "2013-08-01"
+  enddate: "2015-12-31"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 10.0
+  preprocess_lowpass: 4.0
+  preprocess_highpass: 0.01
+  preprocess_components: "Z,E,N"
+  remove_response: "N"
+  preprocess_store: "Y"           # preprocess once (10 Hz), read by the CC step(s); ~110 MB per day for 12 stations x 3 components
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 10.0
+  maxlag: 120.0
+  components_to_compute: ""
+  components_to_compute_single_station: "EN,EZ,NZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.1
+  freqmax: 4.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+stack_1:
+  after: [filter_1]
+  mov_stack: "(('30D','1D'),('5D','1D'))"
+
+refstack_1:                      # fixed, before the dyke
+  after: [filter_1, stack_1]
+  ref_begin: "2013-08-01"
+  ref_end: "2014-08-15"
+
+wavelet_1:
+  after: refstack_1
+  via:
+    refstack_1: filter_1
+  wct_freqmin: 0.1
+  wct_freqmax: 4.0
+
+wavelet_dtt_1:
+  after: wavelet_1
+  wct_dtt_freqmin: 0.1
+  wct_dtt_freqmax: 4.0
+
+wavelet_dtt_dvv_1:
+  after: wavelet_dtt_1
+  dvv_freqmin: 0.1
+  dvv_freqmax: 4.0
+  dvv_freq_agg: octave
+
+# Test branch (not a default): same wavelet chain against a rolling reference
+# (previous window, dv/v reconstructed), as the paper used at 1-4 Hz.
+# About 4x slower than the fixed reference (~1.5 h vs 25 min here).
+refstack_2:
+  after: [filter_1, stack_1]
+  ref_begin: "-1"
+  ref_end: "-1"
+
+wavelet_2:
+  after: refstack_2
+  via:
+    refstack_2: filter_1
+  wct_freqmin: 0.1
+  wct_freqmax: 4.0
+
+wavelet_dtt_2:
+  after: wavelet_2
+  wct_dtt_freqmin: 0.1
+  wct_dtt_freqmax: 4.0
+
+wavelet_dtt_dvv_2:
+  after: wavelet_dtt_2
+  dvv_freqmin: 0.1
+  dvv_freqmax: 4.0
+  dvv_freq_agg: octave
+
+data_sources:
+  - name: EarthScope
+    uri: "fdsn://https://service.earthscope.org"
+    network: "Z7"
+    channels: "HH?"
+
+stations:
+  station_endpoint: "https://service.earthscope.org/fdsnws/station/1/query?network=Z7&station=FLUR,TOHR,HRIM,KVER,LIND,RIFR,UTYR,KOLL,FLAT,SVAD,ASK,VONK&channel=HH?&level=channel&starttime=2013-08-01&endtime=2016-01-01"
