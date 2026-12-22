@@ -16,6 +16,7 @@ import os
 from contextlib import contextmanager
 
 import matplotlib
+import matplotlib.ticker
 import numpy as np
 import pandas as pd
 import xarray as xr
@@ -125,6 +126,7 @@ def fig_stations(db, steps, out):
         ax.set_aspect(1 / np.cos(np.radians(65)))
         ax.set_title(title)
         ax.set_xlabel("longitude (°)")
+        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))
     axs[0].set_ylabel("latitude (°)")
     sm = plt.cm.ScalarMappable(cmap="RdBu", norm=plt.Normalize(-vmax, vmax))
     fig.colorbar(sm, ax=axs, shrink=0.8, label="0.4-1 Hz dv/v step (%)")
