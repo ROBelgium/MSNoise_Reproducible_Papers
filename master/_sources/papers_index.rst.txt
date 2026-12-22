@@ -1,7 +1,7 @@
 Papers
 ======
 
-16 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
+17 papers. **Runs**: the project files (paper, recommended; :doc:`concepts`). **Levels**: published data bundles. **Open**: data freely available (FDSN). **Ran**: a run went through end to end (validated).
 
 .. list-table::
    :header-rows: 1
@@ -86,6 +86,14 @@ Papers
      - —
      - ❌
      - ❌
+   * - :doc:`Donaldson et al. (2019) <auto_papers/2019_Donaldson_Bardarbunga/index>` 🐍, *Sci. Adv.*
+
+       Crustal seismic velocity responds to a magmatic intrusion and seasonal loading in Iceland's Northern Volcanic Zone
+     - Northern Volcanic Zone, Iceland (Bárðarbunga-Holuhraun) (Z7)
+     - paper, recommended
+     - —
+     - ✅
+     - ✅
    * - :doc:`James et al. (2019) <auto_papers/2019_James_PokerFlat/index>` 🐍, *JGR-ES*
 
        Insights into permafrost and seasonal active-layer dynamics from ambient seismic noise monitoring

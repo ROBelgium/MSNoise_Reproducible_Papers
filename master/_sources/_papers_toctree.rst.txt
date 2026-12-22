@@ -12,6 +12,7 @@
    2018 — Hable et al. 🐍 <auto_papers/2018_Hable_RHUMRUM/index>
    2018 — Taira et al. <auto_papers/2018_Taira_SaltonSea/index>
    2019 — De Plaen et al. <auto_papers/2019_DePlaen_Etna/index>
+   2019 — Donaldson et al. 🐍 <auto_papers/2019_Donaldson_Bardarbunga/index>
    2019 — James et al. 🐍 <auto_papers/2019_James_PokerFlat/index>
    2019 — Yates et al. <auto_papers/2019_Yates_WhiteIsland/index>
    2021 — Lindner et al. 🐍 <auto_papers/2021_Lindner_Zugspitze/index>
