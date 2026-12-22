@@ -1,0 +1,225 @@
+msnoise_project_version: 1
+# Donaldson, Winder, Caudron & White (2019), Sci. Adv. 5, eaax6642,
+# doi:10.1126/sciadv.aax6642 — dv/v response to the 2014 Bardarbunga-Holuhraun
+# dyke and to seasonal loading, Northern Volcanic Zone, Iceland.
+# Paper (MSNoise 1.x, Table S1): 51 stations 2008-2018, single-station EN, EZ, NZ,
+# 3xRMS clipping, 30-min whitening, 10 Hz (0.01-4 Hz), bands 0.1-0.4, 0.4-1, 1-2,
+# 2-4 Hz (+ 4-16 Hz at 50 Hz, not done here); static reference before
+# 2014-08-15 and 30-day stacks (0.1-1 Hz); 5-day stacks and moving reference
+# (1-4 Hz); MWCS and stretching windows per band.
+# Here: 12 Cambridge Z7 stations with data through 2013-08 .. 2015-12 (EarthScope);
+# IMO (VI) stations are not on FDSN.
+global_1:
+  startdate: "2013-08-01"
+  enddate: "2015-12-31"
+  output_folder: OUTPUT
+
+preprocess_1:
+  after: global_1
+  cc_sampling_rate: 10.0
+  preprocess_lowpass: 4.0
+  preprocess_highpass: 0.01
+  preprocess_components: "Z,E,N"
+  remove_response: "N"
+  preprocess_store: "Y"           # preprocess once (10 Hz), read by the CC step(s); ~110 MB per day for 12 stations x 3 components
+
+cc_1:
+  after: preprocess_1
+  cc_sampling_rate: 10.0
+  maxlag: 120.0
+  corr_duration: 1800.0
+  time_norm_before_whiten: 3.0
+  time_norm_after_whiten: 0.0
+  components_to_compute: ""
+  components_to_compute_single_station: "EN,EZ,NZ"
+  keep_all: "N"
+  keep_days: "Y"
+
+filter_1:
+  after: cc_1
+  freqmin: 0.1
+  freqmax: 0.4
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+filter_2:
+  after: cc_1
+  freqmin: 0.4
+  freqmax: 1.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+filter_3:
+  after: cc_1
+  freqmin: 1.0
+  freqmax: 2.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+filter_4:
+  after: cc_1
+  freqmin: 2.0
+  freqmax: 4.0
+  CC: "N"
+  SC: "Y"
+  AC: "N"
+
+stack_1:
+  after: [filter_1, filter_2]
+  mov_stack: "(('30D','1D'),)"
+stack_2:
+  after: [filter_3, filter_4]
+  mov_stack: "(('5D','1D'),)"
+
+refstack_1:                      # static, before the dyke (0.1-1 Hz)
+  after: [filter_1, filter_2, stack_1]
+  ref_begin: "2013-08-01"
+  ref_end: "2014-08-15"
+refstack_2:                      # moving reference: the previous 5-day stack (1-4 Hz)
+  after: [filter_3, filter_4, stack_2]
+  ref_begin: "-1"
+  ref_end: "-1"
+
+mwcs_1:
+  after: refstack_1
+  via:
+    refstack_1: filter_1
+  freqmin: 0.1
+  freqmax: 0.4
+  mwcs_wlen: 20.0
+  mwcs_step: 5.0
+
+mwcs_2:
+  after: refstack_1
+  via:
+    refstack_1: filter_2
+  freqmin: 0.4
+  freqmax: 1.0
+  mwcs_wlen: 8.0
+  mwcs_step: 2.0
+
+mwcs_3:
+  after: refstack_2
+  via:
+    refstack_2: filter_3
+  freqmin: 1.0
+  freqmax: 2.0
+  mwcs_wlen: 4.0
+  mwcs_step: 1.0
+
+mwcs_4:
+  after: refstack_2
+  via:
+    refstack_2: filter_4
+  freqmin: 2.0
+  freqmax: 4.0
+  mwcs_wlen: 2.0
+  mwcs_step: 0.5
+
+mwcs_dtt_1:
+  after: mwcs_1
+  dtt_ac_minlag: 24.0
+  dtt_width: 50.0
+  dtt_sides: both
+  dtt_mincoh: 0.6
+  dtt_maxdtt: 0.01
+
+mwcs_dtt_2:
+  after: mwcs_2
+  dtt_ac_minlag: 20.0
+  dtt_width: 30.0
+  dtt_sides: both
+  dtt_mincoh: 0.6
+  dtt_maxdtt: 0.02
+
+mwcs_dtt_3:
+  after: mwcs_3
+  dtt_ac_minlag: 8.0
+  dtt_width: 15.0
+  dtt_sides: both
+  dtt_mincoh: 0.6
+  dtt_maxdtt: 0.05
+
+mwcs_dtt_4:
+  after: mwcs_4
+  dtt_ac_minlag: 4.0
+  dtt_width: 8.0
+  dtt_sides: both
+  dtt_mincoh: 0.6
+  dtt_maxdtt: 0.05
+
+stretching_1:
+  after: refstack_1
+  via:
+    refstack_1: filter_1
+  stretching_ac_minlag: 24.0
+  stretching_width: 50.0
+  stretching_max: 0.01
+  stretching_sides: both
+
+stretching_2:
+  after: refstack_1
+  via:
+    refstack_1: filter_2
+  stretching_ac_minlag: 20.0
+  stretching_width: 30.0
+  stretching_max: 0.02
+  stretching_sides: both
+
+stretching_3:
+  after: refstack_2
+  via:
+    refstack_2: filter_3
+  stretching_ac_minlag: 8.0
+  stretching_width: 15.0
+  stretching_max: 0.05
+  stretching_sides: both
+
+stretching_4:
+  after: refstack_2
+  via:
+    refstack_2: filter_4
+  stretching_ac_minlag: 4.0
+  stretching_width: 8.0
+  stretching_max: 0.05
+  stretching_sides: both
+
+mwcs_dtt_dvv_1:
+  after: mwcs_dtt_1
+
+mwcs_dtt_dvv_2:
+  after: mwcs_dtt_2
+
+mwcs_dtt_dvv_3:
+  after: mwcs_dtt_3
+
+mwcs_dtt_dvv_4:
+  after: mwcs_dtt_4
+
+stretching_dvv_1:
+  after: stretching_1
+  dvv_quality_min: 0.4
+
+stretching_dvv_2:
+  after: stretching_2
+  dvv_quality_min: 0.4
+
+stretching_dvv_3:
+  after: stretching_3
+  dvv_quality_min: 0.4
+
+stretching_dvv_4:
+  after: stretching_4
+  dvv_quality_min: 0.4
+
+data_sources:
+  - name: EarthScope
+    uri: "fdsn://https://service.earthscope.org"
+    network: "Z7"
+    channels: "HH?"
+
+stations:
+  station_endpoint: "https://service.earthscope.org/fdsnws/station/1/query?network=Z7&station=FLUR,TOHR,HRIM,KVER,LIND,RIFR,UTYR,KOLL,FLAT,SVAD,ASK,VONK&channel=HH?&level=channel&starttime=2013-08-01&endtime=2016-01-01"
