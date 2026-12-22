@@ -53,7 +53,8 @@ refstack_1:                      # fixed, before the dyke
 
 wavelet_1:
   after: refstack_1
-  via: {refstack_1: filter_1}
+  via:
+    refstack_1: filter_1
   wct_freqmin: 0.1
   wct_freqmax: 4.0
 
@@ -64,6 +65,32 @@ wavelet_dtt_1:
 
 wavelet_dtt_dvv_1:
   after: wavelet_dtt_1
+  dvv_freqmin: 0.1
+  dvv_freqmax: 4.0
+  dvv_freq_agg: octave
+
+# Test branch (not a default): same wavelet chain against a rolling reference
+# (previous window, dv/v reconstructed), as the paper used at 1-4 Hz.
+# About 4x slower than the fixed reference (~1.5 h vs 25 min here).
+refstack_2:
+  after: [filter_1, stack_1]
+  ref_begin: "-1"
+  ref_end: "-1"
+
+wavelet_2:
+  after: refstack_2
+  via:
+    refstack_2: filter_1
+  wct_freqmin: 0.1
+  wct_freqmax: 4.0
+
+wavelet_dtt_2:
+  after: wavelet_2
+  wct_dtt_freqmin: 0.1
+  wct_dtt_freqmax: 4.0
+
+wavelet_dtt_dvv_2:
+  after: wavelet_dtt_2
   dvv_freqmin: 0.1
   dvv_freqmax: 4.0
   dvv_freq_agg: octave

@@ -215,6 +215,39 @@ stretching_dvv_4:
   after: stretching_4
   dvv_quality_min: 0.4
 
+# Test branch (not in the paper): 1-4 Hz stretching against a fixed
+# reference before the dyke, to separate the effect of the rolling reference.
+refstack_3:
+  after: [filter_3, filter_4, stack_2]
+  ref_begin: "2013-08-01"
+  ref_end: "2014-08-15"
+
+stretching_5:
+  after: refstack_3
+  via:
+    refstack_3: filter_3
+  stretching_ac_minlag: 8.0
+  stretching_width: 15.0
+  stretching_max: 0.05
+  stretching_sides: both
+
+stretching_6:
+  after: refstack_3
+  via:
+    refstack_3: filter_4
+  stretching_ac_minlag: 4.0
+  stretching_width: 8.0
+  stretching_max: 0.05
+  stretching_sides: both
+
+stretching_dvv_5:
+  after: stretching_5
+  dvv_quality_min: 0.4
+
+stretching_dvv_6:
+  after: stretching_6
+  dvv_quality_min: 0.4
+
 data_sources:
   - name: EarthScope
     uri: "fdsn://https://service.earthscope.org"

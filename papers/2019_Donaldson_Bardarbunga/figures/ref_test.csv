@@ -1,0 +1,9 @@
+band,variant,p2p_predyke,step_2015_2014
+1-2 Hz,"stretching, rolling ref (paper)",0.78,1.54
+1-2 Hz,"stretching, fixed ref",0.46,-0.14
+1-2 Hz,"wavelet, rolling ref",0.65,1.36
+1-2 Hz,"wavelet, fixed ref (defaults)",0.34,-0.03
+2-4 Hz,"stretching, rolling ref (paper)",1.4,0.8
+2-4 Hz,"stretching, fixed ref",0.56,-0.12
+2-4 Hz,"wavelet, rolling ref",0.79,1.16
+2-4 Hz,"wavelet, fixed ref (defaults)",0.27,-0.03

@@ -398,6 +398,60 @@ papers:
   - file: project_paper.yaml
     variant: paper
     site: null
+- id: 2019_Donaldson_Bardarbunga
+  title: Crustal seismic velocity responds to a magmatic intrusion and seasonal loading
+    in Iceland's Northern Volcanic Zone
+  authors:
+  - Donaldson, C.
+  - Winder, T.
+  - Caudron, C.
+  - White, R. S.
+  year: 2019
+  doi: 10.1126/sciadv.aax6642
+  journal: Science Advances
+  journal_abbrev: Sci. Adv.
+  volume: 5
+  pages: eaax6642
+  network: Z7
+  region: Northern Volcanic Zone, Iceland (Bárðarbunga-Holuhraun)
+  period:
+  - '2013-08-01'
+  - '2015-12-31'
+  components:
+  - EN
+  - EZ
+  - NZ
+  cc_types: []
+  n_filters: 4
+  short_description: 'SC EN/EZ/NZ on 12 Z7 stations, 2013-2015, 4 bands, stretching
+    and MWCS: 0.4-1 Hz dv/v step across the 2014 dyke reproduced station by station;
+    MSNoise defaults (wavelet per octave) give the same step; the 1-4 Hz long-term
+    rise and part of the seasonal amplitude depend on the rolling reference'
+  msnoise_version_min: 2.0.0
+  levels_available: []
+  data_open: true
+  uses_msnoise: true
+  validated: true
+  data_source: fdsn://https://service.earthscope.org
+  projects:
+  - file: project_paper.yaml
+    variant: paper
+    site: null
+    validated_with: '2.0.0a1.dev (master after #853), 2026-12-22; EarthScope, Z7 HH?
+      at 10 Hz'
+    result: '0.4-1 Hz step Mar-Jul 2015 minus Mar-Jul 2014: r = 0.96 vs paper Fig.
+      3C on 8 stations, same signs except FLAT (FLUR +1.02, KVER +0.44, HRIM +0.37,
+      TOHR -0.72 %). 2-4 Hz seasonal cycle 1.4 % p2p with the rolling reference, 0.56
+      % with a fixed reference (test branch).'
+  - file: project_recommended.yaml
+    variant: recommended
+    site: null
+    validated_with: '2.0.0a1.dev (master after #853), 2026-12-22; EarthScope, Z7 HH?
+      at 10 Hz'
+    result: 'Wavelet 0.44-0.91 Hz octave step: r = 0.94 vs paper Fig. 3C, r = 0.96
+      vs paper settings. Pre-dyke r = 0.99 with paper settings at 0.4-1 Hz. 1-4 Hz:
+      flat (0.3 % p2p) with the fixed reference; with a rolling reference (test branch)
+      it follows paper-settings stretching.'
 - id: 2019_James_PokerFlat
   title: Insights into permafrost and seasonal active-layer dynamics from ambient
     seismic noise monitoring
