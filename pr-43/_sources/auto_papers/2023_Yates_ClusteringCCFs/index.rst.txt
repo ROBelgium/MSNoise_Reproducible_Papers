@@ -1,0 +1,91 @@
+Assessing similarity in continuous seismic cross-correlation functions using hierarchical clustering: application to Ruapehu and Piton de la Fournaise volcanoes
+================================================================================================================================================================
+
+*Yates, A., Caudron, C., Lesage, P., Mordret, A., Lecocq, T., Soubestre, J. (2023). Assessing similarity in continuous seismic cross-correlation functions using hierarchical clustering: application to Ruapehu and Piton de la Fournaise volcanoes. GJI, 233, 472–489.* `https://doi.org/10.1093/gji/ggac469 <https://doi.org/10.1093/gji/ggac469>`_
+
+CC + hierarchical clustering to assess CCF similarity; 2 sites, 2 frequency bands each
+
+
+At a glance
+-----------
+
++-----------------+--------------------------------------------------------------+
+| Network         | YA, NZ                                                       |
++-----------------+--------------------------------------------------------------+
+| Region          | Piton de la Fournaise, La Réunion + Mt. Ruapehu, New Zealand |
++-----------------+--------------------------------------------------------------+
+| Period          | 2009-09-01 – 2011-05-01                                      |
++-----------------+--------------------------------------------------------------+
+| Sampling rate   | 25.0 Hz                                                      |
++-----------------+--------------------------------------------------------------+
+| Components      | ZZ, EN,EZ,NZ,EE,NN,ZZ                                        |
++-----------------+--------------------------------------------------------------+
+| Frequency bands | 0.1–1.0 Hz, 1.0–2.0 Hz                                       |
++-----------------+--------------------------------------------------------------+
+| Moving stacks   | (('10D','1D'))                                               |
++-----------------+--------------------------------------------------------------+
+| Pipeline end    | stretching_dvv                                               |
++-----------------+--------------------------------------------------------------+
+| Data open       | yes                                                          |
++-----------------+--------------------------------------------------------------+
+| Validated       | no                                                           |
++-----------------+--------------------------------------------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{Yates2023,
+     author  = {Yates, Alexander and Caudron, Corentin and Lesage, Philippe and Mordret, Aurelien and Lecocq, Thomas and Soubestre, Jean},
+     title   = {Assessing similarity in continuous seismic cross-correlation functions using hierarchical clustering: application to {Ruapehu} and {Piton de la Fournaise} volcanoes},
+     journal = {Geophysical Journal International},
+     year    = {2023},
+     volume  = {233},
+     pages   = {472--489},
+     doi     = {10.1093/gji/ggac469},
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper_pdf.yaml``
+     - paper (pdf)
+     - —
+     - —
+   * - ``project_paper_ruapehu.yaml``
+     - paper (ruapehu)
+     - —
+     - —
+
+
+
+Data bundles
+------------
+
+.. note::
+
+   No data bundles have been published for this paper yet.
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_paper_pdf.yaml``.
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2023_Yates_ClusteringCCFs/project_paper_pdf.yaml
+   msnoise config check
+   msnoise utils run-workflow

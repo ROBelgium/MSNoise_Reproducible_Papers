@@ -1,0 +1,87 @@
+Seasonal Snow Cycles and Their Possible Influence on Seismic Velocity Changes and Eruptive Activity at Ruapehu Volcano, New Zealand
+===================================================================================================================================
+
+*Yates, A.S., Caudron, C., Mordret, A., Lesage, P., Pinel, V., Lecocq, T., Miller, C.A., Lamb, O.D., Fournier, N. (2024). Seasonal Snow Cycles and Their Possible Influence on Seismic Velocity Changes and Eruptive Activity at Ruapehu Volcano, New Zealand. JGR Solid Earth, 129, e2024JB029568.* `https://doi.org/10.1029/2024JB029568 <https://doi.org/10.1029/2024JB029568>`_
+
+SC + cross-wavelet transform; seasonal snow influence on dv/v and spring eruption timing
+
+
+At a glance
+-----------
+
++-----------------+--------------------------+
+| Network         | NZ                       |
++-----------------+--------------------------+
+| Region          | Mt. Ruapehu, New Zealand |
++-----------------+--------------------------+
+| Period          | 2005-01-01 – 2009-01-01  |
++-----------------+--------------------------+
+| Sampling rate   | 25.0 Hz                  |
++-----------------+--------------------------+
+| Components      | EN,EZ,NZ                 |
++-----------------+--------------------------+
+| Frequency bands | 0.1–8.0 Hz               |
++-----------------+--------------------------+
+| Moving stacks   | (('10D','1D'))           |
++-----------------+--------------------------+
+| Pipeline end    | wavelet_dtt_dvv          |
++-----------------+--------------------------+
+| Data open       | yes                      |
++-----------------+--------------------------+
+| Validated       | no                       |
++-----------------+--------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{Yates2024,
+     author  = {Yates, Alexander S. and Caudron, Corentin and Mordret, Aurélien and Lesage, Philippe and Pinel, Virginie and Lecocq, Thomas and Miller, Craig A. and Lamb, Oliver D. and Fournier, Nicolas},
+     title   = {Seasonal Snow Cycles and Their Possible Influence on Seismic Velocity Changes and Eruptive Activity at {Ruapehu} Volcano, {New Zealand}},
+     journal = {Journal of Geophysical Research: Solid Earth},
+     year    = {2024},
+     volume  = {129},
+     pages   = {e2024JB029568},
+     doi     = {10.1029/2024JB029568},
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper.yaml``
+     - paper
+     - —
+     - —
+
+
+
+Data bundles
+------------
+
+.. note::
+
+   No data bundles have been published for this paper yet.
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_paper.yaml``.
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2024_Yates_RuapehuSnow/project_paper.yaml
+   msnoise config check
+   msnoise utils run-workflow

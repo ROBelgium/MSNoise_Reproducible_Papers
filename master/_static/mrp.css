@@ -1,0 +1,8 @@
+/* MRP additions to the MSNoise stylesheet (my-styles.css stays a copy). */
+.rst-content table.docutils td, .rst-content table.docutils th { white-space: normal; vertical-align: top; }
+.rst-content table.docutils td p { margin: 0 0 0.2em; line-height: 1.4; }
+.rst-content table.docutils.mrp-papers { width: 100%; table-layout: fixed; }
+.rst-content table.docutils.mrp-papers td p + p { font-size: 0.88em; color: var(--muted); }
+.rst-content table.docutils.mrp-papers td:nth-child(n+5) { text-align: center; }
+.rst-content table.docutils.mrp-papers th { font-size: 0.8em; letter-spacing: 0; }
+.rst-content table.docutils.mrp-papers { min-width: 760px; }   /* scrolls sideways on a phone */

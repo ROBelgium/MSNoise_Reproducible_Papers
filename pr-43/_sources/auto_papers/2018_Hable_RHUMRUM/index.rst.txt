@@ -1,0 +1,95 @@
+Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations
+===========================================================================================================================
+
+*Hable, S., Sigloch, K., Barruol, G., St{\"a}hler, S. C., Hadziioannou, C. (2018). Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations. GJI, 214, 2014–2034.* `https://doi.org/10.1093/gji/ggy236 <https://doi.org/10.1093/gji/ggy236>`_
+
+Clock errors of land stations from daily noise correlations: GPS failures, drifts, jumps of seconds to minutes (get_clock, get_clock_jumps)
+
+
+At a glance
+-----------
+
++-----------------+----------------------------+
+| Network         | YV, PF                     |
++-----------------+----------------------------+
+| Region          | La Réunion (land stations) |
++-----------------+----------------------------+
+| Period          | 2013-01-01 – 2015-06-05    |
++-----------------+----------------------------+
+| Sampling rate   | 1.0 Hz                     |
++-----------------+----------------------------+
+| Components      | ZZ                         |
++-----------------+----------------------------+
+| Frequency bands | 0.1–0.4 Hz                 |
++-----------------+----------------------------+
+| Moving stacks   | 5D/1D                      |
++-----------------+----------------------------+
+| Pipeline end    | stack                      |
++-----------------+----------------------------+
+| Data open       | yes                        |
++-----------------+----------------------------+
+| Validated       | yes                        |
++-----------------+----------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{hable_clock_2018,
+   	title = {Clock errors in land and ocean bottom seismograms: high-accuracy estimates from multiple-component noise cross-correlations},
+   	volume = {214},
+   	doi = {10.1093/gji/ggy236},
+   	number = {3},
+   	journal = {Geophysical Journal International},
+   	author = {Hable, S. and Sigloch, K. and Barruol, G. and St{\"a}hler, S. C. and Hadziioannou, C.},
+   	year = {2018},
+   	pages = {2014--2034}
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper.yaml``
+     - paper
+     - 2.0.0a1.dev (master after #833), 2026-12-19; RESIF, 10 stations, 1 Hz
+     - SALA −1.05 s jump 2013-04-02 then drift; CBNM drift from mid-2014 (+0.12 s by Nov); MAID +145 s jump 2014-01-14 (paper +2.5 min), back to 0 on 2015-02-26; the 6 OVPF references agree within ±0.03 ms/day
+
+
+
+Data bundles
+------------
+
+.. note::
+
+   No data bundles have been published for this paper yet.
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_paper.yaml``.
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2018_Hable_RHUMRUM/project_paper.yaml
+   msnoise config check
+   msnoise utils run-workflow
+
+
+.. nbgallery::
+   :maxdepth: 1
+   :caption: Notebooks
+
+   nb_land_clocks

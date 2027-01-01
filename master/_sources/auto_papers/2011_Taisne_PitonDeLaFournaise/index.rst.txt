@@ -1,0 +1,92 @@
+Imaging the dynamics of magma propagation using radiated seismic intensity
+==========================================================================
+
+*Taisne, B., Brenguier, F., Shapiro, N. M., Ferrazzini, V. (2011). Imaging the dynamics of magma propagation using radiated seismic intensity. GRL, 38, L04304.* `https://doi.org/10.1029/2010GL046068 <https://doi.org/10.1029/2010GL046068>`_
+
+SARA: seismic amplitude ratios of the 2 January 2010 dike intrusion (amplitude step, 5–15 Hz envelopes)
+
+
+At a glance
+-----------
+
++-----------------+-----------------------------------+
+| Network         | YA                                |
++-----------------+-----------------------------------+
+| Region          | Piton de la Fournaise, La Réunion |
++-----------------+-----------------------------------+
+| Period          | 2010-01-01 – 2010-01-03           |
++-----------------+-----------------------------------+
+| Sampling rate   | ?                                 |
++-----------------+-----------------------------------+
+| Components      | ?                                 |
++-----------------+-----------------------------------+
+| Frequency bands | ?                                 |
++-----------------+-----------------------------------+
+| Pipeline end    | global                            |
++-----------------+-----------------------------------+
+| Data open       | yes                               |
++-----------------+-----------------------------------+
+| Validated       | yes                               |
++-----------------+-----------------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{taisne_imaging_2011,
+   	title = {Imaging the dynamics of magma propagation using radiated seismic intensity},
+   	volume = {38},
+   	doi = {10.1029/2010GL046068},
+   	journal = {Geophysical Research Letters},
+   	author = {Taisne, B. and Brenguier, F. and Shapiro, N. M. and Ferrazzini, V.},
+   	year = {2011},
+   	pages = {L04304}
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper.yaml``
+     - paper
+     - 2.0.0a1.dev (8b8aaf4), 2026-12-14; FDSN RESIF, 8 stations, 6 min on 4 workers
+     - Figures 2–4 reproduced in shape: UV05/FLR ≈ 1 until 09:00, rising to ≈ 8 at the 10:25 eruption (paper ≈ 8); grid search at sea level until ~09:25, then up to the surface by ~09:35 at E 366.3, N 7649.9 km (fissure 366.0, 7650.0); site terms from the early swarm (coda factors not published)
+
+
+
+Data bundles
+------------
+
+.. note::
+
+   No data bundles have been published for this paper yet.
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_paper.yaml``.
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2011_Taisne_PitonDeLaFournaise/project_paper.yaml
+   msnoise config check
+   msnoise utils run-workflow
+
+
+.. nbgallery::
+   :maxdepth: 1
+   :caption: Notebooks
+
+   nb_sara

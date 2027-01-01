@@ -1,0 +1,188 @@
+MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise
+=============================================================================================
+
+*Lecocq, T., Caudron, C., Brenguier, F. (2014). MSNoise, a Python Package for Monitoring Seismic Velocity Changes Using Ambient Seismic Noise. SRL, 85, 715–726.* `https://doi.org/10.1785/0220130073 <https://doi.org/10.1785/0220130073>`_
+
+Foundation of MSNoise, CC-ZZ only
+
+
+At a glance
+-----------
+
++-----------------+-------------------------------------+
+| Network         | YA                                  |
++-----------------+-------------------------------------+
+| Region          | Piton de la Fournaise, La Réunion   |
++-----------------+-------------------------------------+
+| Period          | 2009-09-01 – 2011-07-01             |
++-----------------+-------------------------------------+
+| Sampling rate   | 20.0 Hz                             |
++-----------------+-------------------------------------+
+| Components      | ZZ                                  |
++-----------------+-------------------------------------+
+| Frequency bands | 0.2–0.85 Hz                         |
++-----------------+-------------------------------------+
+| Moving stacks   | 1D/1D, 2D/1D, 5D/1D, 10D/1D, 30D/1D |
++-----------------+-------------------------------------+
+| Pipeline end    | mwcs_dtt_dvv                        |
++-----------------+-------------------------------------+
+| Data open       | yes                                 |
++-----------------+-------------------------------------+
+| Validated       | yes                                 |
++-----------------+-------------------------------------+
+
+
+BibTeX
+------
+
+.. code-block:: bibtex
+
+   @article{lecocq_msnoise_2014,
+   	title = {{MSNoise}, a {Python} {Package} for {Monitoring} {Seismic} {Velocity} {Changes} {Using} {Ambient} {Seismic} {Noise}},
+   	volume = {85},
+   	issn = {0895-0695, 1938-2057},
+   	url = {https://pubs.geoscienceworld.org/srl/article/85/3/715-726/315393},
+   	doi = {10.1785/0220130073},
+   	language = {en},
+   	number = {3},
+   	urldate = {2026-04-14},
+   	journal = {Seismological Research Letters},
+   	author = {Lecocq, T. and Caudron, C. and Brenguier, F.},
+   	month = may,
+   	year = {2014},
+   	pages = {715--726}
+   }
+
+Runs
+----
+
+``project_paper*.yaml`` reproduces the paper's processing; ``project_recommended*.yaml`` runs the same data with current MSNoise best practice. Import either with ``msnoise db init --from-yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 12 22 44
+
+   * - File
+     - Run
+     - Validated with
+     - Result
+   * - ``project_paper.yaml``
+     - paper
+     - 2.0.0a1.dev (01d8fb47), 2026-12-10; run with keep_all N, plus stretching
+     - Paper pattern reproduced: ≈ −0.2 % before the 2009-11-05 eruption, increase through 2010, −0.1 % before 2010-10-14; MWCS vs stretching r = 0.98; 3.1 h on 2 cores with FDSN streaming
+   * - ``project_recommended.yaml``
+     - recommended
+     - 2.0.0a1.dev (uvrcode, 2026-12-12), 2 cores; MWCS, stretching and WCT
+     - Same pattern with the three methods (10 D network median): −0.09 to −0.12 % before 2009-11-05, +0.16 % Nov 2009 → Jul 2010, −0.07 % before 2010-10-14; MWCS and WCT vs stretching r = 0.97–0.98 (slopes 0.84 and 0.88)
+
+Paper and recommended
+~~~~~~~~~~~~~~~~~~~~~
+
+Workflows side by side. In the recommended run, steps with other parameters are outlined in orange, steps it adds in green; dv/v methods in blue.
+
+.. raw:: html
+
+   <style>.mrp-wf text{font-family:system-ui,sans-serif}.mrp-wf .t{font-size:13px;font-weight:600}.mrp-wf .n{font-size:12px;fill:#1f2937}.mrp-wf .m{font-size:10px;fill:#6b7280;font-family:monospace}.mrp-wf .b{font-size:10px;fill:#2563eb}.mrp-runs{display:flex;flex-wrap:wrap;gap:16px}.mrp-runs>div{flex:1 1 520px;min-width:0}</style>
+   <div class="mrp-runs"><div><svg class="mrp-wf" viewBox="0 0 1396 158" style="width:100%;height:auto;max-width:1396px" role="img" aria-label="workflow paper"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs><text x="10" y="18" class="t">paper</text><path d="M160,53.0 C171.0,53.0 171.0,53.0 180,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M332,53.0 C343.0,53.0 343.0,53.0 352,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M504,53.0 C515.0,53.0 515.0,53.0 524,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,53.0 696,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,113.0 696,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,53.0 C1031.0,53.0 1031.0,53.0 1040,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,53.0 C1203.0,53.0 1203.0,53.0 1212,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><g><title>global_1</title><rect x="10" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="19" y="45" class="n">Global</text><text x="19" y="59" class="m">global_1</text></g><g><title>preprocess_1</title><rect x="182" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="191" y="45" class="n">Preprocess</text><text x="191" y="59" class="m">preprocess_1</text></g><g><title>cc_1</title><rect x="354" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="363" y="45" class="n">Cross-correlation</text><text x="363" y="59" class="m">cc_1</text></g><g><title>filter_1</title><rect x="526" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="535" y="45" class="n">Filter</text><text x="535" y="59" class="m">filter_1</text><text x="535" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stack_1</title><rect x="698" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="45" class="n">Moving stacks</text><text x="707" y="59" class="m">stack_1</text><text x="707" y="72" class="b">0.2–0.85 Hz</text></g><g><title>refstack_1</title><rect x="698" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="105" class="n">Reference</text><text x="707" y="119" class="m">refstack_1</text><text x="707" y="132" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_1</title><rect x="870" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="879" y="45" class="n">MWCS</text><text x="879" y="59" class="m">mwcs_1</text><text x="879" y="72" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_1</title><rect x="1042" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1051" y="45" class="n">MWCS dt/t</text><text x="1051" y="59" class="m">mwcs_dtt_1</text><text x="1051" y="72" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_dvv_1</title><rect x="1214" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1223" y="45" class="n">MWCS dv/v</text><text x="1223" y="59" class="m">mwcs_dtt_dvv_1</text><text x="1223" y="72" class="b">0.2–0.85 Hz</text></g></svg></div><div><svg class="mrp-wf" viewBox="0 0 1396 218" style="width:100%;height:auto;max-width:1396px" role="img" aria-label="workflow recommended"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker></defs><text x="10" y="18" class="t">recommended</text><path d="M160,53.0 C171.0,53.0 171.0,53.0 180,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M332,53.0 C343.0,53.0 343.0,53.0 352,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M504,53.0 C515.0,53.0 515.0,53.0 524,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,53.0 696,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M676,53.0 C687.0,53.0 687.0,113.0 696,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,53.0 868,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,53.0 C1031.0,53.0 1031.0,53.0 1040,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,53.0 C1203.0,53.0 1203.0,53.0 1212,53.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,113.0 868,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,113.0 868,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,113.0 C1031.0,113.0 1031.0,113.0 1040,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,53.0 C859.0,53.0 859.0,173.0 868,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M848,113.0 C859.0,113.0 859.0,173.0 868,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1020,173.0 C1031.0,173.0 1031.0,173.0 1040,173.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><path d="M1192,173.0 C1203.0,173.0 1203.0,113.0 1212,113.0" fill="none" stroke="#9aa3ad" stroke-width="1.3" marker-end="url(#arr)"/><g><title>global_1</title><rect x="10" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="19" y="45" class="n">Global</text><text x="19" y="59" class="m">global_1</text></g><g><title>preprocess_1 (changed)</title><rect x="182" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="191" y="45" class="n">Preprocess</text><text x="191" y="59" class="m">preprocess_1</text></g><g><title>cc_1 (changed)</title><rect x="354" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="363" y="45" class="n">Cross-correlation</text><text x="363" y="59" class="m">cc_1</text></g><g><title>filter_1</title><rect x="526" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="535" y="45" class="n">Filter</text><text x="535" y="59" class="m">filter_1</text><text x="535" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stack_1</title><rect x="698" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="45" class="n">Moving stacks</text><text x="707" y="59" class="m">stack_1</text><text x="707" y="72" class="b">0.2–0.85 Hz</text></g><g><title>refstack_1</title><rect x="698" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#c4cbd3" stroke-width="1.4"/><text x="707" y="105" class="n">Reference</text><text x="707" y="119" class="m">refstack_1</text><text x="707" y="132" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_1 (changed)</title><rect x="870" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="879" y="45" class="n">MWCS</text><text x="879" y="59" class="m">mwcs_1</text><text x="879" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stretching_1 (added)</title><rect x="870" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="879" y="105" class="n">Stretching</text><text x="879" y="119" class="m">stretching_1</text><text x="879" y="132" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_1 (added)</title><rect x="870" y="148" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="879" y="165" class="n">WCT</text><text x="879" y="179" class="m">wavelet_1</text><text x="879" y="192" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_1 (changed)</title><rect x="1042" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.6"/><text x="1051" y="45" class="n">MWCS dt/t</text><text x="1051" y="59" class="m">mwcs_dtt_1</text><text x="1051" y="72" class="b">0.2–0.85 Hz</text></g><g><title>stretching_dvv_1 (added)</title><rect x="1042" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1051" y="105" class="n">Stretching dv/v</text><text x="1051" y="119" class="m">stretching_dvv_1</text><text x="1051" y="132" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_dtt_1 (added)</title><rect x="1042" y="148" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1051" y="165" class="n">WCT dt/t</text><text x="1051" y="179" class="m">wavelet_dtt_1</text><text x="1051" y="192" class="b">0.2–0.85 Hz</text></g><g><title>mwcs_dtt_dvv_1</title><rect x="1214" y="28" width="150" height="50" rx="7" fill="#fff" stroke="#2563eb" stroke-width="1.4"/><text x="1223" y="45" class="n">MWCS dv/v</text><text x="1223" y="59" class="m">mwcs_dtt_dvv_1</text><text x="1223" y="72" class="b">0.2–0.85 Hz</text></g><g><title>wavelet_dtt_dvv_1 (added)</title><rect x="1214" y="88" width="150" height="50" rx="7" fill="#fff" stroke="#16a34a" stroke-width="2.6"/><text x="1223" y="105" class="n">WCT dv/v</text><text x="1223" y="119" class="m">wavelet_dtt_dvv_1</text><text x="1223" y="132" class="b">0.2–0.85 Hz</text></g></svg></div></div>
+
+Parameters that differ (an unset value is MSNoise's default):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 28 27 27
+
+   * - Step
+     - Parameter
+     - Paper
+     - Recommended
+   * - ``preprocess_1``
+     - ``preprocess_store``
+     - Y (default)
+     - N
+   * - ``cc_1``
+     - ``keep_all``
+     - Y
+     - N
+   * - ``cc_1``
+     - ``time_norm_after_whiten``
+     - 0.0
+     - -2.0 (default)
+   * - ``mwcs_1``
+     - ``mwcs_step``
+     - 5.0
+     -  (default)
+   * - ``mwcs_1``
+     - ``mwcs_wlen``
+     - 10.0
+     -  (default)
+   * - ``mwcs_dtt_1``
+     - ``dtt_maxdtt``
+     - 0.5
+     - 0.02 (default)
+   * - ``mwcs_dtt_1``
+     - ``dtt_maxerr_cycles``
+     - 0.053
+     - 0.2 (default)
+   * - ``mwcs_dtt_1``
+     - ``dtt_mincoh``
+     - 0.5
+     - 0.65 (default)
+
+Steps only in the recommended run: ``stretching_1``, ``stretching_dvv_1``, ``wavelet_1``, ``wavelet_dtt_1``, ``wavelet_dtt_dvv_1``.
+
+
+
+Data bundles
+------------
+
+.. list-table::
+   :header-rows: 1
+   :width: 100%
+   :widths: 10 35 10 15 30
+
+   * - Level
+     - Description
+     - Size
+     - SHA256
+     - URL
+   * - ``stack``
+     - Stacked CCFs for all movstacks
+     - 7.8 GB
+     - ``d084daf3e6bd...``
+     - `download <ftp://ftp-as.oma.be/dist/astro/Lecocq.T/MRP/2014_Lecocq_MSNoiseUndervolc/level_stack.tar.zst>`_
+   * - ``dvv``
+     - Final dv/v MWCS for all movstacks
+     - 0.004 GB
+     - ``bcb4b08d3417...``
+     - `download <ftp://ftp-as.oma.be/dist/astro/Lecocq.T/MRP/2014_Lecocq_MSNoiseUndervolc/level_dvv.tar.zst>`_
+
+
+How to use
+----------
+
+Run it again (:doc:`/rerun`): ``project_recommended.yaml`` (the recommended run; ``project_paper*.yaml`` for the paper's processing).
+
+.. code-block:: sh
+
+   msnoise db init --from-yaml MSNoise_Reproducible_Papers/papers/2014_Lecocq_MSNoiseUndervolc/project_recommended.yaml
+   msnoise config check
+   msnoise utils run-workflow
+
+Use the published results (:doc:`/reuse`): level ``dvv``, 0.004 GB, downloaded once.
+
+.. code-block:: python
+
+   from msnoise.papers import MRP
+
+   paper = MRP().get_paper("2014_Lecocq_MSNoiseUndervolc")
+   project = paper.get_project("dvv")
+   for result in project.list("mwcs_dtt_dvv"):
+       data = result.get_dvv()
+
+
+.. nbgallery::
+   :maxdepth: 1
+   :caption: Notebooks
+
+   nb_02_interferogram
+   nb_04_dvv
